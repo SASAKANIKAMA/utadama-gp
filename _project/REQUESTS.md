@@ -54,6 +54,10 @@
 | B-24 | OGP 画像を背景写真＋ネオンロゴで作り直し | 検証OK（verify-canva）: assets/ogp.jpg 1200×630 58KB。目視: 歌魂🔥GP／2027／エントリー期間 2026.12.26(土)〜2027.1.1(金)／結果発表配信 2027.1.10(日) 21:00〜 → brief.md:9,16 と一致（曜日含む）。og:image は3ページとも絶対URL＋1200/630 | SPEC §4.1 |
 | B-25 | 画像の重さ（背景≤300KB、ロゴ≤150KB）と表示速度 | 検証OK（verify-canva）: bg-curtain.webp 14KB/jpg 54KB（≤300KB）、logo-neon.webp 80KB/png 147KB/sm 41KB（≤150KB、D-017）。hero ロゴ表示 560px に対し 1000/760px。全 img に width/height（index/entry/faq）、ファーストビュー(h1・ヘッダー)は lazy なし＋fetchpriority=high、フッター・アーカイブは lazy で実際に読み込まれる（_project/evidence/verify-canva/archives-sp.png）。チェック B-25a〜e | SPEC §4.1 |
 
+| R-005-a | 「ページに反映されていない」の調査と対策 | 対応中 | 調査済: 公開サーバーは新版を配信中（2026-12-05 05:14 更新、logo-neon 参照あり、x-cache MISS）。原因はブラウザのキャッシュ（GitHub Pages は max-age=600＝最大10分）と判断。対策: 3ページの CSS/JS 参照に `?v=20261205` を付与（D-019）。チェック R5-a1〜a6 | SPEC §2 |
+| R-005-b | 背景が暗いので明るくする（暗い重ねを弱める） | 対応中 | HERO・LIVE・page-hero（entry/faq）・審査員プレースホルダの暗い重ねを弱める。文字の可読性は維持（D-020）。目視確認（数値化しにくいため検証担当がスクショ比較） | SPEC §4.1 |
+| R-005-c | ロゴの「魂」の炎の部分をアニメーションで動かす | 対応中 | Canva で文字だけ（DAHc1SjRQRE）・炎だけ（DAHc1XdvMro）の作業用コピーを作り書き出し、既存ロゴと同じ位置で透過化（assets/img/logo-text.*, logo-flame.*。重ねた差は平均1.4/255）。HERO の h1 で2枚を重ね、炎だけ CSS で揺らす。reduced-motion で停止（D-021）。チェック R5-c1〜c5 | SPEC §4.1 |
+
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
 - 2026-11-29 #2: 「1. YouTubeとXで過去内容は調べて / 今回の概要はこちら（スプレッドシートURL） 2. 調べてわかることは聞かないで 3. リポジトリとは? おすすめでいいけど 4. GitHub Pagesでいいよ」
@@ -68,3 +72,4 @@
 - 2026-12-05 #5: 「歌魂GPというワードが入っているページに諸々素材があるよ」
 - 2026-12-05 #6: 「1はOK、2はA」（Canva 作業用コピーの保存OK／ロゴはネオンで統一し赤×黄は小さい場所だけ）
 - 2026-12-05 検証 verify-canva（検証担当、対象 849bb0f 未push）: run.mjs 155/155 PASS → チェック22件追加（run.mjs に not-exists/css-includes/img-loaded/attr-all 型を追加）で 194/194 PASS。B-20〜B-25 検証OK。3ページ×PC/SP 横スクロールなし・JSエラー/404 0件・SPメニュー開閉・FAQ絞り込み OK、HTML 文言差分なし（画像・属性のみ）。Pages サブパス（python http.server /utadama-gp/）で画像全件 200。証拠 _project/evidence/verify-canva/
+- 2026-12-05 #7: 「ページに反映されてないようですが。あと確かに暗いかもね。魂の炎の部分アニメーションで動かしてもいいんじゃない？」
