@@ -603,5 +603,70 @@
    "pc"
   ],
   "desc": "R-003 X共有URLが新URL（verify-move）"
+ },
+ {
+  "id": "B-21a",
+  "page": "/",
+  "type": "selector",
+  "selector": "h1 img[alt='歌魂GP'][src*='logo-neon']",
+  "desc": "h1 がネオンロゴ画像"
+ },
+ {
+  "id": "B-21b",
+  "page": "/",
+  "type": "selector",
+  "selector": "header img[alt='歌魂GP']",
+  "desc": "ヘッダーにロゴ画像"
+ },
+ {
+  "id": "B-21c",
+  "page": "/entry.html",
+  "type": "selector",
+  "selector": "header img[alt='歌魂GP']",
+  "desc": "entry ヘッダーにロゴ画像"
+ },
+ {
+  "id": "B-21d",
+  "page": "/faq.html",
+  "type": "selector",
+  "selector": "header img[alt='歌魂GP']",
+  "desc": "faq ヘッダーにロゴ画像"
+ },
+ {
+  "id": "B-21e",
+  "page": "/",
+  "type": "selector",
+  "selector": "footer img[alt='歌魂GP']",
+  "desc": "フッターにロゴ画像"
+ },
+ {
+  "id": "B-23a",
+  "page": "/",
+  "type": "exists",
+  "selector": "link[rel='icon'][href*='favicon.png']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "PNG ファビコン"
+ },
+ {
+  "id": "B-23b",
+  "page": "/",
+  "type": "exists",
+  "selector": "link[rel='apple-touch-icon']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "apple-touch-icon"
+ },
+ {
+  "id": "B-23c",
+  "page": "/",
+  "type": "not-text",
+  "text": "favicon.svg",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "(本文に) favicon.svg 表記なし"
  }
 ]
