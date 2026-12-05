@@ -95,10 +95,17 @@
     <div class="hero__inner">
       <p class="hero__eyebrow">第3回 ・ 歌ってみたコンテスト</p>
       <h1 class="hero-title" id="hero-title">
-        <picture>
-          <source srcset="assets/img/logo-neon.webp" type="image/webp">
-          <img class="hero-title__logo" src="assets/img/logo-neon.png" alt="歌魂GP" width="760" height="272" fetchpriority="high">
-        </picture>
+        <span class="hero-logo">
+          <picture>
+            <source srcset="assets/img/logo-text.webp" type="image/webp">
+            <img class="hero-title__logo" src="assets/img/logo-text.png" alt="歌魂GP" width="760" height="272" fetchpriority="high">
+          </picture>
+          <!-- 炎だけのレイヤー（R-005-c / D-021）。文字と同じ位置に重ね、CSS でゆらめかせる -->
+          <picture class="hero-logo__flame" aria-hidden="true">
+            <source srcset="assets/img/logo-flame.webp" type="image/webp">
+            <img class="hero-logo__flame-img" src="assets/img/logo-flame.png" alt="" aria-hidden="true" width="760" height="272">
+          </picture>
+        </span>
         <span class="hero-title__year">2027</span>
       </h1>
       <p class="hero__copy phrase">ネットに埋もれた<br>「<em>魂、震わす歌ってみた</em>」を発掘する</p>
