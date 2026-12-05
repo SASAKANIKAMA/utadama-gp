@@ -608,8 +608,8 @@
     "id": "B-21a",
     "page": "/",
     "type": "selector",
-    "selector": "h1 img[alt='歌魂GP'][src*='logo-neon']",
-    "desc": "h1 がネオンロゴ画像"
+    "selector": "h1 img[alt='歌魂GP'][src*='logo-text']",
+    "desc": "h1 がネオンロゴ画像（D-022: R-005-c で h1 は文字レイヤー logo-text に変更）"
   },
   {
     "id": "B-21b",
