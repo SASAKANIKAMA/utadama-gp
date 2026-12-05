@@ -17,8 +17,6 @@
 
   --curtain-dark: #2b0009;
   --curtain: #530117;
-  --curtain-mid: #6f1922;
-  --curtain-light: #ac2534;
 
   --neon: #f8b3bb;
   --neon-core: #ffe4e8;
@@ -126,12 +124,6 @@ button { font: inherit; color: inherit; }
 .phrase { word-break: auto-phrase; }
 
 /* ---------- 3. 共通部品 ---------- */
-
-/* ネオン文字 */
-.neon {
-  color: var(--neon-core);
-  text-shadow: var(--neon-shadow);
-}
 
 /* セクション */
 .section {
@@ -341,21 +333,12 @@ button { font: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-family: var(--font-logo);
-  font-size: 24px;
-  line-height: 1;
-  letter-spacing: .04em;
   text-decoration: none;
-  color: var(--neon-core);
-  color: #ffd3d9;
-  text-shadow: 0 0 3px rgba(255, 59, 92, .9), 0 0 10px rgba(255, 59, 92, .7), 0 0 22px rgba(255, 59, 92, .4);
-  white-space: nowrap;
 }
-.logo__fire {
-  font-size: .78em;
-  margin-inline: 1px;
-  text-shadow: none;
-  filter: drop-shadow(0 0 6px rgba(254, 160, 60, .8));
+.logo__img {
+  display: block;
+  width: auto;
+  height: 34px;
 }
 
 .gnav { display: none; margin-left: auto; }
@@ -540,100 +523,21 @@ button { font: inherit; color: inherit; }
   text-align: center;
 }
 
-/* ステージカーテン（縦ひだのグラデーション） */
-.curtain {
+/* 背景写真（Canva 公式素材: カーテン＋スタンドマイク、SPEC §4.1） */
+.hero__bg {
   position: absolute;
   inset: 0;
-  z-index: -3;
-  background:
-    /* 上部の影 */
-    linear-gradient(180deg, rgba(0, 0, 0, .8) 0%, rgba(0, 0, 0, .25) 20%, rgba(0, 0, 0, 0) 36%),
-    /* 床へのフェード */
-    linear-gradient(0deg, var(--bg) 0%, rgba(11, 5, 7, .8) 9%, rgba(11, 5, 7, 0) 32%),
-    /* 左右の暗がり */
-    linear-gradient(90deg, rgba(0, 0, 0, .75) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, .75) 100%),
-    /* ひだの不規則さ（周期違いの影） */
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, .28) 0px, rgba(0, 0, 0, 0) 23px, rgba(0, 0, 0, .12) 61px, rgba(0, 0, 0, 0) 89px, rgba(0, 0, 0, .3) 131px),
-    /* 布のひだ本体 */
-    repeating-linear-gradient(90deg,
-      #2b0009 0px,
-      #4a0414 6px,
-      #6f1922 14px,
-      #9a2030 22px,
-      #ac2534 27px,
-      #c1394a 30px,
-      #9a2030 35px,
-      #6f1922 44px,
-      #530117 52px,
-      #3a000f 60px,
-      #2b0009 64px);
-}
-/* ひだのハイライト（縦の光沢）を別レイヤーで揺らす */
-.curtain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg,
-    rgba(255, 120, 140, 0) 0px,
-    rgba(255, 120, 140, .07) 28px,
-    rgba(255, 120, 140, 0) 34px,
-    rgba(255, 120, 140, 0) 64px);
-  mix-blend-mode: screen;
-  animation: curtain-sheen 9s ease-in-out infinite alternate;
-}
-/* 上部のバランス（幕の垂れ） */
-.curtain::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0;
-  top: var(--header-h);
-  height: 54px;
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0)),
-    radial-gradient(70% 100% at 50% 0%, #b82a3c 0%, #7c1526 48%, #3f0010 74%, rgba(43, 0, 9, 0) 76%) 0 0 / 132px 54px repeat-x;
-  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .55));
-  opacity: .95;
-}
-
-/* スポットライト */
-.spotlight {
-  position: absolute;
-  z-index: -2;
-  left: 50%; top: 0;
-  width: min(900px, 160vw);
-  height: 100%;
-  transform: translateX(-50%);
-  background:
-    radial-gradient(48% 34% at 50% 40%, rgba(255, 120, 150, .30), rgba(255, 60, 100, .10) 55%, transparent 75%),
-    conic-gradient(from 180deg at 50% -6%, transparent 168deg, rgba(255, 210, 220, .10) 176deg, rgba(255, 210, 220, .16) 180deg, rgba(255, 210, 220, .10) 184deg, transparent 192deg);
-  pointer-events: none;
-  animation: spot-breathe 7s ease-in-out infinite;
-}
-/* 床の照り返し */
-.stage-floor {
-  position: absolute;
-  z-index: -2;
-  left: 50%; bottom: 0;
-  width: 140%;
-  height: 26%;
-  transform: translateX(-50%);
-  background: radial-gradient(50% 60% at 50% 100%, rgba(255, 59, 92, .22), transparent 70%);
-  pointer-events: none;
-}
-
-/* スタンドマイクのシルエット */
-.hero-mic {
-  position: absolute;
   z-index: -1;
-  left: 50%;
-  top: calc(var(--header-h) + 40px);
-  bottom: 0;
-  width: 90px;
-  transform: translateX(-50%);
-  opacity: .5;
-  pointer-events: none;
+  background:
+    /* 文字の可読性: 上（ヘッダー下）と下（床・次セクション）を暗く */
+    linear-gradient(180deg, rgba(11, 5, 7, .7) 0%, rgba(11, 5, 7, .15) 20%, rgba(11, 5, 7, .1) 45%, rgba(11, 5, 7, .55) 78%, var(--bg) 100%),
+    url("img/bg-curtain.jpg") 50% 40% / cover no-repeat,
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(11, 5, 7, .7) 0%, rgba(11, 5, 7, .15) 20%, rgba(11, 5, 7, .1) 45%, rgba(11, 5, 7, .55) 78%, var(--bg) 100%),
+    image-set(url("img/bg-curtain.webp") type("image/webp"), url("img/bg-curtain.jpg") type("image/jpeg")) 50% 40% / cover no-repeat,
+    var(--bg);
 }
-.hero-mic svg { width: 100%; height: 100%; }
 
 .hero__inner {
   position: relative;
@@ -659,40 +563,28 @@ button { font: inherit; color: inherit; }
 }
 .hero__eyebrow::after { transform: scaleX(-1); }
 
-/* ネオン管ロゴ（h1 はテキスト） */
-.neon-logo {
+/* h1: ネオンロゴ画像（Canva 公式素材）＋年号 */
+.hero-title {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
   margin: 0;
   font-weight: 400;
   line-height: 1;
 }
-.neon-logo__main {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-logo);
-  font-size: clamp(64px, 20vw, 156px);
-  letter-spacing: .02em;
-  white-space: nowrap;
-  color: #ffd3d9;
-  text-shadow: var(--neon-shadow);
-  animation: neon-flicker 7s linear infinite;
+.hero-title picture { display: block; width: min(100%, 560px); }
+.hero-title__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 画像の発光の余白ぶん年号を寄せる */
+  margin-bottom: -6%;
 }
-.neon-logo__fire {
-  display: inline-block;
-  font-size: .62em;
-  margin: 0 -.04em 0 -.02em;
-  transform: translateY(.12em);
-  text-shadow: none;
-  filter: drop-shadow(0 0 10px rgba(255, 150, 50, .85)) drop-shadow(0 0 22px rgba(255, 80, 40, .5));
-  animation: fire-flicker 2.4s ease-in-out infinite;
-}
-.neon-logo__year {
+.hero-title__year {
+  position: relative;
   font-family: var(--font-en);
   font-weight: 700;
-  font-size: clamp(34px, 11vw, 64px);
+  font-size: clamp(30px, 9vw, 56px);
   letter-spacing: .34em;
   padding-left: .34em; /* letter-spacing の右余白を相殺して中央に */
   color: #fff0d6;
@@ -701,7 +593,6 @@ button { font: inherit; color: inherit; }
     0 0 6px rgba(254, 188, 92, .9),
     0 0 16px rgba(254, 140, 60, .7),
     0 0 36px rgba(255, 90, 60, .5);
-  animation: neon-flicker-year 9s linear infinite;
 }
 
 .hero__copy {
@@ -1162,8 +1053,15 @@ button { font: inherit; color: inherit; }
   display: grid;
   place-items: center;
   background:
-    radial-gradient(60% 50% at 50% 35%, rgba(255, 90, 120, .35), transparent 70%),
-    repeating-linear-gradient(90deg, #2b0009 0px, #6f1922 10px, #ac2534 17px, #6f1922 24px, #2b0009 32px);
+    radial-gradient(60% 50% at 50% 35%, rgba(255, 90, 120, .25), transparent 70%),
+    linear-gradient(rgba(11, 5, 7, .35), rgba(11, 5, 7, .35)),
+    url("img/bg-curtain.jpg") 50% 40% / cover no-repeat,
+    #2b0009;
+  background:
+    radial-gradient(60% 50% at 50% 35%, rgba(255, 90, 120, .25), transparent 70%),
+    linear-gradient(rgba(11, 5, 7, .35), rgba(11, 5, 7, .35)),
+    image-set(url("img/bg-curtain.webp") type("image/webp"), url("img/bg-curtain.jpg") type("image/jpeg")) 50% 40% / cover no-repeat,
+    #2b0009;
 }
 .judge-ph--b {
   background:
@@ -1333,16 +1231,17 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
 }
 .live::after {
-  /* 背景にうっすらカーテン */
+  /* 背景に暗めの公式背景写真（SPEC §4.1） */
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, var(--bg) 0%, rgba(11, 5, 7, .3) 30%, rgba(11, 5, 7, .45) 70%, var(--bg) 100%),
-    linear-gradient(90deg, var(--bg) 0%, rgba(11, 5, 7, 0) 30%, rgba(11, 5, 7, 0) 70%, var(--bg) 100%),
-    repeating-linear-gradient(90deg, #2b0009 0px, #530117 12px, #8a1a2a 22px, #530117 32px, #2b0009 44px);
-  opacity: .85;
+    linear-gradient(180deg, var(--bg) 0%, rgba(11, 5, 7, .4) 25%, rgba(11, 5, 7, .45) 75%, var(--bg) 100%),
+    url("img/bg-curtain.jpg") 50% 50% / cover no-repeat;
+  background:
+    linear-gradient(180deg, var(--bg) 0%, rgba(11, 5, 7, .4) 25%, rgba(11, 5, 7, .45) 75%, var(--bg) 100%),
+    image-set(url("img/bg-curtain.webp") type("image/webp"), url("img/bg-curtain.jpg") type("image/jpeg")) 50% 50% / cover no-repeat;
 }
 .live-box {
   max-width: 760px;
@@ -1584,7 +1483,20 @@ button { font: inherit; color: inherit; }
   padding: calc(var(--header-h) + 44px) var(--gutter) 44px;
   text-align: center;
 }
-.page-hero .curtain::after { display: none; }
+.page-hero__bg {
+  /* 公式背景写真を暗めに（SPEC §4.1） */
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(11, 5, 7, .6) 0%, rgba(11, 5, 7, .3) 45%, var(--bg) 100%),
+    url("img/bg-curtain.jpg") 50% 60% / cover no-repeat,
+    var(--bg);
+  background:
+    linear-gradient(180deg, rgba(11, 5, 7, .6) 0%, rgba(11, 5, 7, .3) 45%, var(--bg) 100%),
+    image-set(url("img/bg-curtain.webp") type("image/webp"), url("img/bg-curtain.jpg") type("image/jpeg")) 50% 60% / cover no-repeat,
+    var(--bg);
+}
 .page-hero__en {
   display: block;
   font-family: var(--font-en);
@@ -1911,7 +1823,7 @@ button { font: inherit; color: inherit; }
   border-radius: 32px 32px 0 0;
 }
 .site-footer__brand { text-align: center; }
-.site-footer .logo { font-size: 34px; }
+.site-footer .logo__img { height: 48px; }
 .site-footer__tag { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .footer-cols {
   display: grid;
@@ -1987,27 +1899,6 @@ button { font: inherit; color: inherit; }
 .to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
 
 /* ---------- 9. 動き ---------- */
-@keyframes neon-flicker {
-  0%, 18%, 20%, 22.5%, 60%, 62%, 100% { opacity: 1; text-shadow: var(--neon-shadow); }
-  19%, 21.5% { opacity: .78; text-shadow: 0 0 1px #fff, 0 0 4px var(--neon), 0 0 8px var(--neon-glow); }
-  61% { opacity: .9; }
-}
-@keyframes neon-flicker-year {
-  0%, 44%, 46%, 100% { opacity: 1; }
-  45% { opacity: .7; }
-}
-@keyframes fire-flicker {
-  0%, 100% { transform: translateY(.12em) scale(1) rotate(-2deg); }
-  50% { transform: translateY(.10em) scale(1.06) rotate(2deg); }
-}
-@keyframes curtain-sheen {
-  from { transform: translateX(0); }
-  to { transform: translateX(18px); }
-}
-@keyframes spot-breathe {
-  0%, 100% { opacity: .9; }
-  50% { opacity: 1; }
-}
 @keyframes scroll-line {
   0% { transform: scaleY(0); transform-origin: top; }
   50% { transform: scaleY(1); transform-origin: top; }
@@ -2081,7 +1972,6 @@ button { font: inherit; color: inherit; }
   :root { --header-h: 72px; }
   body { font-size: 16px; }
   .hero { padding-top: calc(var(--header-h) + 56px); }
-  .hero-mic { width: 120px; }
   .date-pills { grid-template-columns: 1fr 1fr; max-width: 760px; }
   .date-pill { padding-right: 20px; }
   .timeline {
@@ -2119,7 +2009,7 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 359px) {
   .header-cta { padding: 0 12px; font-size: 12px; }
-  .logo { font-size: 21px; }
+  .logo__img { height: 30px; }
   .date-pill__label { min-width: 64px; }
   .date-pill__date { font-size: 15px; }
 }
