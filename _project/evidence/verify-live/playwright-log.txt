@@ -1,0 +1,40 @@
+[pc] / status=200 reqs=53 4xx5xx/failed=0  jsErr=0  favicon=https://sasakanikama.github.io/utadama-gp/assets/favicon.svg 200 fonts=Dela Gothic One:true,Noto Sans JP:true,Poppins:true scroll=1280,1280 brokenImgs=0 
+   gfonts+assets reqs=52 non200=0 css2=true woff2=47 local=200 archive-thumb.jpg,200 style.css,200 main.js,200 favicon.svg
+[pc] entry.html status=200 reqs=43 4xx5xx/failed=0  jsErr=0  favicon=https://sasakanikama.github.io/utadama-gp/assets/favicon.svg 200 fonts=Dela Gothic One:true,Noto Sans JP:true,Poppins:true scroll=1280,1280 brokenImgs=0 
+   gfonts+assets reqs=42 non200=0 css2=true woff2=38 local=200 style.css,200 main.js,200 favicon.svg
+[pc] faq.html status=200 reqs=37 4xx5xx/failed=0  jsErr=0  favicon=https://sasakanikama.github.io/utadama-gp/assets/favicon.svg 200 fonts=Dela Gothic One:true,Noto Sans JP:true,Poppins:true scroll=1280,1280 brokenImgs=0 
+   gfonts+assets reqs=36 non200=0 css2=true woff2=32 local=200 style.css,200 main.js,200 favicon.svg
+[sp] / status=200 reqs=53 4xx5xx/failed=0  jsErr=0  favicon=https://sasakanikama.github.io/utadama-gp/assets/favicon.svg 200 fonts=Dela Gothic One:true,Noto Sans JP:true,Poppins:true scroll=390,390 brokenImgs=0 
+   gfonts+assets reqs=52 non200=0 css2=true woff2=47 local=200 style.css,200 archive-thumb.jpg,200 main.js,200 favicon.svg
+[sp] entry.html status=200 reqs=43 4xx5xx/failed=0  jsErr=0  favicon=https://sasakanikama.github.io/utadama-gp/assets/favicon.svg 200 fonts=Dela Gothic One:true,Noto Sans JP:true,Poppins:true scroll=390,390 brokenImgs=0 
+   gfonts+assets reqs=42 non200=0 css2=true woff2=38 local=200 style.css,200 main.js,200 favicon.svg
+[sp] faq.html status=200 reqs=37 4xx5xx/failed=0  jsErr=0  favicon=https://sasakanikama.github.io/utadama-gp/assets/favicon.svg 200 fonts=Dela Gothic One:true,Noto Sans JP:true,Poppins:true scroll=390,390 brokenImgs=0 
+   gfonts+assets reqs=36 non200=0 css2=true woff2=32 local=200 style.css,200 main.js,200 favicon.svg
+[menu] / open={"exp":"true","vis":"visible","op":"1","hidden":false,"h":780} esc={"exp":"false","vis":"hidden","op":"0","hidden":false} btnClose=false
+[menu] entry.html open={"exp":"true","vis":"visible","op":"1","hidden":false,"h":780} esc={"exp":"false","vis":"hidden","op":"0","hidden":false} btnClose=false
+[menu] faq.html open={"exp":"true","vis":"visible","op":"1","hidden":false,"h":780} esc={"exp":"false","vis":"hidden","op":"0","hidden":false} btnClose=false
+[menu-anchor] #schedule {"hash":"#schedule","top":76,"exp":"false"}
+[menu-link] -> https://sasakanikama.github.io/utadama-gp/faq.html よくある質問｜歌魂GP2027 公式サイト
+[menu-cta] -> https://sasakanikama.github.io/utadama-gp/entry.html エントリー要項｜歌魂GP2027 公式サイト
+[links] / internal=24 problems=0 
+[links] entry.html internal=20 problems=0 
+[links] faq.html internal=19 problems=0 
+[pc nav] header CTA -> https://sasakanikama.github.io/utadama-gp/entry.html
+[pc nav] logo -> https://sasakanikama.github.io/utadama-gp/index.html
+[pc nav] FAQ -> https://sasakanikama.github.io/utadama-gp/faq.html
+[faq] initial {"total":12,"visible":12,"cats":"entry,judge,live,other","pressed":"all"}
+[faq] entry {"total":12,"visible":3,"cats":"entry","pressed":"entry"}
+[faq] judge {"total":12,"visible":3,"cats":"judge","pressed":"judge"}
+[faq] live {"total":12,"visible":3,"cats":"live","pressed":"live"}
+[faq] other {"total":12,"visible":3,"cats":"other","pressed":"other"}
+[faq] all {"total":12,"visible":12,"cats":"entry,judge,live,other","pressed":"all"}
+[faq] details open=true
+[faq sp] live -> live,live,live
+[old] singer-diagnosis status=200 title=歌い手タイプ別「ファンの増やし方」診断 bad= jsErr=
+[old] clickables ["BUTTON:診断をはじめる","BUTTON:←","BUTTON:次へ"]
+[old] /singer-diagnosis/utadama-gp/ status=404
+[old] 診断をはじめる click -> ファンの増やし方診断 / 1 / 8 / 価値観について / 歌の方向性を決める時、あなたが最も重視する判断軸は？ / A・B・Cを、あなたに近い順にタップして並べてください。 / B / B / 自分だからこそ生まれる魅力や視点が表れているか / A / A / 作品として、納得できる完成度や世界観になっているか / C / C / 聴く人との間に、どんな関係や体験が生まれるか / 一番近いと感じるものから順にタップしてください / 次へ jsErr=0
+[reveal slow-scroll] pc / {"total":7,"armed":6,"notIn":[]}
+[reveal slow-scroll] pc entry.html {"total":1,"armed":1,"notIn":[]}
+[reveal slow-scroll] sp / {"total":7,"armed":6,"notIn":[]}
+[reveal slow-scroll] sp entry.html {"total":1,"armed":1,"notIn":[]}

@@ -4,7 +4,7 @@
 
 | ID | 依頼内容（要約） | ステータス | 証拠 / メモ |
 |---|---|---|---|
-| R-001-a | 歌魂GPの公式サイトを作る | 対応中(公開待ち) | utadama-gp/ 一式。B-01〜B-19 すべて検証OK。GitHub push 403 のため未公開 |
+| R-001-a | 歌魂GPの公式サイトを作る | 検証OK | 2026-12-05 公開URL https://sasakanikama.github.io/utadama-gp/ で実ブラウザ検証（検証担当・実装非関与）。B-01〜B-19 検証OK済の内容がそのまま公開: 公開版 index/entry/faq/style.css/main.js/favicon/ogp.jpg/archive-thumb.jpg がローカル HEAD 89f9d45（origin/main と一致）とバイト一致。3頁×PC1280/SP390 で 4xx/5xx・失敗 0件、JSエラー 0件、3フォント loaded、横スクロールなし、画像破損 0。SPメニュー開閉（ボタン/Esc）・メニューのアンカー/ページ遷移、内部リンク 63件・アンカー全解決、FAQ絞り込み（12件→各3件→12件）OK。スクショ: _project/evidence/verify-live/root-pc-fv.png, root-sp-afterscroll-full.png, entry.html-sp-full.png, faq.html-pc-full.png, root-sp-menu-open.png, faq-pc-filter-judge.png。ログ: _project/evidence/verify-live/playwright-log.txt。run.mjs 142/142 PASS |
 | R-001-b | 「歌踊コレ」のようなWebページにする | 検証OK | research/reference-sites.md（実ページ撮影・実測）→ SPEC §4 に反映。B 項目すべて検証OK |
 | R-001-g | 「歌動画、送ってもいいですか？」のようなWebページにする | 保留(URL不明) | 検索12通り＋GitHub検索で未発見。ユーザーにURLを確認（調べてもわからないため D-002 の例外） |
 | R-001-c | オーケストレーション（役割分担した複数エージェント）で作る | 検証OK | 調査×2・実装・検証×3 のサブエージェント分担で実施（evidence/verify-v1〜v3） |
@@ -15,7 +15,7 @@
 | R-002-b | 今回の概要はスプレッドシートを使う | 検証OK | source/brief.md に原文転記（2026-11-29） |
 | R-002-c | 調べてわかることはユーザーに聞かない | 運用ルール | DECISIONS.md D-002 |
 | R-002-d | リポジトリはおすすめの方法でよい | 検証OK | DECISIONS.md D-003 |
-| R-002-e | 公開は GitHub Pages | 対応中(ユーザー操作待ち) | main を push 済み（2026-12-05）。Pages 有効化 API はプロキシで不可 → Settings > Pages で main / (root) を選んでもらう |
+| R-002-e | 公開は GitHub Pages | 検証OK | 2026-12-05 実URL検証: / ・entry.html・faq.html 200、og:url（3頁）/ og:image（assets/ogp.jpg, 1200×630）が 200。管理ファイル非公開: _project/REQUESTS.md, SPEC.md, DECISIONS.md, source/brief.md, research/past-events.md, verify/checks.json, .claude/CLAUDE.md すべて 404。旧 https://sasakanikama.github.io/singer-diagnosis/ は 200 で診断開始〜設問1表示まで動作（JSエラー0, _project/evidence/verify-live/old-singer-diagnosis-sp-q1.png）、/singer-diagnosis/utadama-gp/ は 404（重複公開なし）。ログ: _project/evidence/verify-live/playwright-log.txt |
 
 ## 実装項目（SPEC v0.1 から分解。R-001-a の内訳）
 | ID | 項目 | ステータス | 証拠 / メモ |
