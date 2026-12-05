@@ -15,7 +15,7 @@
 | R-002-b | 今回の概要はスプレッドシートを使う | 検証OK | source/brief.md に原文転記（2026-11-29） |
 | R-002-c | 調べてわかることはユーザーに聞かない | 運用ルール | DECISIONS.md D-002 |
 | R-002-d | リポジトリはおすすめの方法でよい | 検証OK | DECISIONS.md D-003 |
-| R-002-e | 公開は GitHub Pages | 対応中 | DECISIONS.md D-004 |
+| R-002-e | 公開は GitHub Pages | 対応中(ユーザー操作待ち) | main を push 済み（2026-12-05）。Pages 有効化 API はプロキシで不可 → Settings > Pages で main / (root) を選んでもらう |
 
 ## 実装項目（SPEC v0.1 から分解。R-001-a の内訳）
 | ID | 項目 | ステータス | 証拠 / メモ |
