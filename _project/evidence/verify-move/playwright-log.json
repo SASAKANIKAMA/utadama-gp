@@ -1,0 +1,506 @@
+[
+ {
+  "vp": "pc",
+  "pg": "/",
+  "bad": [],
+  "local": [
+   "200 /utadama-gp/",
+   "200 /utadama-gp/assets/img/archive-thumb.jpg",
+   "200 /utadama-gp/assets/style.css",
+   "200 /utadama-gp/assets/main.js"
+  ],
+  "errs": [],
+  "fonts": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "info": {
+   "css": [
+    342
+   ],
+   "ready": true,
+   "imgs": [
+    [
+     "assets/img/archive-thumb.jpg",
+     true
+    ],
+    [
+     "assets/img/archive-thumb.jpg",
+     true
+    ]
+   ],
+   "fontsOk": true,
+   "hs": false,
+   "bodyFont": "\"Noto Sans JP\", system-ui, -apple-system, \"Hiragino Sans\", \"Yu Gothic\", sans-serif"
+  },
+  "imgs2": [
+   [
+    "assets/img/archive-thumb.jpg",
+    true
+   ],
+   [
+    "assets/img/archive-thumb.jpg",
+    true
+   ]
+  ]
+ },
+ {
+  "vp": "pc",
+  "pg": "entry.html",
+  "bad": [],
+  "local": [
+   "200 /utadama-gp/entry.html",
+   "200 /utadama-gp/assets/style.css",
+   "200 /utadama-gp/assets/main.js"
+  ],
+  "errs": [],
+  "fonts": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "info": {
+   "css": [
+    342
+   ],
+   "ready": true,
+   "imgs": [],
+   "fontsOk": true,
+   "hs": false,
+   "bodyFont": "\"Noto Sans JP\", system-ui, -apple-system, \"Hiragino Sans\", \"Yu Gothic\", sans-serif"
+  },
+  "imgs2": []
+ },
+ {
+  "vp": "pc",
+  "pg": "faq.html",
+  "bad": [],
+  "local": [
+   "200 /utadama-gp/faq.html",
+   "200 /utadama-gp/assets/style.css",
+   "200 /utadama-gp/assets/main.js"
+  ],
+  "errs": [],
+  "fonts": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "info": {
+   "css": [
+    342
+   ],
+   "ready": true,
+   "imgs": [],
+   "fontsOk": true,
+   "hs": false,
+   "bodyFont": "\"Noto Sans JP\", system-ui, -apple-system, \"Hiragino Sans\", \"Yu Gothic\", sans-serif"
+  },
+  "imgs2": [],
+  "faq": {
+   "total": 12,
+   "judgeVisible": [
+    "judge",
+    "judge",
+    "judge"
+   ],
+   "pressed": "true",
+   "allAfter": 12
+  }
+ },
+ {
+  "vp": "sp",
+  "pg": "/",
+  "bad": [],
+  "local": [
+   "200 /utadama-gp/",
+   "200 /utadama-gp/assets/img/archive-thumb.jpg",
+   "200 /utadama-gp/assets/style.css",
+   "200 /utadama-gp/assets/main.js"
+  ],
+  "errs": [],
+  "fonts": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "info": {
+   "css": [
+    342
+   ],
+   "ready": true,
+   "imgs": [
+    [
+     "assets/img/archive-thumb.jpg",
+     true
+    ],
+    [
+     "assets/img/archive-thumb.jpg",
+     true
+    ]
+   ],
+   "fontsOk": true,
+   "hs": false,
+   "bodyFont": "\"Noto Sans JP\", system-ui, -apple-system, \"Hiragino Sans\", \"Yu Gothic\", sans-serif"
+  },
+  "imgs2": [
+   [
+    "assets/img/archive-thumb.jpg",
+    true
+   ],
+   [
+    "assets/img/archive-thumb.jpg",
+    true
+   ]
+  ],
+  "menuOpen": {
+   "exp": "true",
+   "cls": true,
+   "vis": "visible",
+   "links": [
+    "#about",
+    "#schedule",
+    "#point",
+    "#judges",
+    "#award",
+    "#live",
+    "#archive",
+    "faq.html",
+    "entry.html",
+    "https://x.com/utaite_damashii"
+   ]
+  },
+  "menuClosed": "false"
+ },
+ {
+  "vp": "sp",
+  "pg": "entry.html",
+  "bad": [],
+  "local": [
+   "200 /utadama-gp/entry.html",
+   "200 /utadama-gp/assets/style.css",
+   "200 /utadama-gp/assets/main.js"
+  ],
+  "errs": [],
+  "fonts": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "info": {
+   "css": [
+    342
+   ],
+   "ready": true,
+   "imgs": [],
+   "fontsOk": true,
+   "hs": false,
+   "bodyFont": "\"Noto Sans JP\", system-ui, -apple-system, \"Hiragino Sans\", \"Yu Gothic\", sans-serif"
+  },
+  "imgs2": [],
+  "menuOpen": {
+   "exp": "true",
+   "cls": true,
+   "vis": "visible",
+   "links": [
+    "index.html#about",
+    "index.html#schedule",
+    "index.html#point",
+    "index.html#judges",
+    "index.html#award",
+    "index.html#live",
+    "index.html#archive",
+    "faq.html",
+    "entry.html",
+    "https://x.com/utaite_damashii"
+   ]
+  },
+  "menuClosed": "false"
+ },
+ {
+  "vp": "sp",
+  "pg": "faq.html",
+  "bad": [],
+  "local": [
+   "200 /utadama-gp/faq.html",
+   "200 /utadama-gp/assets/style.css",
+   "200 /utadama-gp/assets/main.js"
+  ],
+  "errs": [],
+  "fonts": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "info": {
+   "css": [
+    342
+   ],
+   "ready": true,
+   "imgs": [],
+   "fontsOk": true,
+   "hs": false,
+   "bodyFont": "\"Noto Sans JP\", system-ui, -apple-system, \"Hiragino Sans\", \"Yu Gothic\", sans-serif"
+  },
+  "imgs2": [],
+  "menuOpen": {
+   "exp": "true",
+   "cls": true,
+   "vis": "visible",
+   "links": [
+    "index.html#about",
+    "index.html#schedule",
+    "index.html#point",
+    "index.html#judges",
+    "index.html#award",
+    "index.html#live",
+    "index.html#archive",
+    "faq.html",
+    "entry.html",
+    "https://x.com/utaite_damashii"
+   ]
+  },
+  "menuClosed": "false",
+  "faq": {
+   "total": 12,
+   "judgeVisible": [
+    "judge",
+    "judge",
+    "judge"
+   ],
+   "pressed": "true",
+   "allAfter": 12
+  }
+ },
+ {
+  "internalLinks": {
+   "/utadama-gp/": 200,
+   "/utadama-gp/index.html": 200,
+   "/utadama-gp/faq.html": 200,
+   "/utadama-gp/entry.html": 200
+  }
+ }
+]

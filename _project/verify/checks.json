@@ -533,5 +533,75 @@
   "property": "backgroundImage",
   "equals": "linear-gradient(135deg, rgb(224, 29, 68) 0%, rgb(197, 19, 58) 55%, rgb(158, 12, 43) 100%)",
   "desc": "N-5 主ボタンのグラデ（明端 #e01d44 で白文字 4.74:1）（verify-v3）"
+ },
+ {
+  "id": "M-01",
+  "page": "/",
+  "type": "exists",
+  "selector": "head meta[property='og:url'][content='https://sasakanikama.github.io/utadama-gp/']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "R-003 og:url が新URL（verify-move）"
+ },
+ {
+  "id": "M-02",
+  "page": "/",
+  "type": "exists",
+  "selector": "head meta[property='og:image'][content='https://sasakanikama.github.io/utadama-gp/assets/ogp.jpg']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "R-003 og:image が新URL（verify-move）"
+ },
+ {
+  "id": "M-03",
+  "page": "/entry.html",
+  "type": "exists",
+  "selector": "head meta[property='og:url'][content='https://sasakanikama.github.io/utadama-gp/entry.html']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "R-003 og:url が新URL（verify-move）"
+ },
+ {
+  "id": "M-04",
+  "page": "/entry.html",
+  "type": "exists",
+  "selector": "head meta[property='og:image'][content='https://sasakanikama.github.io/utadama-gp/assets/ogp.jpg']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "R-003 og:image が新URL（verify-move）"
+ },
+ {
+  "id": "M-05",
+  "page": "/faq.html",
+  "type": "exists",
+  "selector": "head meta[property='og:url'][content='https://sasakanikama.github.io/utadama-gp/faq.html']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "R-003 og:url が新URL（verify-move）"
+ },
+ {
+  "id": "M-06",
+  "page": "/faq.html",
+  "type": "exists",
+  "selector": "head meta[property='og:image'][content='https://sasakanikama.github.io/utadama-gp/assets/ogp.jpg']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "R-003 og:image が新URL（verify-move）"
+ },
+ {
+  "id": "M-07",
+  "page": "/",
+  "type": "exists",
+  "selector": "#share-x[href$='url=https%3A%2F%2Fsasakanikama.github.io%2Futadama-gp%2F']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "R-003 X共有URLが新URL（verify-move）"
  }
 ]

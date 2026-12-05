@@ -41,8 +41,8 @@
 | B-18 | verify-v2 の N-1/N-2/N-4/N-5 修正（第1回審査員賞を3賞表記、ロゴ44px、未使用CSS削除・「〜」前後スペース統一、主ボタンのコントラスト） | 検証OK | verify-v3（対象 0fafca5）: N-1 index.html:389-393 で 結城碧賞／プレコ賞／ogi-賞 を別 li 表記、副賞は past-events.md:71 と一致（表現の言い換えのみ）。N-2 SP/PC とも .logo 実測 121.5×44px（style.css:343 min-height:44px）。N-4 rec-blink は style.css・全 styleSheets で0件、3ページ×2幅で「 〜」「〜 」（半角/全角/NBSP）0件。N-5 グラデ #e01d44→#c5133a→#9e0c2b（各チャンネル単調減少）で白文字コントラスト最小 4.74:1（明端）、hover も同グラデ。checks V3-01〜V3-04 追加、run.mjs 135/135 PASS。証拠 _project/evidence/verify-v3/（index-*-award.png, *-fv.png, playwright-log.txt） |
 | B-19 | SPEC.md の不整合修正（N-3） | 検証OK | verify-v3 再判定: 初回NG（§5 に「近日発表」残存）→指揮役修正後に SPEC.md 全文を再読。§5 文言ルール＝「決まり次第、公式Xでお知らせします」（審査員カードのみ「決まり次第発表」）で §5.1・§7 Q-006 と整合、§3-10 は定型文に統一、§3-7 版注記 v0.4、版表記 v0.4・変更履歴 v0.1→v0.4 の順・§3-8「〜」も維持。SPEC 内に「近日」0件、他の内部矛盾なし。別件（新規・軽）: サイトの締切時刻 index.html:207／entry.html:116 と D-005 注記 entry.html:154／faq.html:156 が短縮形「決まり次第お知らせ」で、厳密化した §5 と不一致 → 別 R 番号で扱うこと |
 
-| R-003-a | 歌魂GPサイトを singer-diagnosis から新しいリポジトリ（新しいフォルダー）へ引っ越す | 対応中 | |
-| R-003-b | singer-diagnosis（既存の診断サイト）は使用中なので影響を与えない | 対応中 | |
+| R-003-a | 歌魂GPサイトを singer-diagnosis から新しいリポジトリ（新しいフォルダー）へ引っ越す | 検証OK | verify-move（対象 utadama-gp 5ec1dfb）: 旧 singer-diagnosis/utadama-gp/ と diff → 差分は index/entry/faq の og:url・og:image（index.html:15-16, entry.html:14-15, faq.html:14-15）と X共有URL（index.html:526）のホスト・パスのみ、assets/ は完全一致。_project/ 差分は SPEC v0.6（§12行・変更履歴）、DECISIONS D-012 追加、checks.json の page パス `/utadama-gp/`→`/` のみ。公開ファイル（html/assets）に旧URL 0件（残りは D-003/D-004/D-007、R-003 行、CLAUDE.md:6、evidence 過去ログのみ）。/home/user を python http.server で配信し /utadama-gp/ サブパスで3頁×PC1280/SP390 を Playwright 確認: CSS/JS/画像/favicon/Google Fonts 全て 200、4xx・requestfailed・JSエラー 0、横スクロールなし、SPメニュー開閉OK（aria-expanded true→false）、FAQ 審査→3件/すべて→12件、内部リンク4件 200。git status クリーン・追跡41ファイル（最大 156KB、research/screenshots と evidence の png は .gitignore で除外）。checks M-01〜M-07（新URLの og:url/og:image/X共有）追加、run.mjs 142/142 PASS。証拠 _project/evidence/verify-move/（*-pc.png, *-sp.png, *-sp-menu.png, faq-*-filter-judge.png, playwright-log.json）。注: 新リポジトリは remote 未設定＝GitHub 作成・push・Pages 有効化は未実施（公開は別作業） |
+| R-003-b | singer-diagnosis（既存の診断サイト）は使用中なので影響を与えない | 検証OK | verify-move: `git -C singer-diagnosis diff 4608794 --stat -- index.html app.js data.js images` 空。4608794 以降の変更は _project/・utadama-gp/・.claude/・.gitignore のみ。origin/main は 4608794 のまま（作業は claude/kaasoul-gp-official-site-2evuvl ブランチ）。注: 同ブランチにはまだ utadama-gp/ が残るため、main にマージすると旧URLにも公開される点に注意 |
 
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
@@ -53,3 +53,4 @@
 - 2026-11-29 検証 verify-v3 再判定（検証担当）: 指揮役の SPEC 修正後、B-19 検証OK。新規（軽）: サイトの短縮形「決まり次第お知らせ」4か所が SPEC §5 と不一致
 
 - 2026-12-05 #3: 「singer-diagnosis は以下で使っていると思うが、新しいフォルダーを作ってそっちにお引越しして」
+- 2026-12-05 検証 verify-move（検証担当、対象 utadama-gp 5ec1dfb）: R-003-a / R-003-b 検証OK。checks M-01〜M-07 追加で run.mjs 142/142 PASS。証拠 _project/evidence/verify-move/
