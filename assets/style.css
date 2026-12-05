@@ -529,12 +529,12 @@ button { font: inherit; color: inherit; }
   inset: 0;
   z-index: -1;
   background:
-    /* 文字の可読性: 上（ヘッダー下）と下（床・次セクション）を暗く */
-    linear-gradient(180deg, rgba(11, 5, 7, .7) 0%, rgba(11, 5, 7, .15) 20%, rgba(11, 5, 7, .1) 45%, rgba(11, 5, 7, .55) 78%, var(--bg) 100%),
+    /* 文字の可読性: 上（ヘッダー下）と下（床・次セクション）だけ暗く。中央はほぼ素の写真（R-005-b / D-020） */
+    linear-gradient(180deg, rgba(11, 5, 7, .45) 0%, rgba(11, 5, 7, .05) 18%, rgba(11, 5, 7, 0) 45%, rgba(11, 5, 7, .08) 78%, rgba(11, 5, 7, .4) 91%, var(--bg) 100%),
     url("img/bg-curtain.jpg") 50% 40% / cover no-repeat,
     var(--bg);
   background:
-    linear-gradient(180deg, rgba(11, 5, 7, .7) 0%, rgba(11, 5, 7, .15) 20%, rgba(11, 5, 7, .1) 45%, rgba(11, 5, 7, .55) 78%, var(--bg) 100%),
+    linear-gradient(180deg, rgba(11, 5, 7, .45) 0%, rgba(11, 5, 7, .05) 18%, rgba(11, 5, 7, 0) 45%, rgba(11, 5, 7, .08) 78%, rgba(11, 5, 7, .4) 91%, var(--bg) 100%),
     image-set(url("img/bg-curtain.webp") type("image/webp"), url("img/bg-curtain.jpg") type("image/jpeg")) 50% 40% / cover no-repeat,
     var(--bg);
 }
@@ -1054,12 +1054,12 @@ button { font: inherit; color: inherit; }
   place-items: center;
   background:
     radial-gradient(60% 50% at 50% 35%, rgba(255, 90, 120, .25), transparent 70%),
-    linear-gradient(rgba(11, 5, 7, .35), rgba(11, 5, 7, .35)),
+    linear-gradient(rgba(11, 5, 7, .15), rgba(11, 5, 7, .15)),
     url("img/bg-curtain.jpg") 50% 40% / cover no-repeat,
     #2b0009;
   background:
     radial-gradient(60% 50% at 50% 35%, rgba(255, 90, 120, .25), transparent 70%),
-    linear-gradient(rgba(11, 5, 7, .35), rgba(11, 5, 7, .35)),
+    linear-gradient(rgba(11, 5, 7, .15), rgba(11, 5, 7, .15)),
     image-set(url("img/bg-curtain.webp") type("image/webp"), url("img/bg-curtain.jpg") type("image/jpeg")) 50% 40% / cover no-repeat,
     #2b0009;
 }
@@ -1237,10 +1237,10 @@ button { font: inherit; color: inherit; }
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, var(--bg) 0%, rgba(11, 5, 7, .4) 25%, rgba(11, 5, 7, .45) 75%, var(--bg) 100%),
+    linear-gradient(180deg, var(--bg) 0%, rgba(11, 5, 7, .15) 25%, rgba(11, 5, 7, .2) 75%, var(--bg) 100%),
     url("img/bg-curtain.jpg") 50% 50% / cover no-repeat;
   background:
-    linear-gradient(180deg, var(--bg) 0%, rgba(11, 5, 7, .4) 25%, rgba(11, 5, 7, .45) 75%, var(--bg) 100%),
+    linear-gradient(180deg, var(--bg) 0%, rgba(11, 5, 7, .15) 25%, rgba(11, 5, 7, .2) 75%, var(--bg) 100%),
     image-set(url("img/bg-curtain.webp") type("image/webp"), url("img/bg-curtain.jpg") type("image/jpeg")) 50% 50% / cover no-repeat;
 }
 .live-box {
@@ -1484,17 +1484,17 @@ button { font: inherit; color: inherit; }
   text-align: center;
 }
 .page-hero__bg {
-  /* 公式背景写真を暗めに（SPEC §4.1） */
+  /* 公式背景写真（SPEC §4.1）。R-005-b で重ねを弱め、写真の位置を下げてカーテンの赤が見えるように */
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(11, 5, 7, .6) 0%, rgba(11, 5, 7, .3) 45%, var(--bg) 100%),
-    url("img/bg-curtain.jpg") 50% 60% / cover no-repeat,
+    linear-gradient(180deg, rgba(11, 5, 7, .35) 0%, rgba(11, 5, 7, .05) 40%, rgba(11, 5, 7, .15) 75%, var(--bg) 100%),
+    url("img/bg-curtain.jpg") 50% 80% / cover no-repeat,
     var(--bg);
   background:
-    linear-gradient(180deg, rgba(11, 5, 7, .6) 0%, rgba(11, 5, 7, .3) 45%, var(--bg) 100%),
-    image-set(url("img/bg-curtain.webp") type("image/webp"), url("img/bg-curtain.jpg") type("image/jpeg")) 50% 60% / cover no-repeat,
+    linear-gradient(180deg, rgba(11, 5, 7, .35) 0%, rgba(11, 5, 7, .05) 40%, rgba(11, 5, 7, .15) 75%, var(--bg) 100%),
+    image-set(url("img/bg-curtain.webp") type("image/webp"), url("img/bg-curtain.jpg") type("image/jpeg")) 50% 80% / cover no-repeat,
     var(--bg);
 }
 .page-hero__en {
