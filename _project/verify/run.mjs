@@ -32,10 +32,11 @@ const browser = await chromium.launch();
 const results = [];
 const pageCache = {};
 
-async function open(path, vp) {
-  const key = path + vp;
+async function open(path, vp, reducedMotion) {
+  // reducedMotion: チェックに "reducedMotion": "reduce" を書くと prefers-reduced-motion を再現（R-005-c 追加）
+  const key = path + vp + (reducedMotion || '');
   if (pageCache[key]) return pageCache[key];
-  const ctx = await browser.newContext({ viewport: VIEWPORTS[vp] });
+  const ctx = await browser.newContext({ viewport: VIEWPORTS[vp], ...(reducedMotion ? { reducedMotion } : {}) });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
@@ -43,7 +44,7 @@ async function open(path, vp) {
   const failed = [];
   page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE)) failed.push(`${r.status()} ${r.url()}`); });
   await page.goto(BASE + path, { waitUntil: 'networkidle' });
-  const name = path.replace(/[\/]/g, '_').replace(/^_|_$/g, '') || 'root';
+  const name = (path.replace(/[\/]/g, '_').replace(/^_|_$/g, '') || 'root') + (reducedMotion ? '-rm' : '');
   await page.screenshot({ path: join(OUT, `${name}-${vp}.png`), fullPage: true });
   pageCache[key] = { page, errors, failed };
   return pageCache[key];
@@ -54,7 +55,7 @@ for (const c of checks) {
   for (const vp of vps) {
     let ok = false, detail = '';
     try {
-      const { page, errors, failed } = await open(c.page, vp);
+      const { page, errors, failed } = await open(c.page, vp, c.reducedMotion);
       switch (c.type) {
         case 'text': {          // ページ内に文字列が見えている
           const body = await page.evaluate(() => document.body.innerText);

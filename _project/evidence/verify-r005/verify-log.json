@@ -1,0 +1,832 @@
+{
+ "a": [
+  {
+   "path": "/",
+   "vp": "pc",
+   "refs": [
+    "assets/style.css?v=20261205",
+    "assets/main.js?v=20261205"
+   ],
+   "assetResp": [
+    "200 /assets/style.css?v=20261205",
+    "200 /assets/main.js?v=20261205"
+   ],
+   "styleApplied": {
+    "headerPos": "fixed",
+    "bodyBg": "rgb(11, 5, 7)",
+    "ready": true
+   },
+   "menu": null,
+   "faq": null,
+   "hscroll": [
+    1280,
+    1280
+   ],
+   "errors": [],
+   "bad": []
+  },
+  {
+   "path": "/",
+   "vp": "sp",
+   "refs": [
+    "assets/style.css?v=20261205",
+    "assets/main.js?v=20261205"
+   ],
+   "assetResp": [
+    "200 /assets/style.css?v=20261205",
+    "200 /assets/main.js?v=20261205"
+   ],
+   "styleApplied": {
+    "headerPos": "fixed",
+    "bodyBg": "rgb(11, 5, 7)",
+    "ready": true
+   },
+   "menu": {
+    "open": [
+     true,
+     "true"
+    ],
+    "closed": [
+     false,
+     "false"
+    ]
+   },
+   "faq": null,
+   "hscroll": [
+    390,
+    390
+   ],
+   "errors": [],
+   "bad": []
+  },
+  {
+   "path": "/entry.html",
+   "vp": "pc",
+   "refs": [
+    "assets/style.css?v=20261205",
+    "assets/main.js?v=20261205"
+   ],
+   "assetResp": [
+    "200 /assets/style.css?v=20261205",
+    "200 /assets/main.js?v=20261205"
+   ],
+   "styleApplied": {
+    "headerPos": "fixed",
+    "bodyBg": "rgb(11, 5, 7)",
+    "ready": true
+   },
+   "menu": null,
+   "faq": null,
+   "hscroll": [
+    1280,
+    1280
+   ],
+   "errors": [],
+   "bad": []
+  },
+  {
+   "path": "/entry.html",
+   "vp": "sp",
+   "refs": [
+    "assets/style.css?v=20261205",
+    "assets/main.js?v=20261205"
+   ],
+   "assetResp": [
+    "200 /assets/style.css?v=20261205",
+    "200 /assets/main.js?v=20261205"
+   ],
+   "styleApplied": {
+    "headerPos": "fixed",
+    "bodyBg": "rgb(11, 5, 7)",
+    "ready": true
+   },
+   "menu": {
+    "open": [
+     true,
+     "true"
+    ],
+    "closed": [
+     false,
+     "false"
+    ]
+   },
+   "faq": null,
+   "hscroll": [
+    390,
+    390
+   ],
+   "errors": [],
+   "bad": []
+  },
+  {
+   "path": "/faq.html",
+   "vp": "pc",
+   "refs": [
+    "assets/style.css?v=20261205",
+    "assets/main.js?v=20261205"
+   ],
+   "assetResp": [
+    "200 /assets/style.css?v=20261205",
+    "200 /assets/main.js?v=20261205"
+   ],
+   "styleApplied": {
+    "headerPos": "fixed",
+    "bodyBg": "rgb(11, 5, 7)",
+    "ready": true
+   },
+   "menu": null,
+   "faq": {
+    "all": 12,
+    "live": 3,
+    "liveCats": [
+     "live"
+    ],
+    "pressed": "true"
+   },
+   "hscroll": [
+    1280,
+    1280
+   ],
+   "errors": [],
+   "bad": []
+  },
+  {
+   "path": "/faq.html",
+   "vp": "sp",
+   "refs": [
+    "assets/style.css?v=20261205",
+    "assets/main.js?v=20261205"
+   ],
+   "assetResp": [
+    "200 /assets/style.css?v=20261205",
+    "200 /assets/main.js?v=20261205"
+   ],
+   "styleApplied": {
+    "headerPos": "fixed",
+    "bodyBg": "rgb(11, 5, 7)",
+    "ready": true
+   },
+   "menu": {
+    "open": [
+     true,
+     "true"
+    ],
+    "closed": [
+     false,
+     "false"
+    ]
+   },
+   "faq": {
+    "all": 12,
+    "live": 3,
+    "liveCats": [
+     "live"
+    ],
+    "pressed": "true"
+   },
+   "hscroll": [
+    390,
+    390
+   ],
+   "errors": [],
+   "bad": []
+  }
+ ],
+ "b": {
+  "before": {
+   "hero-pc": "/home/user/utadama-gp/_project/evidence/verify-r005/b-before-hero-pc.png",
+   "live-pc": "/home/user/utadama-gp/_project/evidence/verify-r005/b-before-live-pc.png",
+   "judges-pc": "/home/user/utadama-gp/_project/evidence/verify-r005/b-before-judges-pc.png",
+   "entryhero-pc": "/home/user/utadama-gp/_project/evidence/verify-r005/b-before-entryhero-pc.png",
+   "faqhero-pc": "/home/user/utadama-gp/_project/evidence/verify-r005/b-before-faqhero-pc.png",
+   "hero-sp": "/home/user/utadama-gp/_project/evidence/verify-r005/b-before-hero-sp.png",
+   "live-sp": "/home/user/utadama-gp/_project/evidence/verify-r005/b-before-live-sp.png",
+   "judges-sp": "/home/user/utadama-gp/_project/evidence/verify-r005/b-before-judges-sp.png",
+   "entryhero-sp": "/home/user/utadama-gp/_project/evidence/verify-r005/b-before-entryhero-sp.png",
+   "faqhero-sp": "/home/user/utadama-gp/_project/evidence/verify-r005/b-before-faqhero-sp.png"
+  },
+  "after": {
+   "hero-pc": "/home/user/utadama-gp/_project/evidence/verify-r005/b-after-hero-pc.png",
+   "live-pc": "/home/user/utadama-gp/_project/evidence/verify-r005/b-after-live-pc.png",
+   "judges-pc": "/home/user/utadama-gp/_project/evidence/verify-r005/b-after-judges-pc.png",
+   "entryhero-pc": "/home/user/utadama-gp/_project/evidence/verify-r005/b-after-entryhero-pc.png",
+   "faqhero-pc": "/home/user/utadama-gp/_project/evidence/verify-r005/b-after-faqhero-pc.png",
+   "hero-sp": "/home/user/utadama-gp/_project/evidence/verify-r005/b-after-hero-sp.png",
+   "live-sp": "/home/user/utadama-gp/_project/evidence/verify-r005/b-after-live-sp.png",
+   "judges-sp": "/home/user/utadama-gp/_project/evidence/verify-r005/b-after-judges-sp.png",
+   "entryhero-sp": "/home/user/utadama-gp/_project/evidence/verify-r005/b-after-entryhero-sp.png",
+   "faqhero-sp": "/home/user/utadama-gp/_project/evidence/verify-r005/b-after-faqhero-sp.png"
+  }
+ },
+ "c": {
+  "geom-pc": {
+   "before": {
+    "h1": [
+     260,
+     190.23,
+     760,
+     222.88
+    ],
+    "logo": [
+     360,
+     190.23,
+     560,
+     200.47
+    ],
+    "year": [
+     527.19,
+     357.11,
+     225.63,
+     56
+    ],
+    "copy": [
+     260,
+     439.11,
+     760,
+     79.19
+    ]
+   },
+   "after": {
+    "h1": [
+     260,
+     190.23,
+     760,
+     222.88
+    ],
+    "logo": [
+     360,
+     190.23,
+     560,
+     200.47
+    ],
+    "year": [
+     527.19,
+     357.11,
+     225.63,
+     56
+    ],
+    "copy": [
+     260,
+     439.11,
+     760,
+     79.19
+    ]
+   }
+  },
+  "geom-sp": {
+   "before": {
+    "h1": [
+     16,
+     185,
+     358,
+     141.78
+    ],
+    "logo": [
+     16,
+     185,
+     358,
+     128.16
+    ],
+    "year": [
+     124.31,
+     291.69,
+     141.36,
+     35.09
+    ],
+    "copy": [
+     16,
+     352.78,
+     358,
+     61.75
+    ]
+   },
+   "after": {
+    "h1": [
+     16,
+     185,
+     358,
+     141.78
+    ],
+    "logo": [
+     16,
+     185,
+     358,
+     128.16
+    ],
+    "year": [
+     124.31,
+     291.69,
+     141.36,
+     35.09
+    ],
+    "copy": [
+     16,
+     352.78,
+     358,
+     61.75
+    ]
+   }
+  },
+  "anim-pc-no-preference": {
+   "pic": {
+    "animationName": "flame-sway",
+    "transform": "matrix(1, 0, 0.0255394, 1, 0, 0)",
+    "filter": "none",
+    "transformOrigin": "278.32px 150.352px"
+   },
+   "img": {
+    "animationName": "flame-flicker, flame-glow",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "filter": "brightness(1.01215) drop-shadow(rgba(255, 137, 51, 0.624) 0p",
+    "transformOrigin": "278.32px 150.352px"
+   },
+   "currentSrc": [
+    "logo-text.webp",
+    "logo-flame.webp"
+   ],
+   "imgs": [
+    {
+     "alt": "歌魂GP",
+     "ariaHidden": null,
+     "picAriaHidden": null
+    },
+    {
+     "alt": "",
+     "ariaHidden": "true",
+     "picAriaHidden": "true"
+    }
+   ],
+   "h1Text": "2027",
+   "getAnimations": [
+    "flame-sway@hero-logo__flame",
+    "flame-flicker@hero-logo__flame-img",
+    "flame-glow@hero-logo__flame-img",
+    "scroll-line@hero__scroll",
+    "xfade@judge-ph",
+    "xfade@judge-ph judge-ph--b",
+    "xfade@judge-ph judge-ph--c",
+    "xfade@judge-ph judge-ph--b",
+    "xfade@judge-ph",
+    "xfade@judge-ph judge-ph--c",
+    "xfade@judge-ph judge-ph--c",
+    "xfade@judge-ph",
+    "xfade@judge-ph judge-ph--b",
+    "xfade@judge-ph",
+    "xfade@judge-ph judge-ph--c",
+    "xfade@judge-ph judge-ph--b",
+    "marquee@marquee__track"
+   ]
+  },
+  "aria": "- heading \"歌魂GP 2027\" [level=1]:\n  - img \"歌魂GP\"\n  - text: \"2027\"",
+  "anim-pc-reduce": {
+   "pic": {
+    "animationName": "none",
+    "transform": "none",
+    "filter": "none",
+    "transformOrigin": "278.32px 150.352px"
+   },
+   "img": {
+    "animationName": "none",
+    "transform": "none",
+    "filter": "none",
+    "transformOrigin": "278.32px 150.352px"
+   },
+   "currentSrc": [
+    "logo-text.webp",
+    "logo-flame.webp"
+   ],
+   "imgs": [
+    {
+     "alt": "歌魂GP",
+     "ariaHidden": null,
+     "picAriaHidden": null
+    },
+    {
+     "alt": "",
+     "ariaHidden": "true",
+     "picAriaHidden": "true"
+    }
+   ],
+   "h1Text": "2027",
+   "getAnimations": []
+  },
+  "anim-sp-no-preference": {
+   "pic": {
+    "animationName": "flame-sway",
+    "transform": "matrix(1, 0, 0.0271986, 1, 0, 0)",
+    "filter": "none",
+    "transformOrigin": "177.926px 96.1172px"
+   },
+   "img": {
+    "animationName": "flame-flicker, flame-glow",
+    "transform": "matrix(0.999762, 0, 0, 1.00048, 0, 0)",
+    "filter": "brightness(1.02472) drop-shadow(rgba(255, 134, 50, 0.635) 0p",
+    "transformOrigin": "177.926px 96.1172px"
+   },
+   "currentSrc": [
+    "logo-text.webp",
+    "logo-flame.webp"
+   ],
+   "imgs": [
+    {
+     "alt": "歌魂GP",
+     "ariaHidden": null,
+     "picAriaHidden": null
+    },
+    {
+     "alt": "",
+     "ariaHidden": "true",
+     "picAriaHidden": "true"
+    }
+   ],
+   "h1Text": "2027",
+   "getAnimations": [
+    "flame-sway@hero-logo__flame",
+    "flame-flicker@hero-logo__flame-img",
+    "flame-glow@hero-logo__flame-img",
+    "scroll-line@hero__scroll",
+    "xfade@judge-ph",
+    "xfade@judge-ph judge-ph--b",
+    "xfade@judge-ph judge-ph--c",
+    "xfade@judge-ph judge-ph--b",
+    "xfade@judge-ph",
+    "xfade@judge-ph judge-ph--c",
+    "xfade@judge-ph judge-ph--c",
+    "xfade@judge-ph",
+    "xfade@judge-ph judge-ph--b",
+    "xfade@judge-ph",
+    "xfade@judge-ph judge-ph--c",
+    "xfade@judge-ph judge-ph--b",
+    "marquee@marquee__track"
+   ]
+  },
+  "anim-sp-reduce": {
+   "pic": {
+    "animationName": "none",
+    "transform": "none",
+    "filter": "none",
+    "transformOrigin": "177.926px 96.1172px"
+   },
+   "img": {
+    "animationName": "none",
+    "transform": "none",
+    "filter": "none",
+    "transformOrigin": "177.926px 96.1172px"
+   },
+   "currentSrc": [
+    "logo-text.webp",
+    "logo-flame.webp"
+   ],
+   "imgs": [
+    {
+     "alt": "歌魂GP",
+     "ariaHidden": null,
+     "picAriaHidden": null
+    },
+    {
+     "alt": "",
+     "ariaHidden": "true",
+     "picAriaHidden": "true"
+    }
+   ],
+   "h1Text": "2027",
+   "getAnimations": []
+  },
+  "frames-pc": {
+   "bb": {
+    "x": 260,
+    "y": 190.234375,
+    "width": 760,
+    "height": 222.875
+   },
+   "files": [
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-pc-no-preference-f0.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-pc-no-preference-f1.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-pc-no-preference-f2.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-pc-no-preference-f3.png"
+   ],
+   "srcs": [
+    "logo-text.webp:1000",
+    "logo-flame.webp:1000"
+   ],
+   "flameBox": [
+    358.8162536621094,
+    190.234375,
+    561.578369140625,
+    200.46875
+   ]
+  },
+  "frames-pc-rm": {
+   "bb": {
+    "x": 260,
+    "y": 190.234375,
+    "width": 760,
+    "height": 222.875
+   },
+   "files": [
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-pc-reduce-f0.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-pc-reduce-f1.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-pc-reduce-f2.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-pc-reduce-f3.png"
+   ],
+   "srcs": [
+    "logo-text.webp:1000",
+    "logo-flame.webp:1000"
+   ],
+   "flameBox": [
+    360,
+    190.234375,
+    560,
+    200.46875
+   ]
+  },
+  "align-pc": {
+   "before": {
+    "bb": {
+     "x": 260,
+     "y": 190.234375,
+     "width": 760,
+     "height": 222.875
+    },
+    "files": [
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-before-pc-reduce-f0.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-before-pc-reduce-f1.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-before-pc-reduce-f2.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-before-pc-reduce-f3.png"
+    ],
+    "srcs": [
+     "logo-neon.webp:1000"
+    ],
+    "flameBox": null
+   },
+   "after": {
+    "bb": {
+     "x": 260,
+     "y": 190.234375,
+     "width": 760,
+     "height": 222.875
+    },
+    "files": [
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-after-pc-reduce-f0.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-after-pc-reduce-f1.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-after-pc-reduce-f2.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-after-pc-reduce-f3.png"
+    ],
+    "srcs": [
+     "logo-text.webp:1000",
+     "logo-flame.webp:1000"
+    ],
+    "flameBox": [
+     360,
+     190.234375,
+     560,
+     200.46875
+    ]
+   },
+   "png": {
+    "bb": {
+     "x": 260,
+     "y": 190.265625,
+     "width": 760,
+     "height": 222.8125
+    },
+    "files": [
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-afterpng-pc-reduce-f0.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-afterpng-pc-reduce-f1.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-afterpng-pc-reduce-f2.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-afterpng-pc-reduce-f3.png"
+    ],
+    "srcs": [
+     "logo-text.png:760",
+     "logo-flame.png:760"
+    ],
+    "flameBox": [
+     360,
+     190.265625,
+     560,
+     200.40625
+    ]
+   }
+  },
+  "geom-png-pc": {
+   "webp": [
+    [
+     360,
+     190.23,
+     560,
+     200.47
+    ],
+    [
+     360,
+     190.23,
+     560,
+     200.47
+    ]
+   ],
+   "png": [
+    [
+     360,
+     190.27,
+     560,
+     200.41
+    ],
+    [
+     360,
+     190.27,
+     560,
+     200.41
+    ]
+   ],
+   "cur": [
+    "logo-text.png",
+    "logo-flame.png"
+   ],
+   "year": [
+    527.19,
+    357.08,
+    225.63,
+    56
+   ]
+  },
+  "frames-sp": {
+   "bb": {
+    "x": 16,
+    "y": 185,
+    "width": 358,
+    "height": 141.78125
+   },
+   "files": [
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-sp-no-preference-f0.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-sp-no-preference-f1.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-sp-no-preference-f2.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-sp-no-preference-f3.png"
+   ],
+   "srcs": [
+    "logo-text.webp:1000",
+    "logo-flame.webp:1000"
+   ],
+   "flameBox": [
+    14.757719993591309,
+    185,
+    359.6563720703125,
+    128.15625
+   ]
+  },
+  "frames-sp-rm": {
+   "bb": {
+    "x": 16,
+    "y": 185,
+    "width": 358,
+    "height": 141.78125
+   },
+   "files": [
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-sp-reduce-f0.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-sp-reduce-f1.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-sp-reduce-f2.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-after-sp-reduce-f3.png"
+   ],
+   "srcs": [
+    "logo-text.webp:1000",
+    "logo-flame.webp:1000"
+   ],
+   "flameBox": [
+    16,
+    185,
+    358,
+    128.15625
+   ]
+  },
+  "align-sp": {
+   "before": {
+    "bb": {
+     "x": 16,
+     "y": 185,
+     "width": 358,
+     "height": 141.78125
+    },
+    "files": [
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-before-sp-reduce-f0.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-before-sp-reduce-f1.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-before-sp-reduce-f2.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-before-sp-reduce-f3.png"
+    ],
+    "srcs": [
+     "logo-neon.webp:1000"
+    ],
+    "flameBox": null
+   },
+   "after": {
+    "bb": {
+     "x": 16,
+     "y": 185,
+     "width": 358,
+     "height": 141.78125
+    },
+    "files": [
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-after-sp-reduce-f0.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-after-sp-reduce-f1.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-after-sp-reduce-f2.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-after-sp-reduce-f3.png"
+    ],
+    "srcs": [
+     "logo-text.webp:1000",
+     "logo-flame.webp:1000"
+    ],
+    "flameBox": [
+     16,
+     185,
+     358,
+     128.15625
+    ]
+   },
+   "png": {
+    "bb": {
+     "x": 16,
+     "y": 185.015625,
+     "width": 358,
+     "height": 141.75
+    },
+    "files": [
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-afterpng-sp-reduce-f0.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-afterpng-sp-reduce-f1.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-afterpng-sp-reduce-f2.png",
+     "/home/user/utadama-gp/_project/evidence/verify-r005/c-align-afterpng-sp-reduce-f3.png"
+    ],
+    "srcs": [
+     "logo-text.png:760",
+     "logo-flame.png:760"
+    ],
+    "flameBox": [
+     16,
+     185.015625,
+     358,
+     128.125
+    ]
+   }
+  },
+  "geom-png-sp": {
+   "webp": [
+    [
+     16,
+     185,
+     358,
+     128.16
+    ],
+    [
+     16,
+     185,
+     358,
+     128.16
+    ]
+   ],
+   "png": [
+    [
+     16,
+     185.02,
+     358,
+     128.13
+    ],
+    [
+     16,
+     185.02,
+     358,
+     128.13
+    ]
+   ],
+   "cur": [
+    "logo-text.png",
+    "logo-flame.png"
+   ],
+   "year": [
+    124.31,
+    291.67,
+    141.36,
+    35.09
+   ]
+  },
+  "zoom": {
+   "bb": {
+    "x": 260,
+    "y": 190.234375,
+    "width": 760,
+    "height": 222.875
+   },
+   "files": [
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-zoom-pc-no-preference-f0.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-zoom-pc-no-preference-f1.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-zoom-pc-no-preference-f2.png",
+    "/home/user/utadama-gp/_project/evidence/verify-r005/c-zoom-pc-no-preference-f3.png"
+   ],
+   "srcs": [
+    "logo-text.webp:1000",
+    "logo-flame.webp:1000"
+   ],
+   "flameBox": [
+    358.81658935546875,
+    190.234375,
+    561.577880859375,
+    200.46875
+   ]
+  }
+ }
+}

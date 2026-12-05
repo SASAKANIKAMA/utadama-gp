@@ -935,5 +935,52 @@
     "type": "not-exists",
     "selector": "h1 img[src*='logo-flame']:not([aria-hidden='true']):not(picture[aria-hidden='true'] img)",
     "desc": "炎レイヤーは読み上げ対象外"
+  },
+  {
+    "id": "R5-c6",
+    "page": "/",
+    "type": "css-includes",
+    "selector": "h1 .hero-logo__flame",
+    "property": "animationName",
+    "includes": "flame-sway",
+    "desc": "炎レイヤー(picture)がアニメーションしている（verify-r005）"
+  },
+  {
+    "id": "R5-c7",
+    "page": "/",
+    "type": "css-includes",
+    "selector": "h1 .hero-logo__flame-img",
+    "property": "animationName",
+    "includes": "flame-flicker",
+    "desc": "炎 img がアニメーションしている（verify-r005）"
+  },
+  {
+    "id": "R5-c8",
+    "page": "/",
+    "type": "css",
+    "selector": "h1 .hero-logo__flame",
+    "property": "animationName",
+    "equals": "none",
+    "reducedMotion": "reduce",
+    "desc": "reduced-motion で炎(picture)の動きが止まる（verify-r005）"
+  },
+  {
+    "id": "R5-c9",
+    "page": "/",
+    "type": "css",
+    "selector": "h1 .hero-logo__flame-img",
+    "property": "animationName",
+    "equals": "none",
+    "reducedMotion": "reduce",
+    "desc": "reduced-motion で炎 img の動きが止まる（verify-r005）"
+  },
+  {
+    "id": "R5-c10",
+    "page": "/",
+    "type": "css",
+    "selector": "h1 img[alt='歌魂GP']",
+    "property": "animationName",
+    "equals": "none",
+    "desc": "文字レイヤーは動かない（炎だけが動く、verify-r005）"
   }
 ]
