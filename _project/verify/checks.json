@@ -668,5 +668,195 @@
    "pc"
   ],
   "desc": "(本文に) favicon.svg 表記なし"
+ },
+ {
+  "id": "B-20b",
+  "page": "/",
+  "type": "not-exists",
+  "selector": ".curtain, .spotlight, .hero-mic, .stage-floor, .neon-logo",
+  "desc": "HERO の CSSカーテン・SVGマイク等が残っていない"
+ },
+ {
+  "id": "B-20c",
+  "page": "/",
+  "type": "css-includes",
+  "selector": ".hero__bg",
+  "property": "backgroundImage",
+  "includes": "bg-curtain",
+  "desc": "HERO 背景が公式背景写真"
+ },
+ {
+  "id": "B-21f",
+  "page": "/",
+  "type": "img-loaded",
+  "selector": "img[src*='logo-neon']",
+  "desc": "ネオンロゴ画像が実際に読み込まれる（index）"
+ },
+ {
+  "id": "B-21g",
+  "page": "/entry.html",
+  "type": "img-loaded",
+  "selector": "img[src*='logo-neon']",
+  "desc": "ネオンロゴ画像が実際に読み込まれる（entry）"
+ },
+ {
+  "id": "B-21h",
+  "page": "/faq.html",
+  "type": "img-loaded",
+  "selector": "img[src*='logo-neon']",
+  "desc": "ネオンロゴ画像が実際に読み込まれる（faq）"
+ },
+ {
+  "id": "B-21i",
+  "page": "/entry.html",
+  "type": "selector",
+  "selector": "footer img[alt='歌魂GP']",
+  "desc": "entry フッターにロゴ画像"
+ },
+ {
+  "id": "B-21j",
+  "page": "/faq.html",
+  "type": "selector",
+  "selector": "footer img[alt='歌魂GP']",
+  "desc": "faq フッターにロゴ画像"
+ },
+ {
+  "id": "B-22a",
+  "page": "/",
+  "type": "css-includes",
+  "selector": ".live",
+  "pseudo": "::after",
+  "property": "backgroundImage",
+  "includes": "bg-curtain",
+  "desc": "LIVE 背景が公式背景写真"
+ },
+ {
+  "id": "B-22b",
+  "page": "/entry.html",
+  "type": "css-includes",
+  "selector": ".page-hero__bg",
+  "property": "backgroundImage",
+  "includes": "bg-curtain",
+  "desc": "entry page-hero 背景が公式背景写真"
+ },
+ {
+  "id": "B-22c",
+  "page": "/faq.html",
+  "type": "css-includes",
+  "selector": ".page-hero__bg",
+  "property": "backgroundImage",
+  "includes": "bg-curtain",
+  "desc": "faq page-hero 背景が公式背景写真"
+ },
+ {
+  "id": "B-22d",
+  "page": "/entry.html",
+  "type": "not-exists",
+  "selector": ".curtain, .spotlight",
+  "desc": "entry に CSSカーテンが残っていない"
+ },
+ {
+  "id": "B-22e",
+  "page": "/faq.html",
+  "type": "not-exists",
+  "selector": ".curtain, .spotlight",
+  "desc": "faq に CSSカーテンが残っていない"
+ },
+ {
+  "id": "B-23d",
+  "page": "/",
+  "type": "not-exists",
+  "selector": "link[href*='favicon.svg']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "favicon.svg の参照なし（index）"
+ },
+ {
+  "id": "B-23e",
+  "page": "/entry.html",
+  "type": "not-exists",
+  "selector": "link[href*='favicon.svg']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "favicon.svg の参照なし（entry）"
+ },
+ {
+  "id": "B-23f",
+  "page": "/faq.html",
+  "type": "not-exists",
+  "selector": "link[href*='favicon.svg']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "favicon.svg の参照なし（faq）"
+ },
+ {
+  "id": "B-23g",
+  "page": "/entry.html",
+  "type": "exists",
+  "selector": "link[rel='icon'][href*='favicon.png']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "entry PNG ファビコン"
+ },
+ {
+  "id": "B-23h",
+  "page": "/faq.html",
+  "type": "exists",
+  "selector": "link[rel='icon'][href*='favicon.png']",
+  "viewports": [
+   "pc"
+  ],
+  "desc": "faq PNG ファビコン"
+ },
+ {
+  "id": "B-25a",
+  "page": "/",
+  "type": "attr-all",
+  "selector": "img",
+  "attrs": [
+   "width",
+   "height"
+  ],
+  "desc": "全 img に width/height（index）"
+ },
+ {
+  "id": "B-25b",
+  "page": "/entry.html",
+  "type": "attr-all",
+  "selector": "img",
+  "attrs": [
+   "width",
+   "height"
+  ],
+  "desc": "全 img に width/height（entry）"
+ },
+ {
+  "id": "B-25c",
+  "page": "/faq.html",
+  "type": "attr-all",
+  "selector": "img",
+  "attrs": [
+   "width",
+   "height"
+  ],
+  "desc": "全 img に width/height（faq）"
+ },
+ {
+  "id": "B-25d",
+  "page": "/",
+  "type": "img-loaded",
+  "selector": "img",
+  "desc": "index の全 img が読み込まれる（lazy 含む）"
+ },
+ {
+  "id": "B-25e",
+  "page": "/",
+  "type": "not-exists",
+  "selector": "h1 img[loading='lazy'], header img[loading='lazy']",
+  "desc": "ファーストビューの画像に lazy を付けない"
  }
 ]

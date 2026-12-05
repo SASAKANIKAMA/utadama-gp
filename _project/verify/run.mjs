@@ -82,6 +82,29 @@ for (const c of checks) {
         case 'no-errors': {     // JSエラー・404 が無い
           ok = errors.length === 0 && failed.length === 0; detail = [...errors, ...failed].join(' | '); break;
         }
+        case 'not-exists': {    // 要素が DOM に存在しない（廃止した要素の復活防止）
+          const n = await page.locator(c.selector).count();
+          ok = n === 0; detail = ok ? '' : `${c.selector} が ${n} 件残っている`; break;
+        }
+        case 'css-includes': {  // computed style（擬似要素可）に文字列を含む
+          const v = await page.locator(c.selector).first().evaluate((e, [prop, pseudo]) => getComputedStyle(e, pseudo || null)[prop], [c.property, c.pseudo]);
+          ok = v.includes(c.includes); detail = ok ? '' : `${c.property}=${v.slice(0, 120)}（"${c.includes}" を含まない）`; break;
+        }
+        case 'img-loaded': {    // 対象の img がすべて読み込み成功（naturalWidth>0）
+          const imgs = page.locator(c.selector);
+          const n = await imgs.count(); const bad = [];
+          for (let i = 0; i < n; i++) {
+            const im = imgs.nth(i);
+            await im.scrollIntoViewIfNeeded().catch(() => {});
+            const nw = await im.evaluate(e => e.complete && e.naturalWidth ? e.naturalWidth : new Promise(r => { e.addEventListener('load', () => r(e.naturalWidth)); e.addEventListener('error', () => r(0)); setTimeout(() => r(e.naturalWidth), 5000); }));
+            if (!nw) bad.push(await im.getAttribute('src'));
+          }
+          ok = n > 0 && bad.length === 0; detail = n ? bad.join(', ') : `${c.selector} が 0 件`; break;
+        }
+        case 'attr-all': {      // 対象要素すべてに属性がある
+          const missing = await page.locator(c.selector).evaluateAll((els, attrs) => els.filter(e => attrs.some(a => !e.hasAttribute(a))).map(e => e.outerHTML.slice(0, 80)), c.attrs);
+          ok = missing.length === 0; detail = missing.join(' | '); break;
+        }
         default: detail = `未知の type: ${c.type}`;
       }
     } catch (e) { detail = String(e).slice(0, 200); }

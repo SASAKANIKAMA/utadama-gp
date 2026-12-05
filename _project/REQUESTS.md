@@ -47,12 +47,12 @@
 | R-004-a | ロゴ・背景画像などから整える | 対応中 | Canva から素材取得中（_project/source/canva/README.md）。作業用コピー2件の保存承認待ち |
 | R-004-b | Canva と連携できるか確認 | 検証OK | Canva コネクタは存在（未接続）。claude.ai のコネクタ設定から接続が必要 |
 
-| B-20 | HERO 背景を Canva の背景写真に差し替え（CSSカーテン・SVGマイク廃止、SPでもマイク中央） | 実装済(未検証) | SPEC §4.1 |
-| B-21 | h1・ヘッダー・フッターのロゴをネオンロゴ画像に差し替え（alt=歌魂GP） | 実装済(未検証) | SPEC §4.1 |
-| B-22 | 他セクション（LIVE 等）の CSS カーテンを背景写真に置き換え | 実装済(未検証) | SPEC §4.1 |
-| B-23 | ファビコン・apple-touch-icon を赤×黄ロゴから作成、favicon.svg 削除 | 実装済(未検証) | SPEC §4.1, D-014 |
-| B-24 | OGP 画像を背景写真＋ネオンロゴで作り直し | 実装済(未検証) | SPEC §4.1 |
-| B-25 | 画像の重さ（背景≤300KB、ロゴ≤150KB）と表示速度 | 実装済(未検証) | SPEC §4.1 |
+| B-20 | HERO 背景を Canva の背景写真に差し替え（CSSカーテン・SVGマイク廃止、SPでもマイク中央） | 検証OK（verify-canva, 849bb0f）: .hero__bg=bg-curtain(webp/jpg image-set) style.css:527-540、.curtain/.spotlight/.hero-mic/.stage-floor/SVG を HTML・CSS とも grep 0件。SPでマイク x≈200/390 で中央（_project/evidence/verify-canva/hero-bgonly-sp.png）。文字背景の平均コントラスト 16〜18.6:1（実測）。※2027 はマイク頭部と重なり局所的に低いが発光シャドウで判読可（_project/evidence/verify-canva/hero-sp.png）。チェック B-20b/c | SPEC §4.1 |
+| B-21 | h1・ヘッダー・フッターのロゴをネオンロゴ画像に差し替え（alt=歌魂GP） | 検証OK（verify-canva）: h1 picture(webp1000/png760) alt=歌魂GP、ヘッダー・フッター3ページとも logo-neon-sm.png alt=歌魂GP、naturalWidth>0 全件、webp/png/sm とも 200。a.logo タップ領域 108×44（ヘッダー）/153×48（フッター）。_project/evidence/verify-canva/index-pc-fv.png, index-sp-footer.png。チェック B-21f〜j | SPEC §4.1 |
+| B-22 | 他セクション（LIVE 等）の CSS カーテンを背景写真に置き換え | 検証OK（verify-canva）: .live::after・.page-hero__bg(entry/faq)・.judge-ph 基本形が bg-curtain に置換（style.css:1052,1233,1486）。旧 curtain/spotlight/neon-flicker/curtain-sheen/spot-breathe/fire-flicker は CSS に残骸なし、表示崩れなし（_project/evidence/verify-canva/live-sp.png, judge-ph-base-sp.png, entry-sp-fv.png, faq-pc-fv.png）。※SPメニューのボタンに「ひだ」模様（style.css:455-458、既存）は背景ではないため対象外と判断。チェック B-22a〜e | SPEC §4.1 |
+| B-23 | ファビコン・apple-touch-icon を赤×黄ロゴから作成、favicon.svg 削除 | 検証OK（verify-canva）: assets/favicon.png 64×64、apple-touch-icon.png 180×180、3ページの head から参照。favicon.svg はファイル無し（サブパスで 404）・参照0件。目視「魂🔥」（_project/evidence/verify-canva/favicon-x.png, apple-touch-icon-x.png, favicon-16px.png）。チェック B-23d〜h | SPEC §4.1, D-014 |
+| B-24 | OGP 画像を背景写真＋ネオンロゴで作り直し | 検証OK（verify-canva）: assets/ogp.jpg 1200×630 58KB。目視: 歌魂🔥GP／2027／エントリー期間 2026.12.26(土)〜2027.1.1(金)／結果発表配信 2027.1.10(日) 21:00〜 → brief.md:9,16 と一致（曜日含む）。og:image は3ページとも絶対URL＋1200/630 | SPEC §4.1 |
+| B-25 | 画像の重さ（背景≤300KB、ロゴ≤150KB）と表示速度 | 検証OK（verify-canva）: bg-curtain.webp 14KB/jpg 54KB（≤300KB）、logo-neon.webp 80KB/png 147KB/sm 41KB（≤150KB、D-017）。hero ロゴ表示 560px に対し 1000/760px。全 img に width/height（index/entry/faq）、ファーストビュー(h1・ヘッダー)は lazy なし＋fetchpriority=high、フッター・アーカイブは lazy で実際に読み込まれる（_project/evidence/verify-canva/archives-sp.png）。チェック B-25a〜e | SPEC §4.1 |
 
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
@@ -67,3 +67,4 @@
 - 2026-12-05 #4: 「まず、ロゴや背景画像などから整えますか / Canvaと連携って出来る？」
 - 2026-12-05 #5: 「歌魂GPというワードが入っているページに諸々素材があるよ」
 - 2026-12-05 #6: 「1はOK、2はA」（Canva 作業用コピーの保存OK／ロゴはネオンで統一し赤×黄は小さい場所だけ）
+- 2026-12-05 検証 verify-canva（検証担当、対象 849bb0f 未push）: run.mjs 155/155 PASS → チェック22件追加（run.mjs に not-exists/css-includes/img-loaded/attr-all 型を追加）で 194/194 PASS。B-20〜B-25 検証OK。3ページ×PC/SP 横スクロールなし・JSエラー/404 0件・SPメニュー開閉・FAQ絞り込み OK、HTML 文言差分なし（画像・属性のみ）。Pages サブパス（python http.server /utadama-gp/）で画像全件 200。証拠 _project/evidence/verify-canva/
