@@ -44,6 +44,9 @@
 | R-003-a | 歌魂GPサイトを singer-diagnosis から新しいリポジトリ（新しいフォルダー）へ引っ越す | 検証OK | verify-move（対象 utadama-gp 5ec1dfb）: 旧 singer-diagnosis/utadama-gp/ と diff → 差分は index/entry/faq の og:url・og:image（index.html:15-16, entry.html:14-15, faq.html:14-15）と X共有URL（index.html:526）のホスト・パスのみ、assets/ は完全一致。_project/ 差分は SPEC v0.6（§12行・変更履歴）、DECISIONS D-012 追加、checks.json の page パス `/utadama-gp/`→`/` のみ。公開ファイル（html/assets）に旧URL 0件（残りは D-003/D-004/D-007、R-003 行、CLAUDE.md:6、evidence 過去ログのみ）。/home/user を python http.server で配信し /utadama-gp/ サブパスで3頁×PC1280/SP390 を Playwright 確認: CSS/JS/画像/favicon/Google Fonts 全て 200、4xx・requestfailed・JSエラー 0、横スクロールなし、SPメニュー開閉OK（aria-expanded true→false）、FAQ 審査→3件/すべて→12件、内部リンク4件 200。git status クリーン・追跡41ファイル（最大 156KB、research/screenshots と evidence の png は .gitignore で除外）。checks M-01〜M-07（新URLの og:url/og:image/X共有）追加、run.mjs 142/142 PASS。証拠 _project/evidence/verify-move/（*-pc.png, *-sp.png, *-sp-menu.png, faq-*-filter-judge.png, playwright-log.json）。注: 新リポジトリは remote 未設定＝GitHub 作成・push・Pages 有効化は未実施（公開は別作業） |
 | R-003-b | singer-diagnosis（既存の診断サイト）は使用中なので影響を与えない | 検証OK | verify-move: `git -C singer-diagnosis diff 4608794 --stat -- index.html app.js data.js images` 空。4608794 以降の変更は _project/・utadama-gp/・.claude/・.gitignore のみ。origin/main は 4608794 のまま（作業は claude/kaasoul-gp-official-site-2evuvl ブランチ）。注: 同ブランチにはまだ utadama-gp/ が残るため、main にマージすると旧URLにも公開される点に注意 |
 
+| R-004-a | ロゴ・背景画像などから整える | 未着手(Canva連携待ち) | |
+| R-004-b | Canva と連携できるか確認 | 検証OK | Canva コネクタは存在（未接続）。claude.ai のコネクタ設定から接続が必要 |
+
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
 - 2026-11-29 #2: 「1. YouTubeとXで過去内容は調べて / 今回の概要はこちら（スプレッドシートURL） 2. 調べてわかることは聞かないで 3. リポジトリとは? おすすめでいいけど 4. GitHub Pagesでいいよ」
@@ -54,3 +57,4 @@
 
 - 2026-12-05 #3: 「singer-diagnosis は以下で使っていると思うが、新しいフォルダーを作ってそっちにお引越しして」
 - 2026-12-05 検証 verify-move（検証担当、対象 utadama-gp 5ec1dfb）: R-003-a / R-003-b 検証OK。checks M-01〜M-07 追加で run.mjs 142/142 PASS。証拠 _project/evidence/verify-move/
+- 2026-12-05 #4: 「まず、ロゴや背景画像などから整えますか / Canvaと連携って出来る？」
