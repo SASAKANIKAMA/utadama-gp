@@ -3,7 +3,7 @@
   "server": "python3 -m http.server 8790 / Playwright chromium",
   "pc_1280": {"scrollWidth": 1280, "clientWidth": 1280, "btnTag": "SPAN", "href": null, "ariaDisabled": "true", "linksInForm": 0, "tabIndex": -1, "cursor": "not-allowed", "btnBg": "rgb(34,16,26)", "btnColor": "rgb(251,239,241)", "border": "dashed rgb(248,179,187)", "smallColor": "rgb(254,188,92)", "noteColor": "rgb(201,169,176)", "dataTbd": ["Q-006","Q-006"], "chipNav": {"hash": "#form", "formTop": 84}, "jsErrors": 0, "badResponses": 0},
   "sp_390": {"scrollWidth": 390, "clientWidth": 390, "btnTag": "SPAN", "href": null, "ariaDisabled": "true", "linksInForm": 0, "tabIndex": -1, "dataTbd": ["Q-006","Q-006"], "chipNav": {"hash": "#form", "formTop": 76}, "jsErrors": 0, "badResponses": 0},
-  "negative_test_new_checks": {"remove data-tbd -> R6-c7 missing": 1, "a.btn href=# -> R6-c5 matches": 0, "R6-c6 matches": 1, "a.btn href=forms.gle -> R6-c5": 1, "R6-c6": 0},
+  "negative_test_new_checks": {"remove data-tbd -> R7-c7 missing": 1, "a.btn href=# -> R7-c5 matches": 0, "R7-c6 matches": 1, "a.btn href=forms.gle -> R7-c5": 1, "R7-c6": 0},
   "run_mjs": "240/240 PASS",
   "screenshots_local_gitignored": ["how-pc.png","how-sp.png","form-pc.png","form-sp.png","full-pc.png","full-sp.png","after-chip-pc.png","after-chip-sp.png"]
 }
