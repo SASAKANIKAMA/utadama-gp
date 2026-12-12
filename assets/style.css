@@ -2121,3 +2121,10 @@ button { font: inherit; color: inherit; }
   font-weight: 900;
   letter-spacing: .04em;
 }
+
+/* エントリーフォームのボタン（R-007-c）。受付開始前は押せない表示 */
+.entry-form { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 16px 0 20px; }
+.entry-form .btn { width: 100%; max-width: 360px; }
+.btn--primary.btn--disabled { background: var(--surface-2); color: var(--text); border: 2px dashed var(--neon); box-shadow: none; cursor: not-allowed; }
+.btn--disabled:hover { transform: none; box-shadow: none; }
+.btn--disabled small { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--accent); }

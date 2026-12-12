@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261205">
+  <link rel="stylesheet" href="assets/style.css?v=20261212">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
@@ -103,6 +103,7 @@
       <ul class="chips" aria-label="ページ内リンク" style="margin-bottom:32px">
         <li><a class="chip" href="#period">エントリー期間</a></li>
         <li><a class="chip" href="#how">応募方法</a></li>
+        <li><a class="chip" href="#form">エントリーフォーム</a></li>
         <li><a class="chip" href="#rules">応募条件</a></li>
         <li><a class="chip" href="#caution">注意事項</a></li>
         <li><a class="chip" href="#schedule">スケジュール</a></li>
@@ -122,6 +123,13 @@
           <dd class="guide__body">
             <p data-tbd="Q-006"><strong>応募方法の詳細は、決まり次第、公式Xでお知らせします。</strong></p>
             <p>見逃さないよう、歌魂GP 公式X（<a href="https://x.com/utaite_damashii" target="_blank" rel="noopener">@utaite_damashii</a>）をフォローしてお待ちください。</p>
+            <!-- エントリーフォーム（R-007-c）。forms.gle のURLが決まったら、下の span を
+                 <a class="btn btn--primary" href="フォームURL" target="_blank" rel="noopener">エントリーフォームへ <svg class="btn__ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                 に置き換え、注記の data-tbd を外す。 -->
+            <div class="entry-form" id="form">
+              <span class="btn btn--primary btn--disabled" aria-disabled="true" data-tbd="Q-006">エントリーフォーム <small>12.26(土) 受付開始</small></span>
+              <p class="note" data-tbd="Q-006">※フォームのURLは、決まり次第、公式Xでお知らせします。</p>
+            </div>
             <div class="ref-box">
               <p class="ref-box__title"><span class="label">参考</span>第2回（歌魂GP2025）の応募方法</p>
               <ol class="steps">
@@ -250,6 +258,6 @@
 
 <a class="to-top" href="#top" aria-label="ページの先頭へ">▲</a>
 
-<script src="assets/main.js?v=20261205" defer></script>
+<script src="assets/main.js?v=20261212" defer></script>
 </body>
 </html>
