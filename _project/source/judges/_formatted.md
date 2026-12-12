@@ -63,7 +63,7 @@
   - 歌魂GP2025 第2位
   - 歌コレ2026秋 TOP100ランキング 4位
   - 1st ONEMAN LIVE『VOLTAGE』（2026.9.20 西永福JAM）
-- リンク: X @bol9949396 ／ YouTube @bolanteenchannel
+- リンク: X @Bol99493962 ／ YouTube @bolanteenchannel
 - 出典メモ: 「歌魂GP2025 第2位」は本人の提出文。掲載はユーザーが了承（R-008-b、D-026）。
 
 ## 6. MaCky:
