@@ -974,56 +974,65 @@ button { font: inherit; color: inherit; }
 }
 .tl-item--live .tl-item__date .time { color: var(--accent); }
 
-/* POINT（B-07） */
-.points {
-  display: grid;
-  gap: 12px;
-  list-style: none;
-}
-.point {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 16px;
-  align-items: center;
-  padding: 18px 18px;
+/* POINT（B-07 → R-015-a / D-034: 過去フライヤー「審査項目」寄せ。番号・カード枠なし、炎＋太字の項目名＋短い説明、カーテン背景） */
+.point-sec {
+  isolation: isolate;
   overflow: hidden;
 }
-.point::after {
-  /* 右上の淡い光 */
+.point-sec::after {
+  /* 背景に暗めの公式背景写真（文字の可読性のため暗い重ね） */
   content: "";
   position: absolute;
-  right: -40px; top: -40px;
-  width: 120px; height: 120px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 59, 92, .22), transparent 70%);
-  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--bg) 0%, rgba(11, 5, 7, .6) 14%, rgba(11, 5, 7, .62) 86%, var(--bg) 100%),
+    url("img/bg-curtain.jpg") 50% 50% / cover no-repeat;
+  background:
+    linear-gradient(180deg, var(--bg) 0%, rgba(11, 5, 7, .6) 14%, rgba(11, 5, 7, .62) 86%, var(--bg) 100%),
+    image-set(url("img/bg-curtain.webp") type("image/webp"), url("img/bg-curtain.jpg") type("image/jpeg")) 50% 50% / cover no-repeat;
 }
-.point__num {
-  grid-row: span 2;
-  min-width: 56px;
-  font-family: var(--font-en);
-  font-weight: 800;
-  font-size: 40px;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--neon);
-  text-shadow: 0 0 14px rgba(255, 59, 92, .55);
+.points {
+  display: grid;
+  gap: 28px;
+  max-width: 880px;
+  margin: 0 auto;
+  list-style: none;
+  text-align: center;
 }
 .point__title {
-  font-size: 21px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 24px;
   font-weight: 900;
-  letter-spacing: .08em;
-  color: var(--neon-core);
-  text-shadow: 0 0 10px rgba(255, 59, 92, .75);
+  line-height: 1.3;
+  letter-spacing: .06em;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .85), 0 0 14px rgba(255, 59, 92, .45);
+}
+.point__icon {
+  flex: none;
+  width: auto;
+  height: 1.2em;
+  filter: drop-shadow(0 0 6px rgba(254, 140, 60, .55));
 }
 .point__text {
-  font-size: 13.5px;
-  line-height: 1.75;
-  color: #ecd6db;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .9);
 }
 
+.point-sec .flow {
+  /* カーテン背景の上で読めるよう半透明の暗い面に（R-015-a） */
+  background: rgba(11, 5, 7, .78);
+  backdrop-filter: blur(4px);
+}
 .flow {
-  margin-top: 40px;
+  margin-top: 48px;
   padding: 24px 20px;
 }
 .flow__title {
@@ -1999,9 +2008,8 @@ button { font: inherit; color: inherit; }
   .section { padding-block: 96px; }
   .date-pills { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
-  .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .point { grid-template-columns: 1fr; align-content: start; gap: 8px; padding: 24px 20px; }
-  .point__num { grid-row: auto; }
+  .points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+  .point:last-child:nth-child(odd) { grid-column: 1 / -1; } /* 5項目目は中央に */
   .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .award--gp { grid-column: 1 / -1; }
   .past-prizes__list { grid-template-columns: 1fr 1fr; }
@@ -2040,8 +2048,8 @@ button { font: inherit; color: inherit; }
   .tl-item { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; gap: 16px; }
   .tl-item__date { font-size: 17px; }
   .tl-item__body { height: 100%; }
-  .points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .awards--past { grid-template-columns: 1fr 1fr; }
+  .point__title { font-size: 28px; }
+  .point__text { font-size: 17px; }
   .past-prizes__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .past-prizes__list li { flex-direction: column; align-items: flex-start; }
   .live-box { padding: 44px 48px; }
@@ -2053,9 +2061,6 @@ button { font: inherit; color: inherit; }
   .gnav { display: block; }
   .menu-btn, .sp-menu { display: none; }
   .header-cta { margin-left: 8px; min-height: 44px; padding: 0 22px; font-size: 14px; }
-  .points { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .point { padding: 24px 18px; }
-  .point__title { font-size: 21px; }
   .judges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .judge-card { padding: 22px 20px; }
 }
@@ -2077,7 +2082,7 @@ button { font: inherit; color: inherit; }
 .btn__ext { fill: currentColor; }
 .archive__body .label { align-self: flex-start; }
 
-/* AWARD v0.2: 第3回は未定、過去回の実績を表示 */
+/* AWARD: 第3回の賞のみ（D-033 で過去回の賞は載せない） */
 .award-now {
   display: flex;
   align-items: center;
@@ -2098,31 +2103,4 @@ button { font: inherit; color: inherit; }
 }
 .award-now__title { font-size: 18px; font-weight: 900; color: #fff0d6; line-height: 1.5; }
 .award-now__text { font-size: 14px; color: var(--accent); font-weight: 700; }
-.awards-past__lead {
-  margin: 36px 0 14px;
-  text-align: center;
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--muted);
-}
-.prize-list { list-style: none; display: grid; gap: 10px; }
-.prize-list li {
-  display: grid;
-  gap: 4px;
-  padding: 12px 14px;
-  border-radius: var(--r-s);
-  background: rgba(11, 5, 7, .55);
-  border: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.7;
-}
-.prize-list__name {
-  justify-self: start;
-  padding: 1px 10px;
-  border-radius: 999px;
-  background: var(--grad-curtain);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: .04em;
-}
+

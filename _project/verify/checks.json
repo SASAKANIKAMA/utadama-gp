@@ -160,9 +160,10 @@
   {
     "id": "B-09a",
     "page": "/",
-    "type": "text",
+    "type": "not-text",
     "text": "審査員特別賞",
-    "desc": "賞"
+    "desc": "AWARD に過去大会（第2回）の賞名が残っていない（D-033）",
+    "note": "対象差し替え（2026-12-12、D-033 による仕様変更 / R-014-a）。旧: {\"type\": \"text\", \"text\": \"審査員特別賞\", \"desc\": \"賞\"}＝第2回の過去賞「審査員特別賞」の表示確認。D-033 で AWARD 欄は第3回の賞だけを載せ過去大会の賞は載せないことになったため、この文言が「消えていること」を確認する形に差し替えた。"
   },
   {
     "id": "B-10a",
@@ -454,23 +455,26 @@
   {
     "id": "V3-01-結城碧賞",
     "page": "/",
-    "type": "text",
+    "type": "not-text",
     "text": "結城碧賞",
-    "desc": "N-1 第1回審査員賞を3賞で表記（verify-v3）"
+    "desc": "AWARD に第1回の過去賞「結城碧賞」が残っていない（D-033）",
+    "note": "対象差し替え（2026-12-12、D-033 による仕様変更 / R-014-a）。旧: {\"type\": \"text\", \"text\": \"結城碧賞\", \"desc\": \"N-1 第1回審査員賞を3賞で表記（verify-v3）\"}＝verify-v3 N-1 第1回審査員賞を3賞で表記していることの確認。D-033 で AWARD 欄は第3回の賞だけを載せ過去大会の賞は載せないことになったため、この文言が「消えていること」を確認する形に差し替えた。"
   },
   {
     "id": "V3-01-プレコ賞",
     "page": "/",
-    "type": "text",
+    "type": "not-text",
     "text": "プレコ賞",
-    "desc": "N-1 第1回審査員賞を3賞で表記（verify-v3）"
+    "desc": "AWARD に第1回の過去賞「プレコ賞」が残っていない（D-033）",
+    "note": "対象差し替え（2026-12-12、D-033 による仕様変更 / R-014-a）。旧: {\"type\": \"text\", \"text\": \"プレコ賞\", \"desc\": \"N-1 第1回審査員賞を3賞で表記（verify-v3）\"}＝verify-v3 N-1 第1回審査員賞を3賞で表記していることの確認。D-033 で AWARD 欄は第3回の賞だけを載せ過去大会の賞は載せないことになったため、この文言が「消えていること」を確認する形に差し替えた。"
   },
   {
     "id": "V3-01-ogi-賞",
     "page": "/",
-    "type": "text",
+    "type": "not-text",
     "text": "ogi-賞",
-    "desc": "N-1 第1回審査員賞を3賞で表記（verify-v3）"
+    "desc": "AWARD に第1回の過去賞「ogi-賞」が残っていない（D-033）",
+    "note": "対象差し替え（2026-12-12、D-033 による仕様変更 / R-014-a）。旧: {\"type\": \"text\", \"text\": \"ogi-賞\", \"desc\": \"N-1 第1回審査員賞を3賞で表記（verify-v3）\"}＝verify-v3 N-1 第1回審査員賞を3賞で表記していることの確認。D-033 で AWARD 欄は第3回の賞だけを載せ過去大会の賞は載せないことになったため、この文言が「消えていること」を確認する形に差し替えた。"
   },
   {
     "id": "V3-02",
@@ -1195,5 +1199,316 @@
     "type": "text",
     "text": "楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。歌魂GPを第1回から主催し、結果発表配信のメインMCも務める。",
     "desc": "笹かにかま の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）"
+  },
+  {
+    "id": "R12-3x-i",
+    "page": "/",
+    "type": "not-text",
+    "text": "前回の3倍以上",
+    "desc": "/: ARCHIVE 第2回の「（前回の3倍以上）」が無い（D-031 / R-012-a）"
+  },
+  {
+    "id": "R12-3x-e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "前回の3倍以上",
+    "desc": "/entry.html: ARCHIVE 第2回の「（前回の3倍以上）」が無い（D-031 / R-012-a）"
+  },
+  {
+    "id": "R12-3x-f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "前回の3倍以上",
+    "desc": "/faq.html: ARCHIVE 第2回の「（前回の3倍以上）」が無い（D-031 / R-012-a）"
+  },
+  {
+    "id": "R12-lead-i",
+    "page": "/",
+    "type": "not-text",
+    "text": "5つの視点で見つけ出します",
+    "desc": "/: POINT のリード文が無い（D-031 / R-012-b）"
+  },
+  {
+    "id": "R12-lead-e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "5つの視点で見つけ出します",
+    "desc": "/entry.html: POINT のリード文が無い（D-031 / R-012-b）"
+  },
+  {
+    "id": "R12-lead-f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "5つの視点で見つけ出します",
+    "desc": "/faq.html: POINT のリード文が無い（D-031 / R-012-b）"
+  },
+  {
+    "id": "R12-vote-i",
+    "page": "/",
+    "type": "not-text",
+    "text": "オーディエンス投票の形式は検討中",
+    "desc": "/: オーディエンス投票形式の検討中注記が無い（D-031・D-034 / R-012-c・R-015-b）"
+  },
+  {
+    "id": "R12-vote-e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "オーディエンス投票の形式は検討中",
+    "desc": "/entry.html: オーディエンス投票形式の検討中注記が無い（D-031・D-034 / R-012-c・R-015-b）"
+  },
+  {
+    "id": "R12-vote-f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "オーディエンス投票の形式は検討中",
+    "desc": "/faq.html: オーディエンス投票形式の検討中注記が無い（D-031・D-034 / R-012-c・R-015-b）"
+  },
+  {
+    "id": "R12-cmt-i",
+    "page": "/",
+    "type": "not-text",
+    "text": "講評コメント",
+    "desc": "/: 順位決定の講評コメント（140字程度）の記述が無い（D-031 / R-012-d）"
+  },
+  {
+    "id": "R12-cmt-e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "講評コメント",
+    "desc": "/entry.html: 順位決定の講評コメント（140字程度）の記述が無い（D-031 / R-012-d）"
+  },
+  {
+    "id": "R12-cmt-f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "講評コメント",
+    "desc": "/faq.html: 順位決定の講評コメント（140字程度）の記述が無い（D-031 / R-012-d）"
+  },
+  {
+    "id": "R12-wait-i",
+    "page": "/",
+    "type": "not-text",
+    "text": "フォローして待つ",
+    "desc": "/: JUDGES 末尾ボタンの旧文言が無い（D-032 / R-013-a）"
+  },
+  {
+    "id": "R12-wait-e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "フォローして待つ",
+    "desc": "/entry.html: JUDGES 末尾ボタンの旧文言が無い（D-032 / R-013-a）"
+  },
+  {
+    "id": "R12-wait-f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "フォローして待つ",
+    "desc": "/faq.html: JUDGES 末尾ボタンの旧文言が無い（D-032 / R-013-a）"
+  },
+  {
+    "id": "R12-past-i",
+    "page": "/",
+    "type": "not-text",
+    "text": "これまでの歌魂GPでは",
+    "desc": "/: AWARD の過去大会リードが無い（D-033 / R-014-a）"
+  },
+  {
+    "id": "R12-past-e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "これまでの歌魂GPでは",
+    "desc": "/entry.html: AWARD の過去大会リードが無い（D-033 / R-014-a）"
+  },
+  {
+    "id": "R12-past-f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "これまでの歌魂GPでは",
+    "desc": "/faq.html: AWARD の過去大会リードが無い（D-033 / R-014-a）"
+  },
+  {
+    "id": "R12-pastn-i",
+    "page": "/",
+    "type": "not-text",
+    "text": "過去大会の実績です",
+    "desc": "/: AWARD の過去大会注記が無い（D-033 / R-014-a）"
+  },
+  {
+    "id": "R12-pastn-e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "過去大会の実績です",
+    "desc": "/entry.html: AWARD の過去大会注記が無い（D-033 / R-014-a）"
+  },
+  {
+    "id": "R12-pastn-f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "過去大会の実績です",
+    "desc": "/faq.html: AWARD の過去大会注記が無い（D-033 / R-014-a）"
+  },
+  {
+    "id": "R12-a1",
+    "page": "/",
+    "type": "text",
+    "text": "応募総数 654作品",
+    "desc": "ARCHIVE 第2回は「応募総数 654作品」が残っている（R-012-a）"
+  },
+  {
+    "id": "R12-d1",
+    "page": "/",
+    "type": "text",
+    "text": "運営を含む審査員の合計得点と、オーディエンス投票のスコアを合算して順位を決定。",
+    "desc": "審査の流れ「順位決定」の合算の文は残っている（R-012-d）"
+  },
+  {
+    "id": "R12-d2",
+    "page": "/",
+    "type": "selector",
+    "selector": "#point .flow",
+    "desc": "POINT に「審査の流れ」ボックスが残っている（R-015-a）"
+  },
+  {
+    "id": "R13-a1",
+    "page": "/",
+    "type": "exists",
+    "selector": "#judges a.btn[href=\"https://x.com/utaite_damashii\"]:text-is(\"公式Xをフォローする\")",
+    "desc": "JUDGES 末尾ボタンが「公式Xをフォローする」（D-032 / R-013-a）"
+  },
+  {
+    "id": "R14-a1",
+    "page": "/",
+    "type": "not-exists",
+    "selector": "#award .awards, #award .award, #award .prize-list, #award .awards-past__lead",
+    "desc": "AWARD に過去回の賞カード・リストが無い（D-033 / R-014-a）"
+  },
+  {
+    "id": "R14-a2",
+    "page": "/",
+    "type": "exists",
+    "selector": "#award .award-now[data-tbd=\"Q-006\"]:has-text(\"第3回の賞・副賞\"):has-text(\"決まり次第、公式Xでお知らせします。\")",
+    "desc": "AWARD の第3回の賞の枠（決まり次第お知らせ）は残っている（R-014-a）"
+  },
+  {
+    "id": "R15-a1",
+    "page": "/",
+    "type": "not-exists",
+    "selector": "#point .point__num, #point .point.card, #point :text-matches(\"^\\\\s*0[1-5]\\\\s*$\")",
+    "desc": "POINT に番号 01〜05 とカード枠が無い（D-034 / R-015-a）"
+  },
+  {
+    "id": "R15-a2",
+    "page": "/",
+    "type": "not-exists",
+    "selector": "#point .points > li:nth-child(6)",
+    "desc": "POINT の項目は5つまで（R-015-a）"
+  },
+  {
+    "id": "R15-t1",
+    "page": "/",
+    "type": "exists",
+    "selector": "#point .points > li:nth-child(1):has(.point__title:text-is(\"技術力\")):has(.point__text:text-is(\"ピッチ、リズム感、MIXの質\"))",
+    "desc": "POINT 1番目が「技術力」＋説明文が現行どおり（R-015-a）"
+  },
+  {
+    "id": "R15-t2",
+    "page": "/",
+    "type": "exists",
+    "selector": "#point .points > li:nth-child(2):has(.point__title:text-is(\"個性\")):has(.point__text:text-is(\"声質を活かす独創的な表現か\"))",
+    "desc": "POINT 2番目が「個性」＋説明文が現行どおり（R-015-a）"
+  },
+  {
+    "id": "R15-t3",
+    "page": "/",
+    "type": "exists",
+    "selector": "#point .points > li:nth-child(3):has(.point__title:text-is(\"選曲\")):has(.point__text:text-is(\"個性を活かす選曲／キー設定か\"))",
+    "desc": "POINT 3番目が「選曲」＋説明文が現行どおり（R-015-a）"
+  },
+  {
+    "id": "R15-t4",
+    "page": "/",
+    "type": "exists",
+    "selector": "#point .points > li:nth-child(4):has(.point__title:text-is(\"表現力\")):has(.point__text:text-is(\"楽曲解釈が歌声に現れているか\"))",
+    "desc": "POINT 4番目が「表現力」＋説明文が現行どおり（R-015-a）"
+  },
+  {
+    "id": "R15-t5",
+    "page": "/",
+    "type": "exists",
+    "selector": "#point .points > li:nth-child(5):has(.point__title:text-is(\"変態性\")):has(.point__text:text-is(\"アレンジ・コーラス・原曲再現などのこだわり\"))",
+    "desc": "POINT 5番目が「変態性」＋説明文が現行どおり（R-015-a）"
+  },
+  {
+    "id": "R15-a3",
+    "page": "/",
+    "type": "img-loaded",
+    "selector": "#point .point__title img.point__icon",
+    "desc": "POINT 各項目名の前に炎アイコン（画像）が読み込まれている（R-015-a）"
+  },
+  {
+    "id": "R15-a4",
+    "page": "/",
+    "type": "css-includes",
+    "selector": "#point",
+    "pseudo": "::after",
+    "property": "backgroundImage",
+    "includes": "bg-curtain",
+    "desc": "POINT の背景がカーテン写真（R-015-a）"
+  },
+  {
+    "id": "R15-a5",
+    "page": "/",
+    "type": "css",
+    "selector": "#point .points > li:nth-child(5)",
+    "property": "gridColumnEnd",
+    "equals": "-1",
+    "viewports": [
+      "pc"
+    ],
+    "desc": "PC: POINT は2列で5項目目は全幅で中央（R-015-a）"
+  },
+  {
+    "id": "R15-a6",
+    "page": "/",
+    "type": "css",
+    "selector": "#point .points",
+    "property": "textAlign",
+    "equals": "center",
+    "desc": "POINT は中央揃え（フライヤー寄せ、R-015-a）"
+  },
+  {
+    "id": "R15-b1",
+    "page": "/faq.html",
+    "type": "exists",
+    "selector": "details.faq-item:has(summary:has-text(\"順位はどうやって決まりますか？\")):has(p:text-is(\"運営を含む審査員の合計得点と、オーディエンス投票のスコアを合算して順位を決定します。\"))",
+    "desc": "FAQ「順位はどうやって決まりますか？」と合算の説明文は残っている（R-015-b）"
+  },
+  {
+    "id": "R15-b2",
+    "page": "/entry.html",
+    "type": "text",
+    "text": "オーディエンス投票のスコアを合算して順位を決定します。",
+    "desc": "entry 審査欄の合算の文は残っている（R-015-b）"
+  },
+  {
+    "id": "R15-b3i",
+    "page": "/",
+    "type": "not-exists",
+    "selector": ":is(p, li, dd, div):has-text(\"オーディエンス投票の形式は検討中\")",
+    "desc": "/: 閉じた FAQ 内なども含め DOM 上に「オーディエンス投票の形式は検討中」が無い（innerText では閉じた details を見られないため、D-034 / R-015-b）"
+  },
+  {
+    "id": "R15-b3e",
+    "page": "/entry.html",
+    "type": "not-exists",
+    "selector": ":is(p, li, dd, div):has-text(\"オーディエンス投票の形式は検討中\")",
+    "desc": "/entry.html: 閉じた FAQ 内なども含め DOM 上に「オーディエンス投票の形式は検討中」が無い（innerText では閉じた details を見られないため、D-034 / R-015-b）"
+  },
+  {
+    "id": "R15-b3f",
+    "page": "/faq.html",
+    "type": "not-exists",
+    "selector": ":is(p, li, dd, div):has-text(\"オーディエンス投票の形式は検討中\")",
+    "desc": "/faq.html: 閉じた FAQ 内なども含め DOM 上に「オーディエンス投票の形式は検討中」が無い（innerText では閉じた details を見られないため、D-034 / R-015-b）"
   }
 ]
