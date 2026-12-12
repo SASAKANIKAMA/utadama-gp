@@ -2,21 +2,6 @@
 (function () {
   'use strict';
 
-  /* =========================================================
-     審査員データ（B-08）
-     第3回の審査員は未発表（SPEC §7 Q-006）。発表後、下の配列に追加すると
-     index.html の #judges-list のプレースホルダが置き換わる。
-     例:
-     {
-       name: '名前',
-       role: '歌い手',                       // 肩書き
-       bio: '紹介文（出典のある文のみ）',
-       x: 'https://x.com/xxxx',              // 無ければ空文字
-       images: ['assets/img/judges/xxx-1.jpg', 'assets/img/judges/xxx-2.jpg'] // 1枚目=アイコン、2枚目以降=作品画像（クロスフェード）
-     }
-     ========================================================= */
-  var JUDGES = [];
-
   var doc = document;
   var root = doc.documentElement;
 
@@ -116,32 +101,6 @@
       });
     };
     window.addEventListener('scroll', arm, { passive: true });
-  }
-
-  /* ---------- 審査員カード描画（B-08） ---------- */
-  var judgesList = doc.getElementById('judges-list');
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  if (judgesList && JUDGES.length) {
-    judgesList.innerHTML = JUDGES.map(function (j) {
-      var imgs = (j.images || []).slice(0, 3).map(function (src, i) {
-        return '<img src="' + esc(src) + '" alt="' + (i === 0 ? esc(j.name) : '') + '" loading="lazy">';
-      }).join('');
-      var x = j.x ? '<a class="judge-card__x" href="' + esc(j.x) + '" target="_blank" rel="noopener">' +
-        '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>X</a>' : '';
-      return '<li class="card judge-card">' +
-        '<div class="judge-card__media xfade">' + imgs + '</div>' +
-        '<div class="judge-card__body">' +
-        '<p class="judge-card__role">' + esc(j.role) + '</p>' +
-        '<p class="judge-card__name">' + esc(j.name) + '</p>' +
-        '<p class="judge-card__bio">' + esc(j.bio) + '</p>' + x +
-        '</div></li>';
-    }).join('');
-    var note = doc.querySelector('.judges-note');
-    if (note) note.remove();
   }
 
   /* ---------- FAQ カテゴリ絞り込み（B-14） ---------- */

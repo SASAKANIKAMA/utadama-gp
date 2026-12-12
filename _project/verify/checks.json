@@ -153,8 +153,9 @@
     "id": "B-08a",
     "page": "/",
     "type": "selector",
-    "selector": "#judges [data-tbd]",
-    "desc": "審査員プレースホルダ"
+    "selector": "#judges-list > li.judge-card img.judge-card__icon",
+    "desc": "審査員カード（アイコン付き）が表示されている",
+    "note": "対象差し替え（2026-12-12、ユーザー指示 D-030 / R-011-b）。旧: selector \"#judges [data-tbd]\"・desc「審査員プレースホルダ」＝第3回審査員が未発表だった時の「決まり次第発表」カードの存在確認。D-030 で審査員が確定・掲載となったため、確認対象を実際の審査員カードに差し替えた。プレースホルダが残っていないことは R11-b2 で、6人の並び・名前は R11-b3〜b8 で確認する。"
   },
   {
     "id": "B-09a",
@@ -982,5 +983,158 @@
     "property": "animationName",
     "equals": "none",
     "desc": "文字レイヤーは動かない（炎だけが動く、verify-r005）"
+  },
+  {
+    "id": "R11-b1",
+    "page": "/",
+    "type": "exists",
+    "selector": "#judges-list > li.judge-card:nth-child(6)",
+    "viewports": [
+      "pc"
+    ],
+    "desc": "審査員カードが6枚ある（6枚目が存在）"
+  },
+  {
+    "id": "R11-b2",
+    "page": "/",
+    "type": "not-exists",
+    "selector": "#judges [data-tbd], #judges-list > li:nth-child(7)",
+    "viewports": [
+      "pc"
+    ],
+    "desc": "審査員欄にプレースホルダ（data-tbd）が無く、審査員カードは6枚まで"
+  },
+  {
+    "id": "R11-b3",
+    "page": "/",
+    "type": "selector",
+    "selector": "#judges-list > li.judge-card:nth-child(1) .judge-card__name:text-is(\"miyakan。\")",
+    "desc": "審査員 1番目が miyakan。（並び順 R-008-e）"
+  },
+  {
+    "id": "R11-b4",
+    "page": "/",
+    "type": "selector",
+    "selector": "#judges-list > li.judge-card:nth-child(2) .judge-card__name:text-is(\"よそぷ\")",
+    "desc": "審査員 2番目が よそぷ（並び順 R-008-e）"
+  },
+  {
+    "id": "R11-b5",
+    "page": "/",
+    "type": "selector",
+    "selector": "#judges-list > li.judge-card:nth-child(3) .judge-card__name:text-is(\"かわうそ子（Kawausoko）\")",
+    "desc": "審査員 3番目が かわうそ子（Kawausoko）（並び順 R-008-e）"
+  },
+  {
+    "id": "R11-b6",
+    "page": "/",
+    "type": "selector",
+    "selector": "#judges-list > li.judge-card:nth-child(4) .judge-card__name:text-is(\"2997（ニーキューキューナナ）\")",
+    "desc": "審査員 4番目が 2997（ニーキューキューナナ）（並び順 R-008-e）"
+  },
+  {
+    "id": "R11-b7",
+    "page": "/",
+    "type": "selector",
+    "selector": "#judges-list > li.judge-card:nth-child(5) .judge-card__name:text-is(\"Bolanteen（ぼらんてぃーん）\")",
+    "desc": "審査員 5番目が Bolanteen（ぼらんてぃーん）（並び順 R-008-e）"
+  },
+  {
+    "id": "R11-b8",
+    "page": "/",
+    "type": "selector",
+    "selector": "#judges-list > li.judge-card:nth-child(6) .judge-card__name:text-is(\"MaCky:\")",
+    "desc": "審査員 6番目が MaCky:（並び順 R-008-e）"
+  },
+  {
+    "id": "R11-b9",
+    "page": "/",
+    "type": "not-text",
+    "text": "決まり次第発表",
+    "desc": "「決まり次第発表」のプレースホルダ文言が残っていない（D-030）"
+  },
+  {
+    "id": "R11-b10",
+    "page": "/",
+    "type": "img-loaded",
+    "selector": "#judges img.judge-card__icon",
+    "desc": "審査員・主催のアイコン画像（7枚）がすべて読み込める"
+  },
+  {
+    "id": "R11-b11",
+    "page": "/",
+    "type": "attr-all",
+    "selector": "#judges img",
+    "attrs": [
+      "alt",
+      "width",
+      "height"
+    ],
+    "viewports": [
+      "pc"
+    ],
+    "desc": "審査員欄の画像に alt・width・height がある"
+  },
+  {
+    "id": "R11-b12",
+    "page": "/",
+    "type": "attr-all",
+    "selector": "#judges a[href^=\"http\"]",
+    "attrs": [
+      "target",
+      "rel"
+    ],
+    "viewports": [
+      "pc"
+    ],
+    "desc": "審査員欄の外部リンクは target・rel 付き"
+  },
+  {
+    "id": "R11-b13",
+    "page": "/",
+    "type": "selector",
+    "selector": "#judges-list > li:nth-child(4) .judge-card__songs:has-text(\"傷痕に触れる（yoursong）\")",
+    "desc": "2997 のカードに代表曲（YouTube 表記「傷痕」）"
+  },
+  {
+    "id": "R11-b14",
+    "page": "/",
+    "type": "not-text",
+    "text": "出典メモ",
+    "desc": "内部メモ（出典メモ）を載せていない"
+  },
+  {
+    "id": "R11-b15",
+    "page": "/",
+    "type": "exists",
+    "selector": "#judges a[href=\"https://x.com/Bol99493962\"]",
+    "viewports": [
+      "pc"
+    ],
+    "desc": "Bolanteen の X は @Bol99493962（R-009-b 訂正後）"
+  },
+  {
+    "id": "R11-c1",
+    "page": "/",
+    "type": "selector",
+    "selector": "#judges .judges-org .judge-card--org .judge-card__name:text-is(\"笹かにかま\")",
+    "desc": "審査員欄の下に主催 笹かにかまのカード"
+  },
+  {
+    "id": "R11-c2",
+    "page": "/",
+    "type": "not-exists",
+    "selector": "#judges .judges-org li.judge-card:nth-child(2)",
+    "viewports": [
+      "pc"
+    ],
+    "desc": "主催カードは1枚だけ"
+  },
+  {
+    "id": "R11-c3",
+    "page": "/",
+    "type": "text",
+    "text": "ボカロ社歌 歌ってみたコンテスト サンテレビ賞",
+    "desc": "主催カードの実績（_formatted.md 主催セクション）"
   }
 ]

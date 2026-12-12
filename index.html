@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261205">
+  <link rel="stylesheet" href="assets/style.css?v=20261212">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
@@ -291,58 +291,151 @@
         <h2 class="sec-head__ja" id="judges-title">審査員</h2>
       </div>
 
-      <!-- 審査員データは assets/main.js の JUDGES 配列に入れると、ここに自動で描画されます -->
       <ul class="judges" id="judges-list">
-        <li class="card judge-card judge-card--tbd" data-tbd="Q-006">
-          <div class="judge-card__media xfade" aria-hidden="true">
-            <div class="judge-ph"><span class="judge-ph__mark">?</span></div>
-            <div class="judge-ph judge-ph--b"><svg class="judge-ph__silhouette" viewBox="0 0 24 24" fill="#f8b3bb"><use href="#i-mic"/></svg></div>
-            <div class="judge-ph judge-ph--c"><span class="judge-ph__mark">GP</span></div>
+        <li class="card judge-card">
+          <div class="judge-card__head">
+            <img class="judge-card__icon" src="assets/img/judges/miyakan.jpg" alt="miyakan。" width="72" height="72" loading="lazy" decoding="async">
+            <div class="judge-card__id">
+              <p class="judge-card__role">歌い手（結果発表配信 メインMC も担当）</p>
+              <h3 class="judge-card__name">miyakan。</h3>
+            </div>
           </div>
-          <div class="judge-card__body">
-            <p class="judge-card__role">審査員</p>
-            <p class="judge-card__name">決まり次第発表</p>
-            <p class="judge-card__bio">プロフィールと作品をこちらで紹介します。</p>
-          </div>
+          <p class="judge-card__bio">力強さと繊細さを兼ね備えたハイトーンと感情表現を得意とする、大会受賞歴多数の実力派歌い手。歌魂GPには第1回から審査員として参加し、今回は結果発表配信のメインMCも務める。</p>
+          <ul class="judge-card__ach" aria-label="主な実績">
+            <li>歌コレ2026秋 グループランキング 第1位</li>
+            <li>せいだん「2026年絶対に伸びる歌い手を見つけました」にピックアップ</li>
+            <li>歌コレ2024春 NRC賞 優秀賞</li>
+          </ul>
+          <ul class="judge-card__links">
+            <li><a href="https://x.com/orega_miyakan" target="_blank" rel="noopener">X @orega_miyakan <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@orega_miyakan" target="_blank" rel="noopener">YouTube @orega_miyakan <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+          </ul>
         </li>
-        <li class="card judge-card judge-card--tbd" data-tbd="Q-006">
-          <div class="judge-card__media xfade" aria-hidden="true" style="--xfade-dur:10.5s">
-            <div class="judge-ph judge-ph--b"><svg class="judge-ph__silhouette" viewBox="0 0 24 24" fill="#f8b3bb"><use href="#i-mic"/></svg></div>
-            <div class="judge-ph"><span class="judge-ph__mark">?</span></div>
-            <div class="judge-ph judge-ph--c"><span class="judge-ph__mark">GP</span></div>
+        <li class="card judge-card">
+          <div class="judge-card__head">
+            <img class="judge-card__icon" src="assets/img/judges/yosopu.jpg" alt="よそぷ" width="72" height="72" loading="lazy" decoding="async">
+            <div class="judge-card__id">
+              <p class="judge-card__role">歌い手／レコーディングエンジニア</p>
+              <h3 class="judge-card__name">よそぷ</h3>
+            </div>
           </div>
-          <div class="judge-card__body">
-            <p class="judge-card__role">審査員</p>
-            <p class="judge-card__name">決まり次第発表</p>
-            <p class="judge-card__bio">プロフィールと作品をこちらで紹介します。</p>
-          </div>
+          <p class="judge-card__bio">歌い手兼レコーディングエンジニアとして、ボーカルワークからMixまで楽曲の世界観を最大に引き出す音響表現を追求する。これまでに1,000曲以上のミックスを手がけ、歌う側と創る側の両方の視点から音楽に向き合う。</p>
+          <ul class="judge-card__ach" aria-label="主な実績">
+            <li>「からっぽへ」が歌コレ2024春で超学生・Sou・ピコのマイベストに選出</li>
+            <li>オリジナル楽曲のMVが KBC九州朝日放送「お天気コンサート」で地上波放映</li>
+            <li>歌魂GP 第2回に続いて審査員を担当</li>
+          </ul>
+          <ul class="judge-card__links">
+            <li><a href="https://x.com/yosopu_nico" target="_blank" rel="noopener">X @yosopu_nico <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@yosopu_nico" target="_blank" rel="noopener">YouTube @yosopu_nico <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://yosopu.netlify.app/" target="_blank" rel="noopener">HP https://yosopu.netlify.app/ <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+          </ul>
         </li>
-        <li class="card judge-card judge-card--tbd" data-tbd="Q-006">
-          <div class="judge-card__media xfade" aria-hidden="true" style="--xfade-dur:12s">
-            <div class="judge-ph judge-ph--c"><span class="judge-ph__mark">GP</span></div>
-            <div class="judge-ph"><span class="judge-ph__mark">?</span></div>
-            <div class="judge-ph judge-ph--b"><svg class="judge-ph__silhouette" viewBox="0 0 24 24" fill="#f8b3bb"><use href="#i-mic"/></svg></div>
+        <li class="card judge-card">
+          <div class="judge-card__head">
+            <img class="judge-card__icon" src="assets/img/judges/kawausoko.jpg" alt="かわうそ子（Kawausoko）" width="72" height="72" loading="lazy" decoding="async">
+            <div class="judge-card__id">
+              <p class="judge-card__role">個獺Vsinger／かわうそ王国 国王</p>
+              <h3 class="judge-card__name">かわうそ子（Kawausoko）</h3>
+            </div>
           </div>
-          <div class="judge-card__body">
-            <p class="judge-card__role">審査員</p>
-            <p class="judge-card__name">決まり次第発表</p>
-            <p class="judge-card__bio">プロフィールと作品をこちらで紹介します。</p>
-          </div>
+          <p class="judge-card__bio">「歌ってぇ、良くてぇ、」をモットーに、かわうそ王国の国王としてネットやリアルの場で歌を届けるVsinger。YouTubeでの歌配信・歌ってみた投稿に加え、生演奏でのワンマンライブも行う。</p>
+          <ul class="judge-card__ach" aria-label="主な実績">
+            <li>歌魂GP2025 優勝</li>
+            <li>2025年2月 Vsingerデビュー</li>
+            <li>Moi Records presents 歌い手フェス vol.3 入賞（2025年）</li>
+          </ul>
+          <ul class="judge-card__links">
+            <li><a href="https://x.com/nameiskawausoko" target="_blank" rel="noopener">X @nameiskawausoko <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@kawausoko-utauyo" target="_blank" rel="noopener">YouTube @kawausoko-utauyo <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://kawausoko.com/" target="_blank" rel="noopener">公式サイト https://kawausoko.com/ <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+          </ul>
         </li>
-        <li class="card judge-card judge-card--tbd" data-tbd="Q-006">
-          <div class="judge-card__media xfade" aria-hidden="true" style="--xfade-dur:9.6s">
-            <div class="judge-ph"><span class="judge-ph__mark">?</span></div>
-            <div class="judge-ph judge-ph--c"><span class="judge-ph__mark">GP</span></div>
-            <div class="judge-ph judge-ph--b"><svg class="judge-ph__silhouette" viewBox="0 0 24 24" fill="#f8b3bb"><use href="#i-mic"/></svg></div>
+        <li class="card judge-card">
+          <div class="judge-card__head">
+            <img class="judge-card__icon" src="assets/img/judges/2997.jpg" alt="2997（ニーキューキューナナ）" width="72" height="72" loading="lazy" decoding="async">
+            <div class="judge-card__id">
+              <p class="judge-card__role">ボカロP／作編曲家</p>
+              <h3 class="judge-card__name">2997（ニーキューキューナナ）</h3>
+            </div>
           </div>
-          <div class="judge-card__body">
-            <p class="judge-card__role">審査員</p>
-            <p class="judge-card__name">決まり次第発表</p>
-            <p class="judge-card__bio">プロフィールと作品をこちらで紹介します。</p>
+          <p class="judge-card__bio">「祈り」をテーマにした楽曲制作を中心に活動する、フリーランスのボカロP・作編曲家。翠雨しの、夏芽みのり、詩依らへの作編曲や、繭糸、Afro、町田73らの編曲も手がける。</p>
+          <ul class="judge-card__ach" aria-label="主な実績">
+            <li>ソニコン SONICWIRE CONTEST 2026 優秀賞</li>
+            <li>FEATコンテスト2025 DJMAX RESPECT V賞</li>
+            <li>そよぎフラクタル創作コンクール「そよぎコン」佳作</li>
+          </ul>
+          <p class="judge-card__songs"><span class="judge-card__songs-label">代表曲</span>tettou ／ 知りたい（lovesong）／ 傷痕に触れる（yoursong）</p>
+          <ul class="judge-card__links">
+            <li><a href="https://x.com/pkom2997" target="_blank" rel="noopener">X @pkom2997 <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@pkom2997" target="_blank" rel="noopener">YouTube @pkom2997 <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://pkom2997.com/" target="_blank" rel="noopener">HP https://pkom2997.com/ <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+          </ul>
+        </li>
+        <li class="card judge-card">
+          <div class="judge-card__head">
+            <img class="judge-card__icon" src="assets/img/judges/bolanteen.jpg" alt="Bolanteen（ぼらんてぃーん）" width="72" height="72" loading="lazy" decoding="async">
+            <div class="judge-card__id">
+              <p class="judge-card__role">歌い手</p>
+              <h3 class="judge-card__name">Bolanteen（ぼらんてぃーん）</h3>
+            </div>
           </div>
+          <p class="judge-card__bio">2019年より歌ってみた投稿を始め、ムチのようなハイトーンを携えてロックを中心に様々な楽曲を歌いこなす。オリジナル楽曲のリリースやライブ出演、賞レースでの活躍などを通して活動の場を広げている。</p>
+          <ul class="judge-card__ach" aria-label="主な実績">
+            <li>歌魂GP2025 第2位</li>
+            <li>歌コレ2026秋 TOP100ランキング 4位</li>
+            <li>1st ONEMAN LIVE『VOLTAGE』（2026.9.20 西永福JAM）</li>
+          </ul>
+          <ul class="judge-card__links">
+            <li><a href="https://x.com/Bol99493962" target="_blank" rel="noopener">X @Bol99493962 <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@bolanteenchannel" target="_blank" rel="noopener">YouTube @bolanteenchannel <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+          </ul>
+        </li>
+        <li class="card judge-card">
+          <div class="judge-card__head">
+            <img class="judge-card__icon" src="assets/img/judges/macky.jpg" alt="MaCky:" width="72" height="72" loading="lazy" decoding="async">
+            <div class="judge-card__id">
+              <p class="judge-card__role">Singer／Lyricist／Producer</p>
+              <h3 class="judge-card__name">MaCky:</h3>
+            </div>
+          </div>
+          <p class="judge-card__bio">2022年よりYouTubeで歌ってみた投稿を始め、2024年12月に初のプロデュース楽曲「BURN IT UP」をリリース。楽曲提供から作詞、制作ディレクションまで手がけ、トータルプロデューサーとしても活動している。</p>
+          <ul class="judge-card__ach" aria-label="主な実績">
+            <li>楽曲プロデュース: RK Music、IMI、XIDEN、まりなす 燈舞りん ほか</li>
+          </ul>
+          <ul class="judge-card__links">
+            <li><a href="https://x.com/_Mackyyade" target="_blank" rel="noopener">X @_Mackyyade <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://www.youtube.com/@_Mackyyade" target="_blank" rel="noopener">YouTube @_Mackyyade <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://www.mackyyade.com/" target="_blank" rel="noopener">HP https://www.mackyyade.com/ <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+          </ul>
         </li>
       </ul>
-      <p class="judges-note note" data-tbd="Q-006">第3回の審査員は、決まり次第、公式Xでお知らせします。</p>
+
+      <div class="judges-org">
+        <div class="judges-sub">
+          <span class="judges-sub__en" aria-hidden="true">ORGANIZER</span>
+          <h3 class="judges-sub__ja">主催</h3>
+        </div>
+        <ul class="judges judges--org">
+          <li class="card judge-card judge-card--org">
+            <div class="judge-card__head">
+              <img class="judge-card__icon" src="assets/img/judges/sasakanikama.jpg" alt="笹かにかま" width="72" height="72" loading="lazy" decoding="async">
+              <div class="judge-card__id">
+                <p class="judge-card__role">主催／歌い手（結果発表配信 メインMC）</p>
+                <h4 class="judge-card__name">笹かにかま</h4>
+              </div>
+            </div>
+            <p class="judge-card__bio">楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。歌魂GPを第1回から主催し、結果発表配信のメインMCも務める。</p>
+            <ul class="judge-card__ach" aria-label="主な実績">
+              <li>ボカロ社歌 歌ってみたコンテスト サンテレビ賞</li>
+            </ul>
+            <ul class="judge-card__links">
+              <li><a href="https://x.com/SASAKANIKAMA" target="_blank" rel="noopener">X @SASAKANIKAMA <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@SASAKANIKAMA" target="_blank" rel="noopener">YouTube @SASAKANIKAMA <svg class="judge-card__ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
 
       <div class="btn-row">
         <a class="btn btn--ghost" href="https://x.com/utaite_damashii" target="_blank" rel="noopener">公式Xをフォローして待つ <svg class="btn__ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
@@ -550,6 +643,6 @@
 
 <a class="to-top" href="#top" aria-label="ページの先頭へ">▲</a>
 
-<script src="assets/main.js?v=20261205" defer></script>
+<script src="assets/main.js?v=20261212" defer></script>
 </body>
 </html>
