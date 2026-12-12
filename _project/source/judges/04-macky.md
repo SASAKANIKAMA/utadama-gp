@@ -7,7 +7,7 @@
 なんかかっこよく(ﾁｬｯﾋﾟｰが）書いたので、いい感じに使ってくださーい🙆
 
 ## 原文
-MaCky: | Singer / Lyricist / Producer
+MaCKy: | Singer / Lyricist / Producer
 
 https://www.mackyyade.com/
 
@@ -23,3 +23,7 @@ RK Music　IMI　XIDEN
 
 ## 参考（本人の文ではない: Discord が自動表示したリンクカード）
 MaCky: offical（表記ママ）
+
+## 確認メモ（指揮役、2026-12-12。原文ではない）
+- 本文1行目は大文字 K の「MaCKy:」、Discord 表示名とリンクカードは小文字 k の「MaCky:」（検証 verify-judges で画素確認）。どちらが正式表記か整形時（R-006-c）に確認。
+- 動画の解像度では判別できない点: 「etc...」が半角3点か「…」か、添え書きの絵文字が 🙆 か 🙆‍♀️ か。
