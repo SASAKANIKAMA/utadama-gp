@@ -99,7 +99,7 @@
 | ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
 |---|---|---|---|---|
 | R-010-a | ユーザーへの返答は日本語で出す | 実装済(未検証) | 指揮役の返答が英語になっていた。以後すべて日本語 | D-029 |
-| R-010-b | Bolanteen のアイコンを X（https://x.com/Bol99493962）から取得する | 実装済(未検証) | x.com ページの og:image を icons/bolanteen.jpg（400×400）に保存。リポスト元の別画像は除外。names-and-links.md:50,57。プレビュー v3.2 再撮影 | |
+| R-010-b | Bolanteen のアイコンを X（https://x.com/Bol99493962）から取得する | 検証OK | 実装 7c5c91b。検証(verify-r010b): x.com 再取得で <title>「Bolanteen🐄 (@Bol99493962) / X」、og:image=profile_images/1854128408894296064/fGZolOtn_400x400.jpg。再DLと icons/bolanteen.jpg がバイト一致(sha256 4e28914c…14b0)、file で 400x400 JPEG、目視で牛キャラ。除外画像 2131193841382486016 は tweet-result 2131197960956567712 の user=@tales_ofconsole で確認。names-and-links.md:50,57 は事実どおり。プレビュー judges-preview-pc/sp.png 目視で Bolanteen に牛アイコン、他6人は R-009-b 時から変更なし(cmp 一致・git diff で bolanteen.jpg のみ追加)で取り違えなし。run.mjs 226/226 PASS。未push(7c5c91b はリモート未包含) | |
 
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
