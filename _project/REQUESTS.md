@@ -78,6 +78,17 @@
 | R-007-c | miyakan。の紹介文は、X の歌魂GP第2回ツイートか Canva の審査員動画にある原型を参考にする | 検証OK | Canva DAFtHZozi2k の miyakan。ページ原文を使用（names-and-links.md）。X の第2回ツイートはタイムライン取得不可で未確認 ／ verify-judges2: Canva MCP read-design（DAFtHZozi2k, design_content）で names-and-links.md:26 の引用「大会受賞歴多数ハイトーンと繊細な感情表現を得意とする実力派歌い手歌コレ2024春 NRC賞 優秀賞歌コレ2024秋 TOP100 11位」が原文と一字一句一致。_formatted.md:66,70 はこの原型と記入例(06-miyakan.md)に基づく。X 第2回ツイート未確認の旨も明記済み。紹介文の字数不足は R-007-b 側の NG | |
 | R-007-d | X で各審査員の正式名称（表記）を確認する。特にマッキー（MaCky: / MaCKy:） | 検証OK | X プロフィールはログイン必須で表示名は読めず。本人 YouTube の概要欄から X ハンドル6件を特定、表記は本人 YouTube/MV/クレジットで確認 → names-and-links.md ／ verify-judges2（X表示名は取得不可の限界の範囲で判定）: resolve_url＋browse で6チャンネル名を再確認＝2997_p／よそぷ / Yosopu／かわうそ子 kawausoko／MaCky:／BolanteenCHANNEL（説明「Bolanteen(ぼらんてぃーん)と申します。」）／miyakan.、すべて表と一致。概要欄: thulmcTX7-E（タイトル・【作詞・作曲】MaCky:・【Prod】MaCky:・x/_mackyyade）、UVGS7rjJjpg（https://x.com/nameiskawausoko）、sTdCg_mFu-M（https://x.com/bol9949396）、6M6jJm2YU98（よそぷ（歌い手・サウンドエンジニア）X: yosopu_nico／miyakan。X: orega_miyakan）すべて記載どおり。2997「Music/Movie : 2997（@ pkom2997）」は mqdJ-A9r9Xw 等で確認。軽: names-and-links.md:12 の「MC MaCky: https://twitter.com/_Mackyyade」は動画ID未記載で最新30本に見当たらず（ハンドル自体は QrcPv5feOrs・u-IBbiEStqU の https://x.com/_Mackyyade で確認済）→ 動画IDを付けるか引用を差し替え。:9 も動画ID（mqdJ-A9r9Xw）を追記推奨 | |
 
+### R-008（2026-12-12 原文ログ #11）
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-008-a | MaCky: の表記は「MaCky:」（小文字k）でOK | 実装済(未検証) | _formatted.md v3 | D-025 |
+| R-008-b | Bolanteen の「歌魂GP2025 第2位」を掲載OK | 実装済(未検証) | _formatted.md v3 | D-026 |
+| R-008-c | 2997 の曲名は YouTube の表記が正 | 実装済(未検証) | 代表曲を YouTube タイトルどおり追加（tettou ／ 知りたい（lovesong）／ 傷痕に触れる（yoursong）） | |
+| R-008-d | miyakan。の本人確認はしない | 実装済(未検証) | ⚠ を外し出典メモに変更 | |
+| R-008-e | 並び順: miyakan。、よそぷ、かわうそ子、2997、Bolanteen、MaCky: | 実装済(未検証) | _formatted.md v3 | |
+| R-008-f | 主催 笹かにかまも簡単に入れる | 実装済(未検証) | past-events.md:51-52,67 と brief.md:17 から | |
+| R-008-g | 大会名（歌ってみたCollection／歌コレ／歌踊コレ）の正式名称を調べてそろえる | 実装済(未検証) | 歌踊コレ公式サイトで確認 → names-and-links.md「大会名」 | D-027 |
+
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
 - 2026-11-29 #2: 「1. YouTubeとXで過去内容は調べて / 今回の概要はこちら（スプレッドシートURL） 2. 調べてわかることは聞かないで 3. リポジトリとは? おすすめでいいけど 4. GitHub Pagesでいいよ」
@@ -97,3 +108,4 @@
 - 2026-12-12 #8: 「審査員の名前とプロフィールを入れていきます。ただし、それぞれ長さや形式が違うから後で整える必要あり。まずは審査員のプロフィールを上げていくから、それを素材として格納して」
 - 2026-12-12 #9: 「（動画）この動画に各審査員から提出のプロフィール素材あります。miyakan。さんも審査員です。」
 - 2026-12-12 #10: 「1. B 先に文章を作って、僕が確認してからアップロード 2. Xの歌魂GPの第２回のツイートかcanvaの審査員動画にプロフィール文の原型があったはず。それも参考に / あと、Xを見に行って正式名称確認してよ。特にマッキーさん」
+- 2026-12-12 #11: 「１．OK ２．OK ３．YouTubeの表記が正 ４．いいえ ５．miyakan。、よそぷ、かわうそ子、2997、Bolanteen、MaCky:かな。主催：笹かにかま　も簡単に入れたいね。」／追加「6. これは正式名称調べて」
