@@ -47,7 +47,7 @@
 - 名前: MaCky:
 - 紹介文: 2022年よりYouTubeで歌ってみた投稿を始め、2024年12月に初のプロデュース楽曲「BURN IT UP」をリリース。楽曲提供から作詞、制作ディレクションまで手がけ、トータルプロデューサーとしても活動している。
 - 主な実績:
-  - 楽曲プロデュース（VTuberへの楽曲提供など）: RK Music、IMI、XIDEN、まりなす 燈舞りん ほか
+  - 楽曲プロデュース: RK Music、IMI、XIDEN、まりなす 燈舞りん ほか
 - リンク: X @_Mackyyade ／ YouTube @_Mackyyade ／ HP https://www.mackyyade.com/
 - ⚠ 表記: 本人の YouTube・MV・クレジット・Discord はすべて「MaCky:」（小文字k）。提出文の1行目だけ「MaCKy:」。整形版は「MaCky:」にしている。
 
