@@ -982,5 +982,33 @@
     "property": "animationName",
     "equals": "none",
     "desc": "文字レイヤーは動かない（炎だけが動く、verify-r005）"
+  },
+  {
+    "id": "R6-c1",
+    "page": "/entry.html",
+    "type": "selector",
+    "selector": "#how #form .btn",
+    "desc": "entry: 応募方法の中にエントリーフォームのボタン"
+  },
+  {
+    "id": "R6-c2",
+    "page": "/entry.html",
+    "type": "selector",
+    "selector": ".chips a.chip[href='#form']",
+    "desc": "entry: ページ内リンクに「エントリーフォーム」"
+  },
+  {
+    "id": "R6-c3",
+    "page": "/entry.html",
+    "type": "text",
+    "text": "12.26(土) 受付開始",
+    "desc": "entry: 受付開始日（brief の募集開始日）"
+  },
+  {
+    "id": "R6-c4",
+    "page": "/entry.html",
+    "type": "not-exists",
+    "selector": "#form a.btn[href=''], #form a.btn[href='#']",
+    "desc": "entry: フォームボタンに空・ダミーのリンクを入れない"
   }
 ]
