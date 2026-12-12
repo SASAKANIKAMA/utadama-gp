@@ -47,11 +47,11 @@ X の個別ポスト（cdn.syndication.twimg.com/tweet-result）と検索結果�
 | @yosopu_nico | よそぷ | x.com/yosopu_nico/status/1947528365403213920 |
 | @nameiskawausoko | かわうそ子 | x.com/nameiskawausoko/status/1892817515027583375 |
 | @pkom2997 | 2997（プロフィール表示は「2997｜作編曲家」） | x.com/pkom2997/status/2079852522878222724 |
-| @Bol99493962 | Bolanteen🐄 | 検索結果のプロフィールページタイトル（個別ポストは未取得） |
+| @Bol99493962 | Bolanteen🐄 | ユーザー提示の https://x.com/Bol99493962 のページタイトル「Bolanteen🐄 (@Bol99493962) / X」（R-010-b） |
 | @_Mackyyade | **MaCky:**（小文字k） | x.com/_Mackyyade/status/2086809778375008336 |
 | @SASAKANIKAMA | 笹かにかま（プロフィール表示は「笹かにかま@sneer歌ってみた」） | x.com/SASAKANIKAMA/status/2066495820443353100 |
 → R-007-d で取れなかった X 表示名が確認でき、MaCky: の表記（D-025）も X と一致。
 
 ## アイコン（R-009-b）
 `icons/` に X のプロフィール画像を 400×400 で保存（pbs.twimg.com の _400x400）。笹かにかまのみ元画像が 250×250。
-Bolanteen は X の個別ポストが見つからず画像 URL が取れていない（YouTube のアイコンもホスト遮断で取得不可）。
+Bolanteen: R-010-b でユーザー提示の https://x.com/Bol99493962 を取得し、og:image（profile_images/1854128408894296064/fGZolOtn_400x400.jpg）を icons/bolanteen.jpg（400×400）に保存。同ページ内の別画像 2131193841382486016 はリポスト元 @tales_ofconsole のもの（tweet-result 2131197960956567712 で確認）なので除外。
