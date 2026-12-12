@@ -81,13 +81,13 @@
 ### R-008（2026-12-12 原文ログ #11）
 | ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
 |---|---|---|---|---|
-| R-008-a | MaCky: の表記は「MaCky:」（小文字k）でOK | 実装済(未検証) | _formatted.md v3 | D-025 |
-| R-008-b | Bolanteen の「歌魂GP2025 第2位」を掲載OK | 実装済(未検証) | _formatted.md v3 | D-026 |
-| R-008-c | 2997 の曲名は YouTube の表記が正 | 実装済(未検証) | 代表曲を YouTube タイトルどおり追加（tettou ／ 知りたい（lovesong）／ 傷痕に触れる（yoursong）） | |
-| R-008-d | miyakan。の本人確認はしない | 実装済(未検証) | ⚠ を外し出典メモに変更 | |
-| R-008-e | 並び順: miyakan。、よそぷ、かわうそ子、2997、Bolanteen、MaCky: | 実装済(未検証) | _formatted.md v3 | |
-| R-008-f | 主催 笹かにかまも簡単に入れる | 実装済(未検証) | past-events.md:51-52,67 と brief.md:17 から | |
-| R-008-g | 大会名（歌ってみたCollection／歌コレ／歌踊コレ）の正式名称を調べてそろえる | 実装済(未検証) | 歌踊コレ公式サイトで確認 → names-and-links.md「大会名」 | D-027 |
+| R-008-a | MaCky: の表記は「MaCky:」（小文字k）でOK | 検証OK | _formatted.md v3 ／ verify-judges3（対象 f5617e7、diff 90792f6..f5617e7）: _formatted.md:67-74 は「MaCky:」、⚠ は出典メモ（:74、D-025）に置き換え。実績行は原文どおり「楽曲プロデュース: …」(:72) | D-025 |
+| R-008-b | Bolanteen の「歌魂GP2025 第2位」を掲載OK | 検証OK | _formatted.md v3 ／ verify-judges3（対象 f5617e7、diff 90792f6..f5617e7）: Bolanteen 実績「歌魂GP2025 第2位」(:61) を残し、⚠ を出典メモ（:65、D-026）に変更。D-026 で Q-004 の例外として記録済み | D-026 |
+| R-008-c | 2997 の曲名は YouTube の表記が正 | 検証OK | 代表曲を YouTube タイトルどおり追加（tettou ／ 知りたい（lovesong）／ 傷痕に触れる（yoursong）） ／ verify-judges3（対象 f5617e7、diff 90792f6..f5617e7）: innertube で再取得したタイトル＝「tettou / 2997 feat.重音テトSV」(_I46BNXIHjo)、「知りたい（lovesong）/ 2997 feat.重音テトSV」(W8BM4YIszx4)、「傷痕に触れる（yoursong）/ 2997 feat.重音テトSV」(mqdJ-A9r9Xw)。:52 の表記と一字一句一致 | |
+| R-008-d | miyakan。の本人確認はしない | 検証OK | ⚠ を外し出典メモに変更 ／ verify-judges3（対象 f5617e7、diff 90792f6..f5617e7）: miyakan。の ⚠ は外れ、出典メモ（:23）に「本人確認は不要（R-008-d）」と記載 | |
+| R-008-e | 並び順: miyakan。、よそぷ、かわうそ子、2997、Bolanteen、MaCky: | 検証OK | _formatted.md v3 ／ verify-judges3（対象 f5617e7、diff 90792f6..f5617e7）: 見出し順 :14 miyakan。→:25 よそぷ→:35 かわうそ子→:44 2997→:56 Bolanteen→:67 MaCky:→:78 主催、ユーザー原文 #11 どおり | |
+| R-008-f | 主催 笹かにかまも簡単に入れる | 検証OK | past-events.md:51-52,67 と brief.md:17 から ／ verify-judges3（対象 f5617e7、diff 90792f6..f5617e7）: _formatted.md:78-85 の事実はすべて出典あり。紹介文1文目と「ボカロ社歌 歌ってみたコンテスト サンテレビ賞」＝past-events.md:52（原文と一字一句一致）、主催＝:51・:67、メインMC＝brief.md:17、X/YouTube @SASAKANIKAMA＝:51。紹介文70字・2文（審査員の80〜110字ルールの対象外＝「簡単に」の指示）。軽: brief.md:17 は miyakan。もメインMCなので、miyakan。側（:15「結果発表配信 MC」、:17「MCも務める」）と主催側（:79,:81「メインMC」）の書き方をそろえるとよい | |
+| R-008-g | 大会名（歌ってみたCollection／歌コレ／歌踊コレ）の正式名称を調べてそろえる | 検証OK | 歌踊コレ公式サイトで確認 → names-and-links.md「大会名」 ／ verify-judges3（対象 f5617e7、diff 90792f6..f5617e7）: utaodo-collection.jp を取得して照合: トップの「「歌ってみた Collection」の単独化…」、/2026-autumn/about/utattemita/ の「歌ってみたコレクション」「「歌コレ」は、歌を愛するすべての人のための、最大級の動画投稿祭。」、記事見出し「【歌ってみた Collection ~2025 Autumn~】…歌コレ2025秋“二冠”の…」、ページタイトル「歌踊コレ 2025秋／2026春／2026秋」「歌コレTOP100 ランキング」「歌コレグループ ランキング」、ARCHIVE 欄「歌踊コレ 2026Spring 2025Autumn／歌コレ 2025Spring 2024Autumn 2024Spring…」（リンク先 utattemita-collection.jp）、NRC賞は /2026-autumn/award/（特別賞）にあり、ニュース「歌コレ／NRC賞の優勝作品が決定しました！」。names-and-links.md「大会名」はすべて一致。整形版の書き換え3件も意味は変わらない。さらに公式ランキングで事実を裏付けた: uta-top100 で「4 ELECT -Rearrange cover-【Bolanteen】」、uta-group の先頭（1位）が「main dishが足りてない 歌ってみた / あられ × あれふぜろ × 柘榴 × miyakan。」。参考: about ページのナビは「TOP100部門」「ルーキー部門」とも書いており「部門」も公式の言い方（「ランキング」表記は誤りではない） | D-027 |
 
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
