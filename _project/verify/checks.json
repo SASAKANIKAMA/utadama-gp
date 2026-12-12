@@ -1510,5 +1510,33 @@
     "type": "not-exists",
     "selector": ":is(p, li, dd, div):has-text(\"オーディエンス投票の形式は検討中\")",
     "desc": "/faq.html: 閉じた FAQ 内なども含め DOM 上に「オーディエンス投票の形式は検討中」が無い（innerText では閉じた details を見られないため、D-034 / R-015-b）"
+  },
+  {
+    "id": "R14-a3i",
+    "page": "/",
+    "type": "not-exists",
+    "selector": ":is(p, li, dd, a, span):has-text(\"過去大会の賞\")",
+    "desc": "/: 過去大会の賞を案内する文が DOM（HTML ソース）に無い（D-033 / R-014-a 検証NG 対応）"
+  },
+  {
+    "id": "R14-a3e",
+    "page": "/entry.html",
+    "type": "not-exists",
+    "selector": ":is(p, li, dd, a, span):has-text(\"過去大会の賞\")",
+    "desc": "/entry.html: 過去大会の賞を案内する文が DOM（HTML ソース）に無い（D-033 / R-014-a 検証NG 対応）"
+  },
+  {
+    "id": "R14-a3f",
+    "page": "/faq.html",
+    "type": "not-exists",
+    "selector": ":is(p, li, dd, a, span):has-text(\"過去大会の賞\")",
+    "desc": "/faq.html: 過去大会の賞を案内する文が DOM（HTML ソース）に無い（D-033 / R-014-a 検証NG 対応）"
+  },
+  {
+    "id": "R14-a4",
+    "page": "/entry.html",
+    "type": "not-exists",
+    "selector": "main a[href=\"index.html#award\"]",
+    "desc": "entry 本文に過去の賞へ誘導する index.html#award リンクが無い（ヘッダー/メニューのナビは対象外、D-033 / R-014-a 検証NG 対応）"
   }
 ]
