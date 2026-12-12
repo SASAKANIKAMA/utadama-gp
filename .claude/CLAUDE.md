@@ -8,7 +8,7 @@
 ## 必ず守る3つのルール
 
 ### ① 忘れない：記憶は会話ではなくファイルに置く
-- 作業の前に必ず読む: `_project/REQUESTS.md`（依頼台帳）、`_project/DECISIONS.md`（決定事項・やらないこと）、`_project/SPEC.md`（現行仕様）
+- 作業の前に必ず読む: `_project/REQUESTS.md`（依頼台帳）、`_project/DECISIONS.md`（決定事項・やらないこと）、`_project/SPEC.md`（現行仕様）、`_project/source/vision.md`（大会の目的・ゴール・判断基準。迷ったらここで決める）
 - 掲載情報の一次ソースは `_project/source/brief.md`。日付・数字・名前はここか `_project/research/` の出典付き情報からのみ書く。出典のない事実を書かない。
 - 会話で決まったこと・却下されたことは、その場で DECISIONS.md / SPEC.md に反映する。
 
