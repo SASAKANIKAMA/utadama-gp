@@ -6,10 +6,10 @@
 
 | 審査員 | 本人提出の表記 | YouTube チャンネル名（本人） | X ハンドル | 根拠 |
 |---|---|---|---|---|
-| 2997 | 2997（読み：ニーキューキューナナ） | 2997_p（@pkom2997） | @pkom2997 | 提出文「ID：@ pkom2997」、本人動画概要欄「Music/Movie : 2997（@ pkom2997）」 |
+| 2997 | 2997（読み：ニーキューキューナナ） | 2997_p（@pkom2997） | @pkom2997 | 提出文「ID：@ pkom2997」、本人動画 mqdJ-A9r9Xw ほかの概要欄「Music/Movie : 2997（@ pkom2997）」 |
 | よそぷ | よそぷ | よそぷ / Yosopu（@yosopu_nico） | @yosopu_nico | 第2回配信概要欄（6M6jJm2YU98）「よそぷ（歌い手・サウンドエンジニア）」、past-events.md |
 | かわうそ子 | かわうそ子（Kawausoko） | かわうそ子 kawausoko（@kawausoko-utauyo） | @nameiskawausoko | 本人動画 UVGS7rjJjpg 概要欄「VOCAL/LOGO/ILLUST: かわうそ子 https://x.com/nameiskawausoko」 |
-| MaCky: | 表示名・リンクカードは「MaCky:」、本文1行目だけ「MaCKy:」（大文字K） | MaCky:（@_Mackyyade） | @_Mackyyade | 本人MV thulmcTX7-E のタイトル「MaCky: - BURN IT UP」、クレジット【作詞・作曲】MaCky:／【Prod】MaCky:、本人動画概要欄「MC MaCky: https://twitter.com/_Mackyyade」 |
+| MaCky: | 表示名・リンクカードは「MaCky:」、本文1行目だけ「MaCKy:」（大文字K） | MaCky:（@_Mackyyade） | @_Mackyyade | 本人MV thulmcTX7-E のタイトル「MaCky: - BURN IT UP」、クレジット【作詞・作曲】MaCky:／【Prod】MaCky:、本人チャンネルの動画 QrcPv5feOrs・u-IBbiEStqU 概要欄の「https://x.com/_Mackyyade」 |
 | Bolanteen | Bolanteen（Discord 表示名 ぼらんてぃーん） | BolanteenCHANNEL（@bolanteenchannel）。チャンネル説明「Bolanteen(ぼらんてぃーん)と申します。」 | @bol9949396 | 本人動画 sTdCg_mFu-M 概要欄「Vocal／Bolanteen X→https://x.com/bol9949396」 |
 | miyakan。 | （提出なし。主催の記入例・過去配信は「miyakan。」） | miyakan.（@orega_miyakan）※YouTube は半角ピリオド | @orega_miyakan | 第1回・第2回配信概要欄、past-events.md |
 
