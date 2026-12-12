@@ -1136,5 +1136,64 @@
     "type": "text",
     "text": "ボカロ社歌 歌ってみたコンテスト サンテレビ賞",
     "desc": "主催カードの実績（_formatted.md 主催セクション）"
+  },
+  {
+    "id": "R11-v1",
+    "page": "/",
+    "type": "exists",
+    "selector": "#judges:has(a[href=\"https://x.com/orega_miyakan\"]):has(a[href=\"https://www.youtube.com/@orega_miyakan\"]):has(a[href=\"https://x.com/yosopu_nico\"]):has(a[href=\"https://www.youtube.com/@yosopu_nico\"]):has(a[href=\"https://yosopu.netlify.app/\"]):has(a[href=\"https://x.com/nameiskawausoko\"]):has(a[href=\"https://www.youtube.com/@kawausoko-utauyo\"]):has(a[href=\"https://kawausoko.com/\"]):has(a[href=\"https://x.com/pkom2997\"]):has(a[href=\"https://www.youtube.com/@pkom2997\"]):has(a[href=\"https://pkom2997.com/\"]):has(a[href=\"https://x.com/Bol99493962\"]):has(a[href=\"https://www.youtube.com/@bolanteenchannel\"]):has(a[href=\"https://x.com/_Mackyyade\"]):has(a[href=\"https://www.youtube.com/@_Mackyyade\"]):has(a[href=\"https://www.mackyyade.com/\"]):has(a[href=\"https://x.com/SASAKANIKAMA\"]):has(a[href=\"https://www.youtube.com/@SASAKANIKAMA\"])",
+    "viewports": [
+      "pc"
+    ],
+    "desc": "審査員・主催のリンク18本（X/YouTube/HP）の URL が検証済みのとおり（verify-r011: X は x.com の <title>、YouTube は innertube resolve_url でチャンネル名を確認。HP は本人提出文どおり）"
+  },
+  {
+    "id": "R11-v2",
+    "page": "/",
+    "type": "text",
+    "text": "力強さと繊細さを兼ね備えたハイトーンと感情表現を得意とする、大会受賞歴多数の実力派歌い手。歌魂GPには第1回から審査員として参加し、今回は結果発表配信のメインMCも務める。",
+    "desc": "miyakan。 の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）"
+  },
+  {
+    "id": "R11-v3",
+    "page": "/",
+    "type": "text",
+    "text": "歌い手兼レコーディングエンジニアとして、ボーカルワークからMixまで楽曲の世界観を最大に引き出す音響表現を追求する。これまでに1,000曲以上のミックスを手がけ、歌う側と創る側の両方の視点から音楽に向き合う。",
+    "desc": "よそぷ の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）"
+  },
+  {
+    "id": "R11-v4",
+    "page": "/",
+    "type": "text",
+    "text": "「歌ってぇ、良くてぇ、」をモットーに、かわうそ王国の国王としてネットやリアルの場で歌を届けるVsinger。YouTubeでの歌配信・歌ってみた投稿に加え、生演奏でのワンマンライブも行う。",
+    "desc": "かわうそ子 の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）"
+  },
+  {
+    "id": "R11-v5",
+    "page": "/",
+    "type": "text",
+    "text": "「祈り」をテーマにした楽曲制作を中心に活動する、フリーランスのボカロP・作編曲家。翠雨しの、夏芽みのり、詩依らへの作編曲や、繭糸、Afro、町田73らの編曲も手がける。",
+    "desc": "2997 の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）"
+  },
+  {
+    "id": "R11-v6",
+    "page": "/",
+    "type": "text",
+    "text": "2019年より歌ってみた投稿を始め、ムチのようなハイトーンを携えてロックを中心に様々な楽曲を歌いこなす。オリジナル楽曲のリリースやライブ出演、賞レースでの活躍などを通して活動の場を広げている。",
+    "desc": "Bolanteen の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）"
+  },
+  {
+    "id": "R11-v7",
+    "page": "/",
+    "type": "text",
+    "text": "2022年よりYouTubeで歌ってみた投稿を始め、2024年12月に初のプロデュース楽曲「BURN IT UP」をリリース。楽曲提供から作詞、制作ディレクションまで手がけ、トータルプロデューサーとしても活動している。",
+    "desc": "MaCky: の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）"
+  },
+  {
+    "id": "R11-v8",
+    "page": "/",
+    "type": "text",
+    "text": "楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。歌魂GPを第1回から主催し、結果発表配信のメインMCも務める。",
+    "desc": "笹かにかま の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）"
   }
 ]
