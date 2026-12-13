@@ -1376,14 +1376,15 @@ button { font: inherit; color: inherit; }
   font-size: 14px;
 }
 .live-place svg { width: 24px; height: 24px; }
-/* MC（R-016-a: 頭文字アイコン → Canva 告知画像寄せのイラスト立ち並び。カード枠なし） */
+/* MC（R-018-a/b, D-037: Canva イラスト → 丸いアイコン画像を大きめに2人横並び。カード枠なし）
+   縁の装飾は審査員カードの .judge-card__icon（ピンクの縁＋赤い光）に揃える */
 .mc-list {
-  --mc-h: 180px;                /* イラスト欄の高さ（R-017-a でバストアップ化に合わせ 240→180。下端揃えの基準） */
+  --mc-icon: 120px;             /* アイコンの直径（640px 以上は 160px） */
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   max-width: 520px;
-  margin: 26px auto 0;
+  margin: 28px auto 0;
   list-style: none;
   text-align: center;
 }
@@ -1393,46 +1394,19 @@ button { font: inherit; color: inherit; }
   align-items: center;
   min-width: 0;
 }
-.mc-card__art {
-  position: relative;
-  display: flex;
-  align-items: end;             /* 2人の足元を揃える */
-  justify-content: center;
-  width: 100%;
-  height: var(--mc-h);
-}
-.mc-card__art::after {          /* 足元の床の光 */
-  content: "";
-  position: absolute;
-  left: 12%; right: 12%; bottom: -6px;
-  height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 59, 92, .55), rgba(255, 59, 92, 0));
-  z-index: 0;
-}
-.mc-card__art picture { display: contents; }
-.mc-card__img {
-  position: relative;
-  z-index: 1;
-  width: auto;
+.mc-card__pic { display: block; flex: none; max-width: 100%; }
+.mc-card__icon {
+  display: block;
+  width: var(--mc-icon);
   max-width: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
-  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .45));
-}
-/* miyakan。（R-017-a/b, D-036）: 素材 258×680 の全身立ち絵は加工せず、img の箱を横長にして
-   object-fit:cover＋上端基準で胸から上だけを見せる（箱の外＝胸から下は描画されない）。
-   padding-top は頭頂の余白、下端は mask でフェードし名前ラベルを重ねて切れ目を馴染ませる。 */
-.mc-card__img--miyakan {
-  height: 86%;
-  aspect-ratio: 258 / 262;      /* 枠の縦横比（padding 込み）。素材の上端〜胸あたり（約36%）が収まる */
-  padding-top: 4%;              /* 頭頂の少しの余白（%は幅基準） */
+  height: auto;
+  aspect-ratio: 1 / 1;          /* 狭い列でも正円を保つ */
+  border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 0%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  border: 3px solid rgba(248, 179, 187, .5);
+  box-shadow: 0 0 22px rgba(255, 59, 92, .5);
+  background: var(--surface);
 }
-.mc-card__img--sasakanikama { height: 74%; }     /* マスコットは白い面積が大きいのでバストアップより一回り低く（高さ比 約0.86）して釣り合わせる */
 .mc-card__info {
   position: relative;
   z-index: 2;
@@ -1441,11 +1415,11 @@ button { font: inherit; color: inherit; }
   justify-content: center;
   align-items: center;
   gap: 6px 8px;
-  margin-top: -12px;            /* 名前ラベルを足元に少し重ねる（Canva 寄せ） */
+  margin-top: 10px;             /* 名前ラベルはアイコンに重ねない（絵柄を隠さない。R-018） */
   min-width: 0;
   max-width: 100%;
 }
-.mc-card__name {                /* 名前はピンクの角丸ラベル（Canva 寄せ） */
+.mc-card__name {                /* 名前はピンクの角丸ラベル（R-016-a から継続） */
   grid-column: 1 / -1;
   grid-row: 1;
   justify-self: center;
@@ -2071,7 +2045,7 @@ button { font: inherit; color: inherit; }
   .past-prizes__list { grid-template-columns: 1fr 1fr; }
   .archives { grid-template-columns: 1fr 1fr; }
   .archive__links { grid-template-columns: 1fr; }
-  .mc-list { --mc-h: 250px; gap: 24px; max-width: 560px; }
+  .mc-list { --mc-icon: 160px; gap: 24px; max-width: 560px; }
   .judges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .footer-cols { grid-template-columns: 1fr 1fr; }
   .flow__steps { grid-template-columns: 1fr 1fr 1fr; gap: 28px; }

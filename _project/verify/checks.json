@@ -1543,49 +1543,55 @@
     "id": "R16-a1",
     "page": "/",
     "type": "img-loaded",
-    "selector": "#live .mc-list img.mc-card__img",
-    "desc": "LIVE の MC イラスト画像（笹かにかま・miyakan。）が読み込める（R-016-a）"
+    "selector": "#live .mc-list img.mc-card__icon",
+    "desc": "LIVE の MC アイコン画像（笹かにかま・miyakan。）が読み込める（R-016-a→R-018-a/b）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: selector #live .mc-list img.mc-card__img（イラスト img）"
   },
   {
     "id": "R16-a2",
     "page": "/",
     "type": "attr-all",
-    "selector": "#live .mc-list img.mc-card__img",
+    "selector": "#live .mc-list img.mc-card__icon",
     "attrs": [
       "width",
       "height",
       "alt",
       "src"
     ],
-    "desc": "MC イラスト img に width/height/alt がある（R-016-a）"
+    "desc": "MC アイコン img に width/height/alt/src がある（R-016-a→R-018-a/b）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: selector #live .mc-list img.mc-card__img（イラスト img）"
   },
   {
     "id": "R16-a3s",
     "page": "/",
     "type": "selector",
-    "selector": "#live .mc-card img[alt=\"笹かにかま\"][src=\"assets/img/mc/sasakanikama.png\"]",
-    "desc": "笹かにかまのイラスト（alt=名前）が表示されている（R-016-a）"
+    "selector": "#live .mc-card img.mc-card__icon[alt=\"笹かにかま\"][src=\"assets/img/mc/sasakanikama-icon.jpg\"]",
+    "desc": "笹かにかまの X アイコン（alt=名前）が表示されている（R-016-a→R-018-b）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: selector #live .mc-card img[alt=\"笹かにかま\"][src=\"assets/img/mc/sasakanikama.png\"]（Canva マスコットのイラスト）"
   },
   {
     "id": "R16-a3m",
     "page": "/",
     "type": "selector",
-    "selector": "#live .mc-card img[alt=\"miyakan。\"][src=\"assets/img/mc/miyakan.png\"]",
-    "desc": "miyakan。の立ち絵（alt=名前）が表示されている（R-016-a）"
+    "selector": "#live .mc-card img.mc-card__icon[alt=\"miyakan。\"][src=\"assets/img/mc/miyakan-icon.jpg\"]",
+    "desc": "miyakan。のアイコン（alt=名前）が表示されている（R-016-a→R-018-a）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: selector #live .mc-card img[alt=\"miyakan。\"][src=\"assets/img/mc/miyakan.png\"]（Canva 立ち絵）"
   },
   {
     "id": "R16-a4s",
     "page": "/",
     "type": "exists",
-    "selector": "#live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/sasakanikama.webp\"] ~ img",
-    "desc": "笹かにかまのイラストは picture で webp を優先（R-016-a）"
+    "selector": "#live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/sasakanikama-icon.webp\"] ~ img.mc-card__icon",
+    "desc": "笹かにかまのアイコンは picture で webp を優先（R-016-a→R-018-b）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: selector #live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/sasakanikama.webp\"] ~ img"
   },
   {
     "id": "R16-a4m",
     "page": "/",
     "type": "exists",
-    "selector": "#live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/miyakan.webp\"] ~ img",
-    "desc": "miyakan。の立ち絵は picture で webp を優先（R-016-a）"
+    "selector": "#live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/miyakan-icon.webp\"] ~ img.mc-card__icon",
+    "desc": "miyakan。のアイコンは picture で webp を優先（R-016-a→R-018-a）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: selector #live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/miyakan.webp\"] ~ img"
   },
   {
     "id": "R16-a5s",
@@ -1611,107 +1617,181 @@
   {
     "id": "R16-a7",
     "page": "/",
-    "type": "css",
-    "selector": "#live .mc-card__art",
-    "property": "align-items",
-    "equals": "end",
-    "desc": "MC イラストは足元揃え（R-016-a）",
-    "note": "R-017-a（バストアップ化）後も有効: 「足元揃え」はバストアップの胸の切れ目とマスコットの足元＝表示上の下端を揃える意味で継続（D-036）。全身前提の記述はないため対象は変更なし。"
+    "type": "eval",
+    "selector": "#live .mc-list",
+    "desc": "2人の MC アイコンは同じ大きさで高さが揃って横並び（R-016-a→R-018-a/b）",
+    "fn": "l => { const r = [...l.querySelectorAll('img.mc-card__icon')].map(e => e.getBoundingClientRect()); if (r.length !== 2) return { ok: false, detail: 'アイコン ' + r.length + ' 件（期待 2）' }; const dt = Math.abs(r[0].top - r[1].top), dw = Math.abs(r[0].width - r[1].width); return { ok: dt <= 1 && dw <= 1, detail: '上端の差=' + dt.toFixed(1) + 'px、直径の差=' + dw.toFixed(1) + 'px（期待 どちらも ≤1）' }; }",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: type css, selector #live .mc-card__art, align-items=end（イラストの足元揃え）。この行の旧 note: R-017-a（バストアップ化）後も有効: 「足元揃え」はバストアップの胸の切れ目とマスコットの足元＝表示上の下端を揃える意味で継続（D-036）。全身前提の記述はないため対象は変更なし。"
   },
   {
     "id": "R16-a9",
     "page": "/",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213c\"]",
-    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a、D-019）",
-    "note": "対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213d\"]",
+    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a→R-018、D-019）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9e",
     "page": "/entry.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213c\"]",
-    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a、D-019）",
-    "note": "対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213d\"]",
+    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018、D-019）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9f",
     "page": "/faq.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213c\"]",
-    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a、D-019）",
-    "note": "対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213d\"]",
+    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018、D-019）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R17-a1",
     "page": "/",
     "type": "exists",
-    "selector": "#live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/miyakan.webp\"] ~ img.mc-card__img--miyakan[src=\"assets/img/mc/miyakan.png\"][width=\"258\"][height=\"680\"]",
-    "desc": "miyakan。の img は既存素材のまま（assets/img/mc/miyakan.webp / .png、258×680）を参照（R-017-b、D-036）"
+    "selector": "#live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/miyakan-icon.webp\"] ~ img.mc-card__icon[src=\"assets/img/mc/miyakan-icon.jpg\"][width=\"320\"][height=\"320\"]",
+    "desc": "miyakan。の img はアイコン画像（assets/img/mc/miyakan-icon.webp / .jpg、320×320）を参照（R-017-b→R-018-a、D-037）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: selector #live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/miyakan.webp\"] ~ img.mc-card__img--miyakan[src=\"assets/img/mc/miyakan.png\"][width=\"258\"][height=\"680\"]（既存の立ち絵素材 258×680 を参照）"
   },
   {
     "id": "R17-a2",
     "page": "/",
     "type": "eval",
-    "selector": "#live .mc-card img.mc-card__img--miyakan",
-    "fn": "e => ({ ok: e.naturalWidth === 258 && e.naturalHeight === 680, detail: 'natural=' + e.naturalWidth + 'x' + e.naturalHeight + '（期待 258x680＝素材を再書き出し・切り抜きしていない）' })",
-    "desc": "miyakan。の実際に読み込まれた画像が元素材の寸法 258×680 のまま（R-017-b、D-036）"
+    "selector": "#live .mc-card img.mc-card__icon[alt=\"miyakan。\"]",
+    "fn": "e => ({ ok: e.naturalWidth === 320 && e.naturalHeight === 320, detail: 'natural=' + e.naturalWidth + 'x' + e.naturalHeight + '（期待 320x320＝提供アイコン 2048×2048 を正方形のまま縮小。トリミングなし）' })",
+    "desc": "miyakan。の実際に読み込まれた画像は提供アイコンを正方形のまま縮小した 320×320（R-017-b→R-018-a、D-037）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: selector #live .mc-card img.mc-card__img--miyakan、fn: natural 258×680"
   },
   {
     "id": "R17-a3",
     "page": "/",
     "type": "css",
-    "selector": "#live .mc-card img.mc-card__img--miyakan",
+    "selector": "#live .mc-card img.mc-card__icon[alt=\"miyakan。\"]",
     "property": "objectFit",
     "equals": "cover",
-    "desc": "miyakan。は CSS の object-fit:cover でトリミング（R-017-a/b、D-036）"
+    "desc": "miyakan。のアイコンは object-fit:cover（正方形の画像を円で表示。比率の歪みなし）（R-017-a→R-018-a）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: selector #live .mc-card img.mc-card__img--miyakan、objectFit=cover（バストアップのトリミング）"
   },
   {
     "id": "R17-a4",
     "page": "/",
-    "type": "css",
-    "selector": "#live .mc-card img.mc-card__img--miyakan",
-    "property": "objectPosition",
-    "equals": "50% 0%",
-    "desc": "miyakan。は上端基準（object-position 上）で頭側を見せる＝顔・頭頂が切れない（R-017-a、D-036）"
+    "type": "eval",
+    "selector": "#live .mc-card img.mc-card__icon[alt=\"miyakan。\"]",
+    "desc": "miyakan。のアイコンは中央基準（R-017 のバストアップ用の上端寄せが残っていない）（R-017-a→R-018-a）",
+    "fn": "e => { const p = getComputedStyle(e).objectPosition; return { ok: p === '50% 50%', detail: 'objectPosition=' + p + '（期待 50% 50%＝中央基準。バストアップ用の上端基準 50% 0% を残さない）' }; }",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: selector #live .mc-card img.mc-card__img--miyakan、objectPosition=50% 0%（上端基準のトリミング）"
   },
   {
     "id": "R17-a5",
     "page": "/",
     "type": "eval",
-    "selector": "#live .mc-card img.mc-card__img--miyakan",
-    "fn": "e => { const cs = getComputedStyle(e), r = e.getBoundingClientRect(); const w = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h = r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); const full = e.naturalHeight * (w / e.naturalWidth); const frac = h / full; return { ok: frac >= 0.28 && frac <= 0.5, detail: '表示されている割合（上から）=' + frac.toFixed(3) + '（期待 0.28〜0.5＝胸から上。1.0 なら全身）' }; }",
-    "desc": "miyakan。は表示上の下端が枠で切られバストアップ（素材の上から約3〜5割だけ見える）（R-017-a、D-036）"
+    "selector": "#live .mc-card img.mc-card__icon[alt=\"miyakan。\"]",
+    "fn": "e => { const r = e.getBoundingClientRect(); return { ok: Math.abs(r.width - r.height) <= 0.5 && getComputedStyle(e).borderTopLeftRadius === '50%', detail: '表示 ' + r.width.toFixed(1) + 'x' + r.height.toFixed(1) + 'px、border-radius=' + getComputedStyle(e).borderTopLeftRadius + '（期待 正方形の箱＋50%＝正円）' }; }",
+    "desc": "miyakan。のアイコンは正円で表示（全体が見え、バストアップのトリミングなし）（R-017-a→R-018-a）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: fn: 表示割合（上から）0.28〜0.5＝バストアップ"
   },
   {
     "id": "R17-a6",
     "page": "/",
     "type": "eval",
-    "selector": "#live .mc-card img.mc-card__img--miyakan",
-    "fn": "e => { const pt = parseFloat(getComputedStyle(e).paddingTop), h = e.getBoundingClientRect().height; return { ok: pt > 0 && pt / h <= 0.12, detail: 'padding-top=' + pt + 'px / 高さ ' + h.toFixed(1) + 'px（頭頂の少しの余白: 0 より大きく 12% 以下）' }; }",
-    "desc": "miyakan。の頭頂に少し余白がある（R-017-a）"
+    "selector": "#live .mc-card img.mc-card__icon[alt=\"miyakan。\"]",
+    "fn": "e => { const cs = getComputedStyle(e); const p = ['Top','Right','Bottom','Left'].map(s => parseFloat(cs['padding' + s])); return { ok: p.every(v => v === 0), detail: 'padding=' + p.join('/') + 'px（期待 すべて 0＝バストアップ用の頭頂余白が残っていない）' }; }",
+    "desc": "miyakan。のアイコンにバストアップ用の padding（頭頂の余白）が残っていない（R-017-a→R-018-a）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: fn: padding-top 0 より大きく 12% 以下（頭頂の余白）"
   },
   {
     "id": "R17-a7",
     "page": "/",
-    "type": "css-includes",
-    "selector": "#live .mc-card img.mc-card__img--miyakan",
-    "property": "maskImage",
-    "includes": "linear-gradient",
-    "desc": "miyakan。の胸の切れ目（下端）はフェードで馴染ませる（R-017-a）"
+    "type": "eval",
+    "selector": "#live .mc-card img.mc-card__icon[alt=\"miyakan。\"]",
+    "desc": "miyakan。のアイコンに mask（下端フェード）が掛かっていない（R-017-a→R-018-a）",
+    "fn": "e => { const m = getComputedStyle(e).maskImage || getComputedStyle(e).webkitMaskImage; return { ok: m === 'none', detail: 'maskImage=' + m + '（期待 none＝絵柄をフェードで欠けさせない）' }; }",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: type css-includes, maskImage に linear-gradient（胸の切れ目のフェード）"
   },
   {
     "id": "R17-a8",
     "page": "/",
     "type": "eval",
     "selector": "#live .mc-list",
-    "fn": "l => { const m = l.querySelector('.mc-card__img--miyakan').getBoundingClientRect(), s = l.querySelector('.mc-card__img--sasakanikama').getBoundingClientRect(); const ratio = s.height / m.height, db = Math.abs(m.bottom - s.bottom); return { ok: ratio >= 0.8 && ratio <= 1.2 && db <= 1, detail: '高さ比 マスコット/バストアップ=' + ratio.toFixed(2) + '（期待 0.8〜1.2）、下端の差=' + db.toFixed(1) + 'px（期待 ≤1）' }; }",
-    "desc": "笹かにかまとバストアップの miyakan。の見た目の大きさが釣り合い、下端（胸の切れ目・マスコットの足元）が揃う（R-017-a）"
+    "fn": "l => { const s = l.querySelector('img.mc-card__icon[alt=\"笹かにかま\"]'), m = l.querySelector('img.mc-card__icon[alt=\"miyakan。\"]'); if (!s || !m) return { ok: false, detail: 'アイコンが見つからない' }; const a = s.getBoundingClientRect(), b = m.getBoundingClientRect(); const ratio = a.width / b.width, db = Math.abs(a.bottom - b.bottom); return { ok: Math.abs(ratio - 1) <= 0.01 && db <= 1 && a.right <= b.left, detail: '直径比 笹かにかま/miyakan。=' + ratio.toFixed(3) + '（期待 1）、下端の差=' + db.toFixed(1) + 'px（期待 ≤1）、並び=' + (a.right <= b.left ? '笹かにかま→miyakan。の横並び' : '横並びでない') }; }",
+    "desc": "笹かにかまと miyakan。のアイコンが同じ直径で下端も揃い、この順に横並び（R-017-a→R-018-a/b）",
+    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更: LIVE 欄の MC を Canva イラスト（R-016-a）・miyakan。のバストアップ（R-017、D-036）からアイコン画像の丸表示に変更）。旧: fn: 高さ比 マスコット/バストアップ 0.8〜1.2・下端の差 ≤1px（.mc-card__img--miyakan / --sasakanikama）"
   },
   {
     "id": "R17-a9",
     "page": "/",
     "type": "no-hscroll",
     "desc": "R-017-a 変更後も横スクロールが出ない"
+  },
+  {
+    "id": "R18-a1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-list",
+    "fn": "l => { const im = [...l.querySelectorAll('img')]; const alts = im.map(e => e.alt); return { ok: im.length === 2 && alts[0] === '笹かにかま' && alts[1] === 'miyakan。' && im.every(e => e.classList.contains('mc-card__icon')), detail: 'img ' + im.length + ' 件 alt=' + JSON.stringify(alts) + '（期待 2件・[笹かにかま, miyakan。]・すべて .mc-card__icon）' }; }",
+    "desc": "LIVE の MC 欄の画像はアイコン2枚だけで、alt はそれぞれの名前（R-018-a/b、D-037）"
+  },
+  {
+    "id": "R18-a2",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-list",
+    "fn": "l => { const im = [...l.querySelectorAll('img.mc-card__icon')]; const st = im.map(e => { const cs = getComputedStyle(e); return cs.borderTopLeftRadius + '/' + cs.borderBottomRightRadius + '/' + cs.objectFit; }); return { ok: im.length === 2 && st.every(s => s === '50%/50%/cover'), detail: JSON.stringify(st) + '（期待 2件とも 50%/50%/cover＝X と同じ円形）' }; }",
+    "desc": "2人のアイコンはどちらも円形（border-radius 50%・object-fit cover）（R-018-a/b、D-037）"
+  },
+  {
+    "id": "R18-a3",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-list",
+    "fn": "l => { const im = [...l.querySelectorAll('img.mc-card__icon')]; im.forEach(e => { e.loading = 'eager'; }); return Promise.all(im.map(e => e.complete && e.naturalWidth ? 1 : new Promise(r => { e.addEventListener('load', r); e.addEventListener('error', r); setTimeout(r, 5000); }))).then(() => { const src = im.map(e => (e.currentSrc || '').split('/').pop()); return { ok: src.length === 2 && src[0] === 'sasakanikama-icon.webp' && src[1] === 'miyakan-icon.webp', detail: '読み込み=' + JSON.stringify(src) + '（期待 [sasakanikama-icon.webp, miyakan-icon.webp]）' }; }); }",
+    "desc": "実際に読み込まれている画像が新しいアイコンファイル（webp 優先）（R-018-a/b、D-037）"
+  },
+  {
+    "id": "R18-a4",
+    "page": "/",
+    "type": "not-exists",
+    "selector": "[src=\"assets/img/mc/miyakan.png\"], [srcset=\"assets/img/mc/miyakan.webp\"], [src=\"assets/img/mc/sasakanikama.png\"], [srcset=\"assets/img/mc/sasakanikama.webp\"], .mc-card__art, .mc-card__img",
+    "desc": "旧 Canva イラスト（assets/img/mc/{miyakan,sasakanikama}.{png,webp}）とイラスト用の枠・クラスを参照していない（R-018、D-037）"
+  },
+  {
+    "id": "R18-a5",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-card img.mc-card__icon[alt=\"笹かにかま\"]",
+    "fn": "e => ({ ok: e.naturalWidth === 250 && e.naturalHeight === 250, detail: 'natural=' + e.naturalWidth + 'x' + e.naturalHeight + '（期待 250x250＝X アイコンの元サイズ。拡大していない）' })",
+    "desc": "笹かにかまのアイコンは X アイコン（250×250）を拡大せずに使う（R-018-b）"
+  },
+  {
+    "id": "R18-a6",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-card img.mc-card__icon[alt=\"miyakan。\"]",
+    "fn": "e => { const w = e.getBoundingClientRect().width, vw = innerWidth, min = vw >= 640 ? 150 : 110; return { ok: w >= min, detail: '直径=' + w.toFixed(1) + 'px（期待 ≥' + min + 'px＝画像が主役の大きさ。旧 頭文字アイコンは 56px 程度）' }; }",
+    "desc": "MC アイコンは大きめ（SP 110px 以上・PC 150px 以上）（R-018-a/b）"
+  },
+  {
+    "id": "R18-a7",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-list",
+    "fn": "l => { const cs = [...l.querySelectorAll('img.mc-card__icon')].map(e => { const s = getComputedStyle(e); return s.borderTopColor + ' ' + s.borderTopStyle; }); return { ok: cs.length === 2 && cs.every(v => v === 'rgba(248, 179, 187, 0.5) solid'), detail: JSON.stringify(cs) + '（期待 審査員アイコンと同じ縁色 rgba(248, 179, 187, 0.5) solid）' }; }",
+    "desc": "MC アイコンの縁は審査員カードのアイコン（.judge-card__icon）と同じピンクの縁（R-018、統一感）"
+  },
+  {
+    "id": "R18-a8",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-list",
+    "fn": "l => { const t = [...l.querySelectorAll('.mc-card')].map(c => [c.querySelector('.mc-card__name')?.textContent, c.querySelector('.mc-card__role')?.textContent, c.querySelector('.note')?.textContent, c.querySelector('a.mc-card__x')?.getAttribute('href')].join('|')); const want = ['笹かにかま|MC|主催・歌い手|https://x.com/SASAKANIKAMA', 'miyakan。|MC|歌い手|https://x.com/orega_miyakan']; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
+    "desc": "名前ラベル・MC ラベル・肩書き・X リンクは R-018 前のまま（文言・リンク不変）（R-018）"
+  },
+  {
+    "id": "R18-a9",
+    "page": "/",
+    "type": "no-hscroll",
+    "desc": "R-018 変更後も横スクロールが出ない"
   }
 ]

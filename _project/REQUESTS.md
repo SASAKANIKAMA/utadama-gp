@@ -144,6 +144,18 @@
 | R-017-a | LIVE 欄 MC の miyakan。のイラストを全身からバストアップ（胸から上）の見せ方にする | 検証OK | 検証(verify-r017、対象 a5017fa): ①/singer-diagnosis/utadama-gp/ サブパス（python http.server）＋Playwright で LIVE 欄を PC1280/SP390 撮影。miyakan。は頭頂〜胸（素材の上から約37%、PC 表示 211.7×215px／SP 152×154.8px）で表示され、頭頂に余白（padding-top PC10.7/SP6.1px）、顔・髪は切れていない。Canva 告知画像（胸から上）と並べて目視し同等の範囲。胸の切れ目は mask フェード＋名前ラベルの重なりで不自然な水平カットなし。下端はマスコット足元と一致（PC 699.3/699.3、SP 648.9/648.9）、高さ比 マスコット/バストアップ=0.86 で釣り合い、名前ラベルは顔・ほかの要素に重ならない（/tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r017/live-mc-pc.png, live-mc-sp.png、セクション全体 live-pc.png, live-sp.png）。②変更は style.css の .mc-list --mc-h（180/250）・.mc-card__img--miyakan・--sasakanikama（74%）と 3ページの style.css?v 1行のみ。HTML のテキスト差分なし、他セクション・main.js 変更なし。③index/entry/faq × PC/SP で scrollWidth=clientWidth、JSエラー0、4xx/失敗リクエスト0（currentSrc=miyakan.webp）。mask-image は -webkit- 接頭辞＋標準の両方あり（Chromium で両方 computed 値 linear-gradient を確認）。未対応ブラウザではフェードなしの胸の水平カットになるだけで、トリミング（object-fit）とラベル重なりは保たれ破綻しない。④run.mjs の eval 種別: c.fn は checks.json（リポジトリ内ファイル）由来の文字列をブラウザページ内で評価するだけで外部入力なし、Node 側では実行されない。既存 case は無変更。偽PASS試験（undefined 返却・throw・要素なし・ok:0・fn 欠落）は全て FAIL、正常系のみ PASS。checks.json は既存チェック削除なし、R16-a7 は note 追記のみ、R16-a9/a9e/a9f は D-019 のキャッシュ値更新に伴う 20261213b→c の差し替え（旧値を note に記録）で仕様変更として妥当。a5017fa^ の worktree に現行 checks.json/run.mjs を当て 390/408（R16-a9系6件＋R17-a3〜a8 の12件 FAIL）＝陰性確認。R17-a1/a2/a9 は素材・横スクロールの回帰防止型で旧版でも PASS。現行 run.mjs 408/408 PASS。⑤SPEC v1.2 §3-8（258:262 枠・cover・50% 0%・padding-top 4%・mask・SP180/PC250・86%/74%）と §4 キャッシュ値 ?v=20261213c が実装・実測と一致。所見(非ブロッカー): miyakan。の上着の袖が左右の縁にかかるのは素材の幅そのもの（横方向のトリミングはなし） | D-036 |
 | R-017-b | 画像は再生成・再書き出し・切り抜き直しをせず、既存素材（assets/img/mc/miyakan.*）をそのまま使い、表示側（CSS のトリミング）でバストアップにする | 検証OK | 検証(verify-r017、対象 a5017fa): git show --stat a5017fa に画像ファイルなし。tree ハッシュ assets/img（a26526c）・_project/source/canva/mc（30d067f）とも a5017fa^ と a5017fa で同一。miyakan.png は 258×680 RGBA のまま。index.html:494-495 の picture/img は既存の assets/img/mc/miyakan.webp / .png（width=258 height=680）を参照したまま。実ブラウザで読み込み画像の natural 258×680（R17-a1/a2 PASS）。トリミングは CSS のみ（style.css .mc-card__img--miyakan） | D-036 |
 
+### R-018（2026-12-13 原文ログ #21）
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-018-a | LIVE 欄 MC の miyakan。を、ユーザー提供のアイコン画像（_project/source/mc-icons/miyakan-icon-2048.png、2048×2048。X のアイコンと同じ絵の高解像度版）に変える（R-016/R-017 のイラスト表示を置き換え） | 実装済(未検証) | index.html:490-493、assets/img/mc/miyakan-icon.{webp,jpg} 320px。審査員欄の X アイコン icons/miyakan.jpg と並べて同じ絵であることを指揮役が目視確認 | D-037 |
+| R-018-b | LIVE 欄 MC の笹かにかまも、それに合わせて X のアイコン（_project/source/judges/icons/sasakanikama.jpg、250×250）に変える | 実装済(未検証) | index.html:478-481、assets/img/mc/sasakanikama-icon.{webp,jpg} 250px（拡大なし） | D-037 |
+
+### R-019（2026-12-13 原文ログ #22）
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-019-a | RECORDS（これまでの歌魂GP）の数字の幅・位置が第1回と第2回のカードでそろっていないのを直す（応募総数・ユニーク視聴者の列の開始位置と数字の字幅をそろえる） | 未着手 | ユーザーのスマホ実機スクショ（uploads/151e81b3-image.jpg）: 432 と 791 の列の左端がずれ、数字の字幅も不揃い。R-018 の実装完了後に着手（同じファイルを編集中のため） | D-038 |
+| R-019-b | RECORDS の「※数字は運営調べ。」を削除 | 未着手 | 同上 | D-031 |
+
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
 - 2026-11-29 #2: 「1. YouTubeとXで過去内容は調べて / 今回の概要はこちら（スプレッドシートURL） 2. 調べてわかることは聞かないで 3. リポジトリとは? おすすめでいいけど 4. GitHub Pagesでいいよ」
@@ -175,3 +187,5 @@
 - 2026-12-13 検証 verify-r016（検証担当、対象 57eccb6 未push）: R-016-a 検証OK。run.mjs 390/390 PASS、陰性テストで R16-a 系 20件 FAIL を確認。3ページ×PC/SP 横スクロールなし・JSエラー/404 0件。証拠 /tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r016/
 - 2026-12-13 #20: 「Miyakanさんはバストアップにして。画像は再生成せず素材のまま扱って」
 - 2026-12-13 検証 verify-r017（検証担当、対象 a5017fa 未push）: R-017-a / R-017-b 検証OK。run.mjs 408/408 PASS、陰性テストで 18件 FAIL を確認、eval 種別の偽PASS試験5件すべて FAIL。3ページ×PC/SP 横スクロールなし・JSエラー/404 0件。証拠 /tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r017/
+- 2026-12-13 #21: （miyakan。のアイコン画像 2048×2048 を添付）「こっちのアイコンを使うことになった。笹かにかまも合わせてXのアイコンに変更して。」
+- 2026-12-13 #22: （スマホ実機の RECORDS 欄スクショ）「数字の幅違くね？っていうのと ※数字は運営調べ。の補足は不要」
