@@ -133,6 +133,13 @@
 | R-015-a | POINT（審査の5つの柱）をフライヤー寄せ（A案）に作り直す: 番号 01〜05 とカード枠をやめ、炎アイコン＋大きめ太字の項目名＋短い説明、PC 2列（SP 1列）、カーテン背景、見出しネオン。説明文の文言は現行（brief.md）のまま | 検証OK | 実装 433e0ba。検証(verify-r012): 参考フライヤー gp2025_entry_3.jpg・gp2023_entry_2.jpg と並べて目視し、炎＋太字項目名＋短い説明・2列・番号/カード枠なし・カーテン＋マイク背景・ネオン見出しの見せ方に寄っている（/tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r012/point-pc-crop.png / point-sp-crop.png）。PC: 2列(424px×2)、5項目目は全幅中央(x=200,w=880)で不自然さなし。SP: 1列。項目名 900/24px(PC28px)、説明 700/15px(PC17px)白＋影で可読。項目名・説明文5件は 433e0ba^ と一字一句同一（機械 diff）。assets/img/icon-flame.png(49x64 RGBA)が5件 naturalWidth=49 で表示。背景 style.css:982-995 の ::after に bg-curtain.webp/jpg、POINT 見出しはネオン text-shadow。陰性テストで R15-a1/a3/a4/a5/a6 FAIL を確認。所見(非ブロッカー): 依頼外の「審査の流れ」ボックス半透明(.78)＋blur(4px)(style.css:1029-1033)・上余白40→48px は背景写真化に伴う可読性調整で問題なし（-webkit-backdrop-filter なしの旧 Safari でも .78 の暗い面で読める）。ユーザーへの報告に含めること。run.mjs 356/356 PASS。実ブラウザ(/utadama-gp/ サブパスのローカルサーバ＋Playwright)で index/entry/faq の PC1280/SP390 とも横スクロールなし・JSエラー0・4xx 0（スクショ /tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r012/index-pc-full.png 等） | D-034 |
 | R-015-b | 「オーディエンス投票の形式は検討中です。決まり次第お知らせします。」を entry.html:154 と faq.html:156 からも削除（3か所とも削除。index は R-012-c） | 検証OK | 実装 433e0ba。検証(verify-r012): entry.html:153・faq.html:155 の合算の文は残り、「オーディエンス投票の形式は検討中」は3ページの HTML ソース・DOM textContent（FAQ の閉じた details 含む）とも0件。FAQ「順位はどうやって決まりますか？」は質問＋合算の答えが残存（開いた状態 /tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r012/faq-rank-open-sp.png）。innerText 型 R12-vote-f は閉じた details を検出できないが、R15-b3f(locator has-text) が 433e0ba^ で FAIL することを陰性テストで確認。注意: 原文ログ #18 の「3か所とも消す」は指揮役の解釈（D-034 に記録済み）。run.mjs 356/356 PASS。実ブラウザ(/utadama-gp/ サブパスのローカルサーバ＋Playwright)で index/entry/faq の PC1280/SP390 とも横スクロールなし・JSエラー0・4xx 0（スクショ /tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r012/index-pc-full.png 等） | D-031 |
 
+### R-016（2026-12-13 原文ログ #19）
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-016-a | Canva に「概要」画像（参考: 第2回告知ポスト 1860677532284260843 の1枚目）を2027版で1枚作る | 実装済(未検証) | Canva DAHdkbd_gWo p1（原本 DAGXRU_yDsc「歌魂GP2025告知」を複製して改変、原本は無変更）。文言は brief.md のコンセプト・スケジュールのみ。「フォロワー数・再生数不問」「副賞」は今回の出典がないため外した | |
+| R-016-b | 同じく「審査項目」画像を1枚 | 実装済(未検証) | DAHdkbd_gWo p2。5項目の説明は brief.md／サイト POINT と同じ文言 | |
+| R-016-c | 同じく「審査員一覧」画像を1枚（参考ポスト 1871859401046573261） | 実装済(未検証) | DAHdkbd_gWo p3。_formatted.md の並び（miyakan。→よそぷ→かわうそ子→2997→Bolanteen→MaCky:）＋主催 笹かにかま。アイコンは assets/img/judges（160px）、丸抜き用に source/canva/round-icons/ を追加 | |
+
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
 - 2026-11-29 #2: 「1. YouTubeとXで過去内容は調べて / 今回の概要はこちら（スプレッドシートURL） 2. 調べてわかることは聞かないで 3. リポジトリとは? おすすめでいいけど 4. GitHub Pagesでいいよ」
@@ -160,3 +167,4 @@
 - 2026-12-12 #16: 「「公式Xをフォローする」などに変えて」（JUDGES 欄のボタン文言）
 - 2026-12-12 #17: （AWARD 欄のスクショ）「過去大会の賞は不要。今回の賞が分かればいい。」
 - 2026-12-12 #18: 「1. 審査ポイントの見せ方は、フライヤーに寄せるA案 2. 「※オーディエンス投票の形式は検討中です」は、それともエントリー要項ページとFAQページも含めた3か所とも消しますか？」（2は「3か所とも消す」を選んだと解釈）
+- 2026-12-13 #19: 「canvaにフライヤー画像のプロジェクトファイル作って欲しくて（Xポスト2件のURL）このポストのような、概要・審査項目・審査員一覧の画像を囲枚ずつスライドで作成したCanvaプロジェクトを作成して」（「囲枚」は「1枚」と解釈）
