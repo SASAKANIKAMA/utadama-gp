@@ -87,6 +87,13 @@ for (const c of checks) {
           const n = await page.locator(c.selector).count();
           ok = n === 0; detail = ok ? '' : `${c.selector} が ${n} 件残っている`; break;
         }
+        case 'aria-snapshot': { // アクセシビリティツリー（Playwright ariaSnapshot）に c.includes をすべて含み、c.excludes（正規表現）に当たらない（R-019-a 差し戻し時に追加: 読み上げの確認用）
+          const snap = await page.locator(c.selector).first().ariaSnapshot();
+          const miss = (c.includes || []).filter(t => !snap.includes(t));
+          const hit = (c.excludes || []).filter(r => new RegExp(r).test(snap));
+          ok = miss.length === 0 && hit.length === 0;
+          detail = ok ? '' : `不足=${JSON.stringify(miss)} 禁止パターン該当=${JSON.stringify(hit)} snapshot=${JSON.stringify(snap.slice(0, 400))}`; break;
+        }
         case 'css-includes': {  // computed style（擬似要素可）に文字列を含む
           const v = await page.locator(c.selector).first().evaluate((e, [prop, pseudo]) => getComputedStyle(e, pseudo || null)[prop], [c.property, c.pseudo]);
           ok = v.includes(c.includes); detail = ok ? '' : `${c.property}=${v.slice(0, 120)}（"${c.includes}" を含まない）`; break;

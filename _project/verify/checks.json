@@ -1807,8 +1807,9 @@
     "page": "/",
     "type": "eval",
     "selector": "#about .stats",
-    "fn": "s => { const nums = [...s.querySelectorAll('.stat-card .stat__num')]; if (nums.length !== 4) return { ok: false, detail: '数字 ' + nums.length + ' 件（期待 4）' }; const steps = []; for (const num of nums) { const cs = []; const walk = n => { for (const ch of n.childNodes) { if (ch.nodeType === 3) { for (let i = 0; i < ch.textContent.length; i++) if (/\\d/.test(ch.textContent[i])) { const r = document.createRange(); r.setStart(ch, i); r.setEnd(ch, i + 1); const b = r.getBoundingClientRect(); cs.push(b.left + b.width / 2); } } else if (ch.nodeType === 1 && ch.tagName !== 'SMALL') walk(ch); } }; walk(num); for (let i = 1; i < cs.length; i++) steps.push(cs[i] - cs[i - 1]); } const mx = Math.max(...steps), mn = Math.min(...steps); return { ok: steps.length === 8 && mx - mn <= 1, detail: '数字の字送り（中心間隔）最小=' + mn.toFixed(1) + 'px 最大=' + mx.toFixed(1) + 'px（期待 差 ≤1）' }; }",
-    "desc": "RECORDS: 4つの数字の字送りがすべて同じ（等幅数字。誤差1px以内）（R-019-a、D-038）"
+    "fn": "s => { const nums = [...s.querySelectorAll('.stat-card .stat__num')]; if (nums.length !== 4) return { ok: false, detail: '数字 ' + nums.length + ' 件（期待 4）' }; const steps = []; for (const num of nums) { const cs = []; const walk = n => { for (const ch of n.childNodes) { if (ch.nodeType === 3) { for (let i = 0; i < ch.textContent.length; i++) if (/\\d/.test(ch.textContent[i])) { const r = document.createRange(); r.setStart(ch, i); r.setEnd(ch, i + 1); const b = r.getBoundingClientRect(); cs.push(b.left + b.width / 2); } } else if (ch.nodeType === 1 && ch.tagName !== 'SMALL' && !ch.classList.contains('visually-hidden')) walk(ch); } }; walk(num); for (let i = 1; i < cs.length; i++) steps.push(cs[i] - cs[i - 1]); } const mx = Math.max(...steps), mn = Math.min(...steps); return { ok: steps.length === 8 && mx - mn <= 1, detail: '数字の字送り（中心間隔）最小=' + mn.toFixed(1) + 'px 最大=' + mx.toFixed(1) + 'px（期待 差 ≤1）' }; }",
+    "desc": "RECORDS: 4つの数字の字送りがすべて同じ（等幅数字。誤差1px以内）（R-019-a、D-038）",
+    "note": "対象差し替え（2026-12-13、R-019-a 差し戻し対応）。読み上げ用の .visually-hidden（画面外に1pxで置く「208」等）を字送りの計測から除外（見た目の数字ではないため）。表示されている12桁・8間隔をすべて測る点は変わらず、弱体化ではない。旧: 走査で除外するのは SMALL のみ"
   },
   {
     "id": "R19-a3",
@@ -1825,8 +1826,9 @@
     "page": "/",
     "type": "eval",
     "selector": "#about .stats",
-    "fn": "s => { const t = [...s.querySelectorAll('.stat-card .stat')].map(e => e.querySelector('.stat__name').textContent + '|' + e.querySelector('.stat__num').textContent); const want = ['応募総数|208作品', '当日のユニーク視聴者|432人', '応募総数|654作品', '当日のユニーク視聴者|791人']; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
-    "desc": "RECORDS: 項目名・数字・単位の文言は R-019 前のまま（値・文言不変）（R-019-a）"
+    "fn": "s => { const t = [...s.querySelectorAll('.stat-card .stat')].map(e => { const n = e.querySelector('.stat__num'); const sr = n.querySelector('.visually-hidden'); const vis = [...n.querySelectorAll('.stat__d')].map(d => d.textContent).join(''); return e.querySelector('.stat__name').textContent + '|' + (sr ? sr.textContent : '(読み上げ用なし)') + '|' + vis + '|' + n.querySelector('small').textContent; }); const want = ['応募総数|208|208|作品', '当日のユニーク視聴者|432|432|人', '応募総数|654|654|作品', '当日のユニーク視聴者|791|791|人']; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
+    "desc": "RECORDS: 項目名・数字（読み上げ用テキストと表示用の桁の両方）・単位の文言は R-019 前のまま（値・文言不変）（R-019-a）",
+    "note": "対象差し替え（2026-12-13、R-019-a 差し戻し対応）。数字を読み上げ用の .visually-hidden と表示用（aria-hidden の .stat__d）の二重持ちにしたため、.stat__num の textContent が「208208作品」になり旧方式では比較できない。項目名・読み上げ用の数字・表示用の桁を連結した数字・単位をそれぞれ比較する形にした（照合する値は旧チェックと同じ 208/432/654/791・作品/人で、表示側と読み上げ側の両方を確認するため弱体化ではない）。旧 fn: s => { const t = [...s.querySelectorAll('.stat-card .stat')].map(e => e.querySelector('.stat__name').textContent + '|' + e.querySelector('.stat__num').textContent); const want = ['応募総数|208作品', '当日のユニーク視聴者|432人', '応募総数|654作品', '当日のユニーク視聴者|791人']; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }"
   },
   {
     "id": "R19-a6",
@@ -1861,5 +1863,37 @@
     "type": "not-exists",
     "selector": "#about .stats .note",
     "desc": "RECORDS 欄に補足の注記（.note）が無い（R-019-b、D-031/D-038）"
+  },
+  {
+    "id": "R19-a7",
+    "page": "/",
+    "type": "eval",
+    "selector": "#about .stats",
+    "fn": "s => { const d = [...s.querySelectorAll('.stat__d')]; const bad = d.filter(e => e.parentElement.getAttribute('aria-hidden') !== 'true'); return { ok: d.length === 12 && bad.length === 0, detail: '.stat__d ' + d.length + ' 件（期待 12）、親が aria-hidden=\"true\" でないもの ' + bad.length + ' 件（期待 0）' }; }",
+    "desc": "RECORDS: 表示用の1字ずつの数字（.stat__d）は親が aria-hidden=\"true\"（読み上げで1桁ずつにならない）（R-019-a 差し戻し）"
+  },
+  {
+    "id": "R19-a8",
+    "page": "/",
+    "type": "eval",
+    "selector": "#about .stats",
+    "fn": "s => { const t = [...s.querySelectorAll('.stat__num > .visually-hidden')].map(e => e.textContent); return { ok: JSON.stringify(t) === JSON.stringify(['208','432','654','791']), detail: JSON.stringify(t) + '（期待 [\"208\",\"432\",\"654\",\"791\"]）' }; }",
+    "desc": "RECORDS: 読み上げ用テキスト（.visually-hidden）が 208/432/654/791（R-019-a 差し戻し）"
+  },
+  {
+    "id": "R19-a9",
+    "page": "/",
+    "type": "aria-snapshot",
+    "selector": "#about .stats",
+    "includes": [
+      "応募総数 208 作品",
+      "当日のユニーク視聴者 432 人",
+      "応募総数 654 作品",
+      "当日のユニーク視聴者 791 人"
+    ],
+    "excludes": [
+      "\\d \\d \\d"
+    ],
+    "desc": "RECORDS: アクセシビリティツリーで数字がひと続き（「208」等）で、「2 0 8」のような桁区切りが出ない（R-019-a 差し戻し）"
   }
 ]
