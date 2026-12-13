@@ -838,7 +838,7 @@ button { font: inherit; color: inherit; }
 }
 .stat-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* 2列を常に等分（中身の幅で列がずれない。D-038） */
   gap: 4px 12px;
   padding: 20px;
 }
@@ -863,24 +863,32 @@ button { font: inherit; color: inherit; }
   font-weight: 800;
   font-size: clamp(40px, 12vw, 56px);
   line-height: 1.1;
-  letter-spacing: .01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  filter: drop-shadow(0 0 10px rgba(255, 59, 92, .45));
+}
+/* 数字1字ずつ同じ幅の箱に入れて字幅をそろえる（Google Fonts の Poppins は tabular-nums が効かないため。D-038）。
+   0.7em は Poppins 800 で最も幅の広い「4」（約0.70em）に合わせた値 */
+.stat__d {
+  display: inline-block;
+  width: .7em;
+  text-align: center;
   background: linear-gradient(180deg, #fff2f4 0%, var(--neon) 60%, #ff6b82 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 10px rgba(255, 59, 92, .45));
 }
 .stat__num small {
   font-family: var(--font-ja);
   font-size: 14px;
   font-weight: 900;
   margin-left: 4px;
-  -webkit-text-fill-color: var(--text);
+  color: var(--text);
 }
 .stat-card--hot { border-color: rgba(254, 188, 92, .45); }
-.stat-card--hot .stat__num {
+.stat-card--hot .stat__num { filter: drop-shadow(0 0 10px rgba(254, 140, 60, .45)); }
+.stat-card--hot .stat__d {
   background-image: linear-gradient(180deg, #fff6e6 0%, #febc5c 60%, #ff7a3d 100%);
-  filter: drop-shadow(0 0 10px rgba(254, 140, 60, .45));
 }
 
 /* SCHEDULE（B-06） */

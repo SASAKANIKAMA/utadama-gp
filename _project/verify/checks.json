@@ -1627,25 +1627,25 @@
     "id": "R16-a9",
     "page": "/",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213d\"]",
-    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a→R-018、D-019）",
-    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213e\"]",
+    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019、D-019）",
+    "note": "対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9e",
     "page": "/entry.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213d\"]",
-    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018、D-019）",
-    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213e\"]",
+    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019、D-019）",
+    "note": "対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9f",
     "page": "/faq.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213d\"]",
-    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018、D-019）",
-    "note": "対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213e\"]",
+    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019、D-019）",
+    "note": "対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R17-a1",
@@ -1793,5 +1793,73 @@
     "page": "/",
     "type": "no-hscroll",
     "desc": "R-018 変更後も横スクロールが出ない"
+  },
+  {
+    "id": "R19-a1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#about .stats",
+    "fn": "s => { const cards = [...s.querySelectorAll('.stat-card')]; if (cards.length !== 2) return { ok: false, detail: 'カード ' + cards.length + ' 枚（期待 2）' }; const rel = (e, card) => e.getBoundingClientRect().left - card.getBoundingClientRect().left; const pos = cards.map(card => [...card.querySelectorAll('.stat')].map(st => { const num = st.querySelector('.stat__num'); const r = document.createRange(); const t = [...num.querySelectorAll('*'), num].flatMap(e => [...e.childNodes]).find(n => n.nodeType === 3 && /\\d/.test(n.textContent) && !n.parentElement.closest('small')); const i = t.textContent.search(/\\d/); r.setStart(t, i); r.setEnd(t, i + 1); const g = r.getBoundingClientRect(); const box = n => n.parentElement.classList.contains('stat__d') ? n.parentElement.getBoundingClientRect() : g; return { name: rel(st.querySelector('.stat__name'), card), num: box(t).left - card.getBoundingClientRect().left, unit: rel(num.querySelector('small'), card) }; })); if (pos.some(p => p.length !== 2)) return { ok: false, detail: '各カードの数字は 2 列であること' }; const d = []; for (let k = 0; k < 2; k++) for (const f of ['name', 'num', 'unit']) d.push([['応募総数', 'ユニーク視聴者'][k] + '/' + f, Math.abs(pos[0][k][f] - pos[1][k][f])]); return { ok: d.every(x => x[1] <= 1), detail: d.map(x => x[0] + ' 差=' + x[1].toFixed(1) + 'px').join('、') + '（期待 すべて ≤1）' }; }",
+    "desc": "RECORDS: 第1回・第2回カードで「応募総数」「ユニーク視聴者」の列の左端（項目名・数字の1字目・単位）の位置がカード内で一致（誤差1px以内）（R-019-a、D-038）"
+  },
+  {
+    "id": "R19-a2",
+    "page": "/",
+    "type": "eval",
+    "selector": "#about .stats",
+    "fn": "s => { const nums = [...s.querySelectorAll('.stat-card .stat__num')]; if (nums.length !== 4) return { ok: false, detail: '数字 ' + nums.length + ' 件（期待 4）' }; const steps = []; for (const num of nums) { const cs = []; const walk = n => { for (const ch of n.childNodes) { if (ch.nodeType === 3) { for (let i = 0; i < ch.textContent.length; i++) if (/\\d/.test(ch.textContent[i])) { const r = document.createRange(); r.setStart(ch, i); r.setEnd(ch, i + 1); const b = r.getBoundingClientRect(); cs.push(b.left + b.width / 2); } } else if (ch.nodeType === 1 && ch.tagName !== 'SMALL') walk(ch); } }; walk(num); for (let i = 1; i < cs.length; i++) steps.push(cs[i] - cs[i - 1]); } const mx = Math.max(...steps), mn = Math.min(...steps); return { ok: steps.length === 8 && mx - mn <= 1, detail: '数字の字送り（中心間隔）最小=' + mn.toFixed(1) + 'px 最大=' + mx.toFixed(1) + 'px（期待 差 ≤1）' }; }",
+    "desc": "RECORDS: 4つの数字の字送りがすべて同じ（等幅数字。誤差1px以内）（R-019-a、D-038）"
+  },
+  {
+    "id": "R19-a3",
+    "page": "/",
+    "type": "css",
+    "selector": "#about .stat__num",
+    "property": "fontVariantNumeric",
+    "equals": "tabular-nums",
+    "desc": "RECORDS: 数字に font-variant-numeric: tabular-nums（R-019-a、D-038）",
+    "note": "Google Fonts 配信の Poppins は tabular-nums の字幅が変わらないため、実際の字幅そろえは .stat__d（1字ずつ固定幅 .7em）で行う。それを確かめるのは R19-a2"
+  },
+  {
+    "id": "R19-a5",
+    "page": "/",
+    "type": "eval",
+    "selector": "#about .stats",
+    "fn": "s => { const t = [...s.querySelectorAll('.stat-card .stat')].map(e => e.querySelector('.stat__name').textContent + '|' + e.querySelector('.stat__num').textContent); const want = ['応募総数|208作品', '当日のユニーク視聴者|432人', '応募総数|654作品', '当日のユニーク視聴者|791人']; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
+    "desc": "RECORDS: 項目名・数字・単位の文言は R-019 前のまま（値・文言不変）（R-019-a）"
+  },
+  {
+    "id": "R19-a6",
+    "page": "/",
+    "type": "no-hscroll",
+    "desc": "R-019 変更後も横スクロールが出ない"
+  },
+  {
+    "id": "R19-b1",
+    "page": "/",
+    "type": "not-text",
+    "text": "運営調べ",
+    "desc": "index に「運営調べ」の表記が無い（R-019-b、D-038）"
+  },
+  {
+    "id": "R19-b2",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "運営調べ",
+    "desc": "entry に「運営調べ」の表記が無い（R-019-b、D-038）"
+  },
+  {
+    "id": "R19-b3",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "運営調べ",
+    "desc": "faq に「運営調べ」の表記が無い（R-019-b、D-038）"
+  },
+  {
+    "id": "R19-b4",
+    "page": "/",
+    "type": "not-exists",
+    "selector": "#about .stats .note",
+    "desc": "RECORDS 欄に補足の注記（.note）が無い（R-019-b、D-031/D-038）"
   }
 ]
