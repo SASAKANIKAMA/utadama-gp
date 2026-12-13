@@ -1376,35 +1376,78 @@ button { font: inherit; color: inherit; }
   font-size: 14px;
 }
 .live-place svg { width: 24px; height: 24px; }
+/* MC（R-016-a: 頭文字アイコン → Canva 告知画像寄せのイラスト立ち並び。カード枠なし） */
 .mc-list {
+  --mc-h: 240px;                /* イラスト欄の高さ（立ち絵の全身＝この高さ） */
   display: grid;
-  gap: 10px;
-  margin-top: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 520px;
+  margin: 26px auto 0;
   list-style: none;
-  text-align: left;
+  text-align: center;
 }
 .mc-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: 12px 12px 12px 14px;
-  border-radius: var(--r-m);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  min-width: 0;
 }
-.mc-card__avatar {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 52px; height: 52px;
+.mc-card__art {
+  position: relative;
+  display: flex;
+  align-items: end;             /* 2人の足元を揃える */
+  justify-content: center;
+  width: 100%;
+  height: var(--mc-h);
+}
+.mc-card__art::after {          /* 足元の床の光 */
+  content: "";
+  position: absolute;
+  left: 12%; right: 12%; bottom: -6px;
+  height: 14px;
   border-radius: 50%;
-  background: var(--grad-curtain);
-  font-family: var(--font-logo);
-  font-size: 22px;
-  color: #fff;
-  box-shadow: 0 0 0 2px rgba(248, 179, 187, .5), 0 0 14px rgba(255, 59, 92, .45);
+  background: radial-gradient(closest-side, rgba(255, 59, 92, .55), rgba(255, 59, 92, 0));
+  z-index: 0;
 }
-.mc-card__info { flex: 1; min-width: 0; }
+.mc-card__art picture { display: contents; }
+.mc-card__img {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .45));
+}
+.mc-card__img--miyakan { height: 100%; }         /* 縦長の全身立ち絵 */
+.mc-card__img--sasakanikama { height: 58%; }     /* 正方形のマスコットは立ち絵の6割弱の背丈に */
+.mc-card__info {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: -12px;            /* 名前ラベルを足元に少し重ねる（Canva 寄せ） */
+  min-width: 0;
+  max-width: 100%;
+}
+.mc-card__name {                /* 名前はピンクの角丸ラベル（Canva 寄せ） */
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: center;
+  max-width: 100%;
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: var(--neon);
+  color: #3b0812;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.4;
+  box-shadow: 0 0 0 2px rgba(255, 228, 232, .6), 0 0 16px rgba(255, 59, 92, .45);
+}
 .mc-card__role {
   display: inline-block;
   padding: 0 8px;
@@ -1416,12 +1459,14 @@ button { font: inherit; color: inherit; }
   font-weight: 700;
   letter-spacing: .14em;
 }
-.mc-card__name { font-size: 17px; font-weight: 900; line-height: 1.4; }
+.mc-card__info .note { margin: 0; grid-row: 2; }
+.mc-card__role { grid-row: 2; justify-self: end; }
 .mc-card__x {
   display: grid;
   place-items: center;
   flex: none;
   width: 44px; height: 44px;
+  margin-top: 8px;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
   color: var(--text);
@@ -2015,7 +2060,7 @@ button { font: inherit; color: inherit; }
   .past-prizes__list { grid-template-columns: 1fr 1fr; }
   .archives { grid-template-columns: 1fr 1fr; }
   .archive__links { grid-template-columns: 1fr; }
-  .mc-list { grid-template-columns: 1fr 1fr; }
+  .mc-list { --mc-h: 340px; gap: 24px; max-width: 560px; }
   .judges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .footer-cols { grid-template-columns: 1fr 1fr; }
   .flow__steps { grid-template-columns: 1fr 1fr 1fr; gap: 28px; }

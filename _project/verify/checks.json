@@ -1538,5 +1538,104 @@
     "type": "not-exists",
     "selector": "main a[href=\"index.html#award\"]",
     "desc": "entry 本文に過去の賞へ誘導する index.html#award リンクが無い（ヘッダー/メニューのナビは対象外、D-033 / R-014-a 検証NG 対応）"
+  },
+  {
+    "id": "R16-a1",
+    "page": "/",
+    "type": "img-loaded",
+    "selector": "#live .mc-list img.mc-card__img",
+    "desc": "LIVE の MC イラスト画像（笹かにかま・miyakan。）が読み込める（R-016-a）"
+  },
+  {
+    "id": "R16-a2",
+    "page": "/",
+    "type": "attr-all",
+    "selector": "#live .mc-list img.mc-card__img",
+    "attrs": [
+      "width",
+      "height",
+      "alt",
+      "src"
+    ],
+    "desc": "MC イラスト img に width/height/alt がある（R-016-a）"
+  },
+  {
+    "id": "R16-a3s",
+    "page": "/",
+    "type": "selector",
+    "selector": "#live .mc-card img[alt=\"笹かにかま\"][src=\"assets/img/mc/sasakanikama.png\"]",
+    "desc": "笹かにかまのイラスト（alt=名前）が表示されている（R-016-a）"
+  },
+  {
+    "id": "R16-a3m",
+    "page": "/",
+    "type": "selector",
+    "selector": "#live .mc-card img[alt=\"miyakan。\"][src=\"assets/img/mc/miyakan.png\"]",
+    "desc": "miyakan。の立ち絵（alt=名前）が表示されている（R-016-a）"
+  },
+  {
+    "id": "R16-a4s",
+    "page": "/",
+    "type": "exists",
+    "selector": "#live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/sasakanikama.webp\"] ~ img",
+    "desc": "笹かにかまのイラストは picture で webp を優先（R-016-a）"
+  },
+  {
+    "id": "R16-a4m",
+    "page": "/",
+    "type": "exists",
+    "selector": "#live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/miyakan.webp\"] ~ img",
+    "desc": "miyakan。の立ち絵は picture で webp を優先（R-016-a）"
+  },
+  {
+    "id": "R16-a5s",
+    "page": "/",
+    "type": "selector",
+    "selector": "#live .mc-card .mc-card__name:text-is(\"笹かにかま\")",
+    "desc": "LIVE の MC 名「笹かにかま」が表示されている（R-016-a）"
+  },
+  {
+    "id": "R16-a5m",
+    "page": "/",
+    "type": "selector",
+    "selector": "#live .mc-card .mc-card__name:text-is(\"miyakan。\")",
+    "desc": "LIVE の MC 名「miyakan。」が表示されている（R-016-a）"
+  },
+  {
+    "id": "R16-a6",
+    "page": "/",
+    "type": "not-exists",
+    "selector": "#live .mc-card__avatar",
+    "desc": "LIVE の MC に頭文字の丸アイコン（笹 / m）が残っていない（R-016-a）"
+  },
+  {
+    "id": "R16-a7",
+    "page": "/",
+    "type": "css",
+    "selector": "#live .mc-card__art",
+    "property": "align-items",
+    "equals": "end",
+    "desc": "MC イラストは足元揃え（R-016-a）"
+  },
+  {
+    "id": "R16-a9",
+    "page": "/",
+    "type": "exists",
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]",
+    "desc": "CSS キャッシュ値を更新（R-016-a、D-019）"
+  },
+  {
+    "id": "R16-a9e",
+    "page": "/entry.html",
+    "type": "exists",
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]",
+    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a、D-019）"
+  },
+  {
+    "id": "R16-a9f",
+    "page": "/faq.html",
+    "type": "exists",
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]",
+    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a、D-019）"
   }
 ]
