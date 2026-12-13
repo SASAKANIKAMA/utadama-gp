@@ -138,6 +138,12 @@
 |---|---|---|---|---|
 | R-016-a | LIVE（結果発表配信）の MC 表示（笹かにかま・miyakan。の頭文字アイコン）を、Canva デザイン DAGcvRwvGlc のイラスト入りの見せ方に変える | 検証OK | 検証(verify-r016、対象 57eccb6): ①index.html:477-503 で 笹かにかま=assets/img/mc/sasakanikama（黄色いマスコット、alt=笹かにかま、X=SASAKANIKAMA）、miyakan。=miyakan（全身立ち絵、alt=miyakan。、X=orega_miyakan）で対応は正しい。Canva 告知画像（イラスト＋ピンク角丸の名前ラベルを足元に重ねる）と並べて目視し寄っている。名前ラベル背景 rgb(248,179,187)=var(--neon)・radius 999px。②HTML のタグ除去テキスト差分は aria-hidden の頭文字「笹」「m」の削除のみ、href 差分は style.css?v のみ（MC ラベル・名前・肩書き・X リンク・日時・チャンネル・ボタン不変）。entry/faq は CSS キャッシュ値の1行のみ、style.css は MC ブロックと 640px の .mc-list 1行のみ。main.js 変更なし。③webp/png 4枚とも RGBA・四隅 alpha=0。マゼンタ系ピクセルは miyakan で alpha=1 の4px（png）/2px（webp）のみで不可視、alpha>=32 の紫系 0（赤系は靴・服の地色）。暗・明・緑背景に合成し3倍拡大で目視、縁にマゼンタなし（/tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r016/sheet_miyakan.png, sheet_sasa.png, zoom_miyakan_head_*.png）。④/utadama-gp/ サブパス（python http.server）＋Playwright で index/entry/faq × PC1280/SP390 とも scrollWidth=clientWidth、JSエラー0、4xx/失敗リクエスト0。イラスト欄高さ PC340/SP240、2人の img 下端一致（PC 744/744, SP 679/679）、マスコット高さ=立ち絵の58%、SP でも横並び、名前ラベルが足元に12px 重なり不自然さなし（/tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r016/live-mc-pc.png / live-mc-sp.png、セクション全体 live-pc.png / live-sp.png、全ページ index-pc-full.png 等）。⑤checks.json は追加のみ（削除・変更なし）。57eccb6^ を worktree で現行 checks.json に対し実行し R16-a1/a3s/a3m/a4s/a4m/a6/a7/a9/a9e/a9f が FAIL（370/390）＝陰性確認。R16-a2/a5 は回帰防止型で旧版でも PASS。現行 run.mjs 390/390 PASS。⑥SPEC v1.1 §3-8（SP240/PC340・6割・var(--neon)・picture webp 優先・alt=名前）と §4 キャッシュ値（style.css ?v=20261213b／main.js ?v=20261213）が実装と一致。.mc-card__avatar は HTML/CSS/JS に残存参照なし。所見(非ブロッカー): miyakan。側の「MC」と「歌い手」の間隔が笹かにかま側よりやや広い（名前ラベル幅が2行目より広いため grid の auto 列が広がる。style.css:1425-1463）。マスコットの黒い輪郭は暗い背景で見えないが白い体で形は判別可。checks の R16-a8 は欠番 | 実装 57eccb6。Canva「歌魂GP告知画像」（第2回の配信告知）: 下部に「配信パーソナリティ」＋笹かにかま（黄色いおばけ風マスコット MAFV1FXeUxE）・miyakan。（立ち絵 MAFt9brbCb8）の全身イラスト、名前はピンクの角丸ラベル。作業用コピー DAHdkotAlKI でイラストのみ配置→PNG 書き出し（無料プランは透過不可のためマゼンタ背景→ローカルで透過化）→ _project/source/canva/mc/{sasakanikama,miyakan}.png（461×462 / 364×961）。元デザインは変更なし | |
 
+### R-017（2026-12-13 原文ログ #20）
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-017-a | LIVE 欄 MC の miyakan。のイラストを全身からバストアップ（胸から上）の見せ方にする | 実装済(未検証) | CSS のみ（object-fit:cover＋object-position:50% 0%＋aspect-ratio、下端 mask フェード）。欄の高さ SP180/PC250、マスコット 74% | D-036 |
+| R-017-b | 画像は再生成・再書き出し・切り抜き直しをせず、既存素材（assets/img/mc/miyakan.*）をそのまま使い、表示側（CSS のトリミング）でバストアップにする | 実装済(未検証) | assets/img/mc/ の差分なし（git diff） | D-036 |
+
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
 - 2026-11-29 #2: 「1. YouTubeとXで過去内容は調べて / 今回の概要はこちら（スプレッドシートURL） 2. 調べてわかることは聞かないで 3. リポジトリとは? おすすめでいいけど 4. GitHub Pagesでいいよ」
@@ -167,3 +173,4 @@
 - 2026-12-12 #18: 「1. 審査ポイントの見せ方は、フライヤーに寄せるA案 2. 「※オーディエンス投票の形式は検討中です」は、それともエントリー要項ページとFAQページも含めた3か所とも消しますか？」（2は「3か所とも消す」を選んだと解釈）
 - 2026-12-13 #19: （LIVE 欄のスクショ）「結果発表のところ、アイコンよりもこういうイラスト入れての表記の方が見やすくて良いかな。 https://www.canva.com/design/DAGcvRwvGlc/DCHVL_vmP0j9TGMFI1lJqA/editLIVE」
 - 2026-12-13 検証 verify-r016（検証担当、対象 57eccb6 未push）: R-016-a 検証OK。run.mjs 390/390 PASS、陰性テストで R16-a 系 20件 FAIL を確認。3ページ×PC/SP 横スクロールなし・JSエラー/404 0件。証拠 /tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r016/
+- 2026-12-13 #20: 「Miyakanさんはバストアップにして。画像は再生成せず素材のまま扱って」

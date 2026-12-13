@@ -106,6 +106,13 @@ for (const c of checks) {
           const missing = await page.locator(c.selector).evaluateAll((els, attrs) => els.filter(e => attrs.some(a => !e.hasAttribute(a))).map(e => e.outerHTML.slice(0, 80)), c.attrs);
           ok = missing.length === 0; detail = missing.join(' | '); break;
         }
+        case 'eval': {          // 要素に対して関数 c.fn（文字列）を実行し {ok, detail} を得る（R-017 追加: 表示寸法・トリミングの確認用）
+          const el = page.locator(c.selector).first();
+          await el.scrollIntoViewIfNeeded().catch(() => {});
+          await el.evaluate(e => e.tagName !== 'IMG' || (e.complete && e.naturalWidth) || new Promise(r => { e.addEventListener('load', r); e.addEventListener('error', r); setTimeout(r, 5000); }));
+          const res = await el.evaluate((e, src) => (0, eval)('(' + src + ')')(e), c.fn);
+          ok = !!res.ok; detail = res.detail || ''; break;
+        }
         default: detail = `未知の type: ${c.type}`;
       }
     } catch (e) { detail = String(e).slice(0, 200); }

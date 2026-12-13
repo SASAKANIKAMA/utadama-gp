@@ -1615,27 +1615,103 @@
     "selector": "#live .mc-card__art",
     "property": "align-items",
     "equals": "end",
-    "desc": "MC イラストは足元揃え（R-016-a）"
+    "desc": "MC イラストは足元揃え（R-016-a）",
+    "note": "R-017-a（バストアップ化）後も有効: 「足元揃え」はバストアップの胸の切れ目とマスコットの足元＝表示上の下端を揃える意味で継続（D-036）。全身前提の記述はないため対象は変更なし。"
   },
   {
     "id": "R16-a9",
     "page": "/",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]",
-    "desc": "CSS キャッシュ値を更新（R-016-a、D-019）"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213c\"]",
+    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a、D-019）",
+    "note": "対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9e",
     "page": "/entry.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]",
-    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a、D-019）"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213c\"]",
+    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a、D-019）",
+    "note": "対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9f",
     "page": "/faq.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]",
-    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a、D-019）"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213c\"]",
+    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a、D-019）",
+    "note": "対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+  },
+  {
+    "id": "R17-a1",
+    "page": "/",
+    "type": "exists",
+    "selector": "#live .mc-card picture source[type=\"image/webp\"][srcset=\"assets/img/mc/miyakan.webp\"] ~ img.mc-card__img--miyakan[src=\"assets/img/mc/miyakan.png\"][width=\"258\"][height=\"680\"]",
+    "desc": "miyakan。の img は既存素材のまま（assets/img/mc/miyakan.webp / .png、258×680）を参照（R-017-b、D-036）"
+  },
+  {
+    "id": "R17-a2",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-card img.mc-card__img--miyakan",
+    "fn": "e => ({ ok: e.naturalWidth === 258 && e.naturalHeight === 680, detail: 'natural=' + e.naturalWidth + 'x' + e.naturalHeight + '（期待 258x680＝素材を再書き出し・切り抜きしていない）' })",
+    "desc": "miyakan。の実際に読み込まれた画像が元素材の寸法 258×680 のまま（R-017-b、D-036）"
+  },
+  {
+    "id": "R17-a3",
+    "page": "/",
+    "type": "css",
+    "selector": "#live .mc-card img.mc-card__img--miyakan",
+    "property": "objectFit",
+    "equals": "cover",
+    "desc": "miyakan。は CSS の object-fit:cover でトリミング（R-017-a/b、D-036）"
+  },
+  {
+    "id": "R17-a4",
+    "page": "/",
+    "type": "css",
+    "selector": "#live .mc-card img.mc-card__img--miyakan",
+    "property": "objectPosition",
+    "equals": "50% 0%",
+    "desc": "miyakan。は上端基準（object-position 上）で頭側を見せる＝顔・頭頂が切れない（R-017-a、D-036）"
+  },
+  {
+    "id": "R17-a5",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-card img.mc-card__img--miyakan",
+    "fn": "e => { const cs = getComputedStyle(e), r = e.getBoundingClientRect(); const w = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h = r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); const full = e.naturalHeight * (w / e.naturalWidth); const frac = h / full; return { ok: frac >= 0.28 && frac <= 0.5, detail: '表示されている割合（上から）=' + frac.toFixed(3) + '（期待 0.28〜0.5＝胸から上。1.0 なら全身）' }; }",
+    "desc": "miyakan。は表示上の下端が枠で切られバストアップ（素材の上から約3〜5割だけ見える）（R-017-a、D-036）"
+  },
+  {
+    "id": "R17-a6",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-card img.mc-card__img--miyakan",
+    "fn": "e => { const pt = parseFloat(getComputedStyle(e).paddingTop), h = e.getBoundingClientRect().height; return { ok: pt > 0 && pt / h <= 0.12, detail: 'padding-top=' + pt + 'px / 高さ ' + h.toFixed(1) + 'px（頭頂の少しの余白: 0 より大きく 12% 以下）' }; }",
+    "desc": "miyakan。の頭頂に少し余白がある（R-017-a）"
+  },
+  {
+    "id": "R17-a7",
+    "page": "/",
+    "type": "css-includes",
+    "selector": "#live .mc-card img.mc-card__img--miyakan",
+    "property": "maskImage",
+    "includes": "linear-gradient",
+    "desc": "miyakan。の胸の切れ目（下端）はフェードで馴染ませる（R-017-a）"
+  },
+  {
+    "id": "R17-a8",
+    "page": "/",
+    "type": "eval",
+    "selector": "#live .mc-list",
+    "fn": "l => { const m = l.querySelector('.mc-card__img--miyakan').getBoundingClientRect(), s = l.querySelector('.mc-card__img--sasakanikama').getBoundingClientRect(); const ratio = s.height / m.height, db = Math.abs(m.bottom - s.bottom); return { ok: ratio >= 0.8 && ratio <= 1.2 && db <= 1, detail: '高さ比 マスコット/バストアップ=' + ratio.toFixed(2) + '（期待 0.8〜1.2）、下端の差=' + db.toFixed(1) + 'px（期待 ≤1）' }; }",
+    "desc": "笹かにかまとバストアップの miyakan。の見た目の大きさが釣り合い、下端（胸の切れ目・マスコットの足元）が揃う（R-017-a）"
+  },
+  {
+    "id": "R17-a9",
+    "page": "/",
+    "type": "no-hscroll",
+    "desc": "R-017-a 変更後も横スクロールが出ない"
   }
 ]
