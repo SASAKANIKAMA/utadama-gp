@@ -1386,8 +1386,9 @@
     "id": "R14-a2",
     "page": "/",
     "type": "exists",
-    "selector": "#award .award-now[data-tbd=\"Q-006\"]:has-text(\"第3回の賞・副賞\"):has-text(\"決まり次第、公式Xでお知らせします。\")",
-    "desc": "AWARD の第3回の賞の枠（決まり次第お知らせ）は残っている（R-014-a）"
+    "selector": "#award ul.prizes > li.prize--gp.award-now:first-child:has(.award__icon svg use[href=\"#i-crown\"]):has-text(\"GP（優勝）\"):has-text(\"アマギフ or PayPay 1万円分\")",
+    "desc": "AWARD の先頭は GP（優勝）の枠（王冠アイコン＋金色の .award-now）で、内容は「アマギフ or PayPay 1万円分」（R-020-a、D-039）",
+    "note": "対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。第3回の賞が確定し「決まり次第、公式Xでお知らせします」の枠を4つの賞の一覧に置き換えたため、同じ枠（.award-now）が GP（優勝）として先頭に残っていることを確認する形にした。「決まり次第」が残っていないことは R20-a5 で確認。旧: {\"type\": \"exists\", \"selector\": \"#award .award-now[data-tbd=\\\"Q-006\\\"]:has-text(\\\"第3回の賞・副賞\\\"):has-text(\\\"決まり次第、公式Xでお知らせします。\\\")\", \"desc\": \"AWARD の第3回の賞の枠（決まり次第お知らせ）は残っている（R-014-a）\"}"
   },
   {
     "id": "R15-a1",
@@ -1627,25 +1628,25 @@
     "id": "R16-a9",
     "page": "/",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213e\"]",
-    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019、D-019）",
-    "note": "対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213f\"]",
+    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020、D-019）",
+    "note": "対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9e",
     "page": "/entry.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213e\"]",
-    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019、D-019）",
-    "note": "対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213f\"]",
+    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020、D-019）",
+    "note": "対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9f",
     "page": "/faq.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213e\"]",
-    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019、D-019）",
-    "note": "対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213f\"]",
+    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020、D-019）",
+    "note": "対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R17-a1",
@@ -1799,8 +1800,9 @@
     "page": "/",
     "type": "eval",
     "selector": "#about .stats",
-    "fn": "s => { const cards = [...s.querySelectorAll('.stat-card')]; if (cards.length !== 2) return { ok: false, detail: 'カード ' + cards.length + ' 枚（期待 2）' }; const rel = (e, card) => e.getBoundingClientRect().left - card.getBoundingClientRect().left; const pos = cards.map(card => [...card.querySelectorAll('.stat')].map(st => { const num = st.querySelector('.stat__num'); const r = document.createRange(); const t = [...num.querySelectorAll('*'), num].flatMap(e => [...e.childNodes]).find(n => n.nodeType === 3 && /\\d/.test(n.textContent) && !n.parentElement.closest('small')); const i = t.textContent.search(/\\d/); r.setStart(t, i); r.setEnd(t, i + 1); const g = r.getBoundingClientRect(); const box = n => n.parentElement.classList.contains('stat__d') ? n.parentElement.getBoundingClientRect() : g; return { name: rel(st.querySelector('.stat__name'), card), num: box(t).left - card.getBoundingClientRect().left, unit: rel(num.querySelector('small'), card) }; })); if (pos.some(p => p.length !== 2)) return { ok: false, detail: '各カードの数字は 2 列であること' }; const d = []; for (let k = 0; k < 2; k++) for (const f of ['name', 'num', 'unit']) d.push([['応募総数', 'ユニーク視聴者'][k] + '/' + f, Math.abs(pos[0][k][f] - pos[1][k][f])]); return { ok: d.every(x => x[1] <= 1), detail: d.map(x => x[0] + ' 差=' + x[1].toFixed(1) + 'px').join('、') + '（期待 すべて ≤1）' }; }",
-    "desc": "RECORDS: 第1回・第2回カードで「応募総数」「ユニーク視聴者」の列の左端（項目名・数字の1字目・単位）の位置がカード内で一致（誤差1px以内）（R-019-a、D-038）"
+    "fn": "s => { const cards = [...s.querySelectorAll('.stat-card')]; if (cards.length !== 2) return { ok: false, detail: 'カード ' + cards.length + ' 枚（期待 2）' }; const rel = (e, card) => e.getBoundingClientRect().left - card.getBoundingClientRect().left; const pos = cards.map(card => [...card.querySelectorAll('.stat')].map(st => { const num = st.querySelector('.stat__num'); const r = document.createRange(); const t = [...num.querySelectorAll('*'), num].flatMap(e => [...e.childNodes]).find(n => n.nodeType === 3 && /\\d/.test(n.textContent) && !n.parentElement.closest('small, .visually-hidden')); if (!t || !t.parentElement.classList.contains('stat__d')) throw new Error('表示用の数字（.stat__d）が見つからない'); const i = t.textContent.search(/\\d/); r.setStart(t, i); r.setEnd(t, i + 1); const g = r.getBoundingClientRect(); const box = n => n.parentElement.classList.contains('stat__d') ? n.parentElement.getBoundingClientRect() : g; return { name: rel(st.querySelector('.stat__name'), card), num: box(t).left - card.getBoundingClientRect().left, unit: rel(num.querySelector('small'), card) }; })); if (pos.some(p => p.length !== 2)) return { ok: false, detail: '各カードの数字は 2 列であること' }; const d = []; for (let k = 0; k < 2; k++) for (const f of ['name', 'num', 'unit']) d.push([['応募総数', 'ユニーク視聴者'][k] + '/' + f, Math.abs(pos[0][k][f] - pos[1][k][f])]); return { ok: d.every(x => x[1] <= 1), detail: d.map(x => x[0] + ' 差=' + x[1].toFixed(1) + 'px').join('、') + '（期待 すべて ≤1）' }; }",
+    "desc": "RECORDS: 第1回・第2回カードで「応募総数」「ユニーク視聴者」の列の左端（項目名・数字の1字目・単位）の位置がカード内で一致（誤差1px以内）（R-019-a、D-038）",
+    "note": "対象差し替え（2026-12-13、R-020-f）。R-019-a 差し戻し対応で数字を読み上げ用 .visually-hidden（画面外の1px箱）と表示用 .stat__d の二重持ちにした結果、旧 fn は走査順で先に来る .visually-hidden の数字を「数字の1字目」として測っており、表示されている数字の位置を確かめていなかった。走査から .visually-hidden を除き、最初の数字が表示用の .stat__d であることを必須にした（見つからなければ FAIL）。項目名・数字・単位の3点を2列×2枚で比べ誤差1px以内とする基準は同じで、弱体化ではない。陰性テスト: 表示用数字（.stat__d）だけを 8px ずらすと FAIL することを確認。旧 fn: s => { const cards = [...s.querySelectorAll('.stat-card')]; if (cards.length !== 2) return { ok: false, detail: 'カード ' + cards.length + ' 枚（期待 2）' }; const rel = (e, card) => e.getBoundingClientRect().left - card.getBoundingClientRect().left; const pos = cards.map(card => [...card.querySelectorAll('.stat')].map(st => { const num = st.querySelector('.stat__num'); const r = document.createRange(); const t = [...num.querySelectorAll('*'), num].flatMap(e => [...e.childNodes]).find(n => n.nodeType === 3 && /\\d/.test(n.textContent) && !n.parentElement.closest('small')); const i = t.textContent.search(/\\d/); r.setStart(t, i); r.setEnd(t, i + 1); const g = r.getBoundingClientRect(); const box = n => n.parentElement.classList.contains('stat__d') ? n.parentElement.getBoundingClientRect() : g; return { name: rel(st.querySelector('.stat__name'), card), num: box(t).left - card.getBoundingClientRect().left, unit: rel(num.querySelector('small'), card) }; })); if (pos.some(p => p.length !== 2)) return { ok: false, detail: '各カードの数字は 2 列であること' }; const d = []; for (let k = 0; k < 2; k++) for (const f of ['name', 'num', 'unit']) d.push([['応募総数', 'ユニーク視聴者'][k] + '/' + f, Math.abs(pos[0][k][f] - pos[1][k][f])]); return { ok: d.every(x => x[1] <= 1), detail: d.map(x => x[0] + ' 差=' + x[1].toFixed(1) + 'px').join('、') + '（期待 すべて ≤1）' }; }"
   },
   {
     "id": "R19-a2",
@@ -1895,5 +1897,174 @@
       "\\d \\d \\d"
     ],
     "desc": "RECORDS: アクセシビリティツリーで数字がひと続き（「208」等）で、「2 0 8」のような桁区切りが出ない（R-019-a 差し戻し）"
+  },
+  {
+    "id": "R20-a1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "fn": "l => { const t = [...l.children].map(li => [li.querySelector('.prize__name')?.textContent.trim(), li.querySelector('.prize__text')?.textContent.trim()]); const want = [[\"GP（優勝）\", \"アマギフ or PayPay 1万円分\"], [\"よそぷ賞\", \"あなたのイメージに寄り添うプロボーカルMIX無償券\"], [\"2997賞\", \"後ほど更新\"], [\"MaCky:賞\", \"後ほど更新\"]]; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
+    "desc": "index AWARD: 第3回の賞が4つ、原文どおりの賞名・内容・並び順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）（R-020-a〜d、D-039）"
+  },
+  {
+    "id": "R20-e1",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\")) ul.prize-rows",
+    "fn": "l => { const t = [...l.children].map(li => [li.querySelector('.prize__name')?.textContent.trim(), li.querySelector('.prize__text')?.textContent.trim()]); const want = [[\"GP（優勝）\", \"アマギフ or PayPay 1万円分\"], [\"よそぷ賞\", \"あなたのイメージに寄り添うプロボーカルMIX無償券\"], [\"2997賞\", \"後ほど更新\"], [\"MaCky:賞\", \"後ほど更新\"]]; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
+    "desc": "entry 賞欄: 第3回の賞が4つ、原文どおりの賞名・内容・並び順（R-020-e、D-039）"
+  },
+  {
+    "id": "R20-e2",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async l => { const pick = root => [...root.children].map(li => (li.querySelector('.prize__name')?.textContent.trim() || '') + '：' + (li.querySelector('.prize__text')?.textContent.trim() || '')); const a = pick(l); const html = await (await fetch('entry.html', { cache: 'no-store' })).text(); const doc = new DOMParser().parseFromString(html, 'text/html'); const ul = doc.querySelector('.guide__row ul.prize-rows'); if (!ul) return { ok: false, detail: 'entry に ul.prize-rows が無い' }; const b = pick(ul); return { ok: a.length === 4 && JSON.stringify(a) === JSON.stringify(b), detail: 'index=' + JSON.stringify(a) + ' entry=' + JSON.stringify(b) }; }",
+    "desc": "index の AWARD と entry の賞欄の賞名・内容・順が完全一致（R-020-e）"
+  },
+  {
+    "id": "R20-c1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award",
+    "fn": "s => { const t = [...s.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.includes('後ほど更新')); const ok = t.length === 2 && t.every(e => e.textContent.trim() === '後ほど更新' && /^R-020-[cd]$/.test(e.getAttribute('data-tbd') || '') && e.classList.contains('prize__text--tbd')) && (s.innerText.match(/後ほど更新/g) || []).length === 2; return { ok, detail: t.map(e => e.outerHTML.slice(0, 120)).join(' | ') + ' 表示上の件数=' + (s.innerText.match(/後ほど更新/g) || []).length }; }",
+    "desc": "index AWARD: 「後ほど更新」は2つだけ（2997賞・MaCky:賞）、それぞれ data-tbd=R-020-c/d と控えめ表示クラス付き（R-020-c/d）"
+  },
+  {
+    "id": "R20-c2",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\"))",
+    "fn": "s => { const t = [...s.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.includes('後ほど更新')); const ok = t.length === 2 && t.every(e => e.textContent.trim() === '後ほど更新' && /^R-020-[cd]$/.test(e.getAttribute('data-tbd') || '')) && (s.innerText.match(/後ほど更新/g) || []).length === 2; return { ok, detail: t.map(e => e.outerHTML.slice(0, 120)).join(' | ') }; }",
+    "desc": "entry 賞欄: 「後ほど更新」は2つだけ、data-tbd=R-020-c/d 付き（R-020-c/d/e）"
+  },
+  {
+    "id": "R20-c3",
+    "page": "/",
+    "type": "css",
+    "selector": "#award .prize__text--tbd",
+    "property": "color",
+    "equals": "rgb(201, 169, 176)",
+    "desc": "index AWARD: 「後ほど更新」は控えめな muted 色（#c9a9b0）（R-020-c/d）"
+  },
+  {
+    "id": "R20-c4",
+    "page": "/entry.html",
+    "type": "css",
+    "selector": ".prize-rows .prize__text--tbd",
+    "property": "color",
+    "equals": "rgb(201, 169, 176)",
+    "desc": "entry 賞欄: 「後ほど更新」は控えめな muted 色（#c9a9b0）（R-020-c/d/e）"
+  },
+  {
+    "id": "R20-e3i",
+    "page": "/",
+    "type": "not-exists",
+    "selector": ":is(p, li, dd, span, div)[data-tbd]:not([data-tbd^=\"R-020-\"]):has-text(\"賞\")",
+    "desc": "index: 賞についての data-tbd（「決まり次第」等の未確定扱い）が無い（2997賞・MaCky:賞の「後ほど更新」は除く）（R-020-e、D-039）"
+  },
+  {
+    "id": "R20-e4i",
+    "page": "/",
+    "type": "not-text",
+    "text": "賞・副賞",
+    "desc": "index: 「第3回の賞・副賞は決まり次第」の文言が無い（R-020-e、D-039）"
+  },
+  {
+    "id": "R20-e3e",
+    "page": "/entry.html",
+    "type": "not-exists",
+    "selector": ":is(p, li, dd, span, div)[data-tbd]:not([data-tbd^=\"R-020-\"]):has-text(\"賞\")",
+    "desc": "entry: 賞についての data-tbd（「決まり次第」等の未確定扱い）が無い（2997賞・MaCky:賞の「後ほど更新」は除く）（R-020-e、D-039）"
+  },
+  {
+    "id": "R20-e4e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "賞・副賞",
+    "desc": "entry: 「第3回の賞・副賞は決まり次第」の文言が無い（R-020-e、D-039）"
+  },
+  {
+    "id": "R20-e3f",
+    "page": "/faq.html",
+    "type": "not-exists",
+    "selector": ":is(p, li, dd, span, div)[data-tbd]:not([data-tbd^=\"R-020-\"]):has-text(\"賞\")",
+    "desc": "faq: 賞についての data-tbd（「決まり次第」等の未確定扱い）が無い（2997賞・MaCky:賞の「後ほど更新」は除く）（R-020-e、D-039）"
+  },
+  {
+    "id": "R20-e4f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "賞・副賞",
+    "desc": "faq: 「第3回の賞・副賞は決まり次第」の文言が無い（R-020-e、D-039）"
+  },
+  {
+    "id": "R20-x1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award",
+    "fn": "s => { const m = (s.innerText.match(/[^\\s：（）]+賞/g) || []); const want = ['よそぷ賞', '2997賞', 'MaCky:賞']; const extra = /グランプリ|オーディエンス|特別賞|副賞|豪華|※/.test(s.innerText); return { ok: JSON.stringify(m) === JSON.stringify(want) && !extra && (s.innerText.match(/GP（優勝）/g) || []).length === 1, detail: '賞名=' + JSON.stringify(m) + ' 余計な語=' + extra }; }",
+    "desc": "index AWARD: 4つ以外の賞名・補足（グランプリ／オーディエンス／特別賞／副賞／豪華／※）が無い（D-039、D-031）"
+  },
+  {
+    "id": "R20-x2",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\")) > dd",
+    "fn": "s => { const m = (s.innerText.match(/[^\\s：（）]+賞/g) || []); const want = ['よそぷ賞', '2997賞', 'MaCky:賞']; const extra = /グランプリ|オーディエンス|特別賞|副賞|豪華|※|決まり次第/.test(s.innerText); return { ok: JSON.stringify(m) === JSON.stringify(want) && !extra && (s.innerText.match(/GP（優勝）/g) || []).length === 1, detail: '賞名=' + JSON.stringify(m) + ' 余計な語=' + extra }; }",
+    "desc": "entry 賞欄: 4つ以外の賞名・補足・「決まり次第」が無い（D-039、D-031）"
+  },
+  {
+    "id": "R20-v1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "fn": "l => { const gp = l.querySelector(':scope > li.prize--gp'); const js = [...l.querySelectorAll(':scope > li.prize--judge')]; if (!gp || js.length !== 3 || l.firstElementChild !== gp) return { ok: false, detail: 'GP 先頭＋審査員賞3つの構成でない' }; const g = gp.getBoundingClientRect(); const lw = l.getBoundingClientRect().width; const gs = parseFloat(getComputedStyle(gp.querySelector('.prize__name')).fontSize); const jsz = js.map(j => parseFloat(getComputedStyle(j.querySelector('.prize__name')).fontSize)); const below = js.every(j => j.getBoundingClientRect().top >= g.bottom - 1); const icons = js.map(j => j.querySelector('img.prize__icon')); const srcs = icons.map(i => i && i.getAttribute('src') + '|' + i.getAttribute('alt')); const wantSrc = ['assets/img/judges/yosopu.jpg|', 'assets/img/judges/2997.jpg|', 'assets/img/judges/macky.jpg|']; const ok = Math.abs(g.width - lw) <= 1 && jsz.every(z => gs > z) && below && JSON.stringify(srcs) === JSON.stringify(wantSrc) && !!gp.querySelector('.award__icon use[href=\"#i-crown\"]'); return { ok, detail: 'GP幅=' + g.width.toFixed(0) + '/' + lw.toFixed(0) + ' GP字=' + gs + ' 審査員賞字=' + jsz + ' 下に並ぶ=' + below + ' icons=' + JSON.stringify(srcs) }; }",
+    "desc": "index AWARD: GP が先頭・全幅・一番大きい字（王冠付き）、審査員賞3つはその下に並び、各審査員のアイコン（alt 空）を添える（R-020 見せ方）"
+  },
+  {
+    "id": "R20-v2",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "l => { const t = [...l.querySelectorAll(':scope > li.prize--judge')].map(j => Math.round(j.getBoundingClientRect().top)); return { ok: t.length === 3 && new Set(t).size === 1, detail: '上端=' + JSON.stringify(t) + '（PC は3つ横並び）' }; }",
+    "desc": "index AWARD（PC 1280）: 審査員賞3つが横1列に並ぶ（R-020 見せ方）"
+  },
+  {
+    "id": "R20-v3",
+    "page": "/",
+    "type": "img-loaded",
+    "selector": "#award img.prize__icon",
+    "desc": "index AWARD: 審査員賞のアイコン画像が読み込める（R-020）"
+  },
+  {
+    "id": "R20-v4",
+    "page": "/",
+    "type": "no-hscroll",
+    "desc": "R-020 変更後も index に横スクロールが出ない"
+  },
+  {
+    "id": "R20-v5",
+    "page": "/entry.html",
+    "type": "no-hscroll",
+    "desc": "R-020 変更後も entry に横スクロールが出ない"
+  },
+  {
+    "id": "R20-v6",
+    "page": "/",
+    "type": "no-errors",
+    "desc": "R-020 変更後も index に JS エラー・404 が無い"
+  },
+  {
+    "id": "R20-v7",
+    "page": "/entry.html",
+    "type": "no-errors",
+    "desc": "R-020 変更後も entry に JS エラー・404 が無い"
   }
 ]

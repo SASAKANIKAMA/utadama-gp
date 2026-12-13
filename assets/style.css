@@ -2142,3 +2142,56 @@ button { font: inherit; color: inherit; }
 .award-now__title { font-size: 18px; font-weight: 900; color: #fff0d6; line-height: 1.5; }
 .award-now__text { font-size: 14px; color: var(--accent); font-weight: 700; }
 
+/* AWARD 第3回の賞一覧（R-020、D-039）: GP を金枠で大きく、審査員賞はその下に並べる */
+.prizes {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+  list-style: none;
+}
+.prize { min-width: 0; }
+.prize--gp { width: 100%; max-width: none; padding: 24px 20px; }
+.prize--gp .prize__name { font-size: 22px; letter-spacing: .04em; text-shadow: 0 0 12px rgba(254, 160, 60, .6); }
+.prize--gp .prize__text { margin-top: 2px; font-size: 16px; }
+.prize--judge {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+}
+.prize__icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(248, 179, 187, .5);
+  box-shadow: 0 0 10px rgba(255, 59, 92, .35);
+  background: var(--surface);
+}
+.prize--judge .prize__name { font-size: 16px; font-weight: 900; line-height: 1.5; }
+.prize--judge .prize__text { margin-top: 2px; font-size: 13.5px; font-weight: 700; line-height: 1.7; color: var(--text); }
+.prize--judge .prize__text--tbd { color: var(--muted); font-weight: 400; }
+/* entry の賞欄（R-020-e）: index と同じ賞名・内容を行で並べる */
+.prize-rows { list-style: none; display: grid; gap: 8px; }
+.prize-row {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--r-s);
+  background: rgba(11, 5, 7, .55);
+  border: 1px solid var(--line);
+}
+.prize-row .prize__name { font-weight: 900; }
+.prize-row .prize__text { font-size: 14px; font-weight: 700; }
+.prize-row--gp { border-color: rgba(254, 188, 92, .6); }
+.prize-row--gp .prize__name { color: #fff0d6; }
+.prize-row--gp .prize__text { color: var(--accent); }
+.prize-row .prize__text--tbd { color: var(--muted); font-weight: 400; }
+@media (min-width: 640px) {
+  .prizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .prize--gp { grid-column: 1 / -1; }
+  .prize--judge { flex-direction: column; }
+}
+
