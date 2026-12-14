@@ -1628,25 +1628,25 @@
     "id": "R16-a9",
     "page": "/",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213f\"]",
-    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020、D-019）",
-    "note": "対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261214a\"]",
+    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021、D-019）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-021 で CSS（「後ほど更新」用の .prize__text--tbd を削除）を変更したため D-019 に従い現行値 20261214a に差し替えた。旧: href=\"assets/style.css?v=20261213f\"。それ以前の note: 対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9e",
     "page": "/entry.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213f\"]",
-    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020、D-019）",
-    "note": "対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261214a\"]",
+    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021、D-019）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-021 で CSS（「後ほど更新」用の .prize__text--tbd を削除）を変更したため D-019 に従い現行値 20261214a に差し替えた。旧: href=\"assets/style.css?v=20261213f\"。それ以前の note: 対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9f",
     "page": "/faq.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261213f\"]",
-    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020、D-019）",
-    "note": "対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261214a\"]",
+    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021、D-019）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-021 で CSS（「後ほど更新」用の .prize__text--tbd を削除）を変更したため D-019 に従い現行値 20261214a に差し替えた。旧: href=\"assets/style.css?v=20261213f\"。それ以前の note: 対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R17-a1",
@@ -1903,16 +1903,18 @@
     "page": "/",
     "type": "eval",
     "selector": "#award ul.prizes",
-    "fn": "l => { const t = [...l.children].map(li => [li.querySelector('.prize__name')?.textContent.trim(), li.querySelector('.prize__text')?.textContent.trim()]); const want = [[\"GP（優勝）\", \"アマギフ or PayPay 1万円分\"], [\"よそぷ賞\", \"あなたのイメージに寄り添うプロボーカルMIX無償券\"], [\"2997賞\", \"後ほど更新\"], [\"MaCky:賞\", \"後ほど更新\"]]; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
-    "desc": "index AWARD: 第3回の賞が4つ、原文どおりの賞名・内容・並び順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）（R-020-a〜d、D-039）"
+    "fn": "l => { const t = [...l.children].map(li => [li.querySelector('.prize__name')?.textContent.trim(), li.querySelector('.prize__text')?.textContent.trim()]); const want = [[\"GP（優勝）\", \"アマギフ or PayPay 1万円分\"], [\"よそぷ賞\", \"あなたのイメージに寄り添うプロボーカルMIX無償券\"], [\"2997賞\", \"あなたのメロディを形にする、オリジナル曲の作曲サポート\"], [\"MaCky:賞\", \"あなたの魅力を引き出すカウンセリング付き楽曲提供\"]]; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
+    "desc": "index AWARD: 第3回の賞が4つ、決定どおりの賞名・内容・並び順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）（R-020-a〜d、D-039。2997賞・MaCky:賞の内容は R-021-a/b、D-040）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。2997賞・MaCky:賞の内容が「後ほど更新」から確定文言に変わったため、期待値をその文言に差し替えた（賞名・並び順・GP/よそぷ賞の文言の確認は不変）。 旧: {\"type\": \"eval\", \"selector\": \"#award ul.prizes\", \"fn\": \"l => { const t = [...l.children].map(li => [li.querySelector('.prize__name')?.textContent.trim(), li.querySelector('.prize__text')?.textContent.trim()]); const want = [[\\\"GP（優勝）\\\", \\\"アマギフ or PayPay 1万円分\\\"], [\\\"よそぷ賞\\\", \\\"あなたのイメージに寄り添うプロボーカルMIX無償券\\\"], [\\\"2997賞\\\", \\\"後ほど更新\\\"], [\\\"MaCky:賞\\\", \\\"後ほど更新\\\"]]; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }\", \"desc\": \"index AWARD: 第3回の賞が4つ、原文どおりの賞名・内容・並び順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）（R-020-a〜d、D-039）\"}"
   },
   {
     "id": "R20-e1",
     "page": "/entry.html",
     "type": "eval",
     "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\")) ul.prize-rows",
-    "fn": "l => { const t = [...l.children].map(li => [li.querySelector('.prize__name')?.textContent.trim(), li.querySelector('.prize__text')?.textContent.trim()]); const want = [[\"GP（優勝）\", \"アマギフ or PayPay 1万円分\"], [\"よそぷ賞\", \"あなたのイメージに寄り添うプロボーカルMIX無償券\"], [\"2997賞\", \"後ほど更新\"], [\"MaCky:賞\", \"後ほど更新\"]]; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
-    "desc": "entry 賞欄: 第3回の賞が4つ、原文どおりの賞名・内容・並び順（R-020-e、D-039）"
+    "fn": "l => { const t = [...l.children].map(li => [li.querySelector('.prize__name')?.textContent.trim(), li.querySelector('.prize__text')?.textContent.trim()]); const want = [[\"GP（優勝）\", \"アマギフ or PayPay 1万円分\"], [\"よそぷ賞\", \"あなたのイメージに寄り添うプロボーカルMIX無償券\"], [\"2997賞\", \"あなたのメロディを形にする、オリジナル曲の作曲サポート\"], [\"MaCky:賞\", \"あなたの魅力を引き出すカウンセリング付き楽曲提供\"]]; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
+    "desc": "entry 賞欄: 第3回の賞が4つ、決定どおりの賞名・内容・並び順（R-020-e、D-039。2997賞・MaCky:賞の内容は R-021-a/b、D-040）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。同上（期待値の2997賞・MaCky:賞の内容を確定文言に差し替え）。 旧: {\"type\": \"eval\", \"selector\": \".guide__row:has(> dt.guide__label:text-is(\\\"賞\\\")) ul.prize-rows\", \"fn\": \"l => { const t = [...l.children].map(li => [li.querySelector('.prize__name')?.textContent.trim(), li.querySelector('.prize__text')?.textContent.trim()]); const want = [[\\\"GP（優勝）\\\", \\\"アマギフ or PayPay 1万円分\\\"], [\\\"よそぷ賞\\\", \\\"あなたのイメージに寄り添うプロボーカルMIX無償券\\\"], [\\\"2997賞\\\", \\\"後ほど更新\\\"], [\\\"MaCky:賞\\\", \\\"後ほど更新\\\"]]; return { ok: JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }\", \"desc\": \"entry 賞欄: 第3回の賞が4つ、原文どおりの賞名・内容・並び順（R-020-e、D-039）\"}"
   },
   {
     "id": "R20-e2",
@@ -1930,41 +1932,46 @@
     "page": "/",
     "type": "eval",
     "selector": "#award",
-    "fn": "s => { const t = [...s.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.includes('後ほど更新')); const ok = t.length === 2 && t.every(e => e.textContent.trim() === '後ほど更新' && /^R-020-[cd]$/.test(e.getAttribute('data-tbd') || '') && e.classList.contains('prize__text--tbd')) && (s.innerText.match(/後ほど更新/g) || []).length === 2; return { ok, detail: t.map(e => e.outerHTML.slice(0, 120)).join(' | ') + ' 表示上の件数=' + (s.innerText.match(/後ほど更新/g) || []).length }; }",
-    "desc": "index AWARD: 「後ほど更新」は2つだけ（2997賞・MaCky:賞）、それぞれ data-tbd=R-020-c/d と控えめ表示クラス付き（R-020-c/d）"
+    "fn": "s => { const leaf = [...s.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.includes('後ほど更新')); const tbd = s.querySelectorAll('.prize__text--tbd, [data-tbd^=\"R-020-\"]').length; const n = (s.innerText.match(/後ほど更新/g) || []).length; return { ok: leaf.length === 0 && tbd === 0 && n === 0, detail: '要素=' + leaf.length + ' tbdクラス/属性=' + tbd + ' 表示上の件数=' + n }; }",
+    "desc": "index AWARD: 「後ほど更新」が0件、.prize__text--tbd・data-tbd=R-020-c/d も残っていない（R-020-c/d → R-021-a/b、D-040）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。D-040 で2997賞・MaCky:賞の内容が確定し「後ほど更新」と控えめ表示（.prize__text--tbd・data-tbd=R-020-c/d）を廃止したため、「2件ある」確認から「0件である」確認に差し替えた。 旧: {\"type\": \"eval\", \"selector\": \"#award\", \"fn\": \"s => { const t = [...s.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.includes('後ほど更新')); const ok = t.length === 2 && t.every(e => e.textContent.trim() === '後ほど更新' && /^R-020-[cd]$/.test(e.getAttribute('data-tbd') || '') && e.classList.contains('prize__text--tbd')) && (s.innerText.match(/後ほど更新/g) || []).length === 2; return { ok, detail: t.map(e => e.outerHTML.slice(0, 120)).join(' | ') + ' 表示上の件数=' + (s.innerText.match(/後ほど更新/g) || []).length }; }\", \"desc\": \"index AWARD: 「後ほど更新」は2つだけ（2997賞・MaCky:賞）、それぞれ data-tbd=R-020-c/d と控えめ表示クラス付き（R-020-c/d）\"}"
   },
   {
     "id": "R20-c2",
     "page": "/entry.html",
     "type": "eval",
     "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\"))",
-    "fn": "s => { const t = [...s.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.includes('後ほど更新')); const ok = t.length === 2 && t.every(e => e.textContent.trim() === '後ほど更新' && /^R-020-[cd]$/.test(e.getAttribute('data-tbd') || '')) && (s.innerText.match(/後ほど更新/g) || []).length === 2; return { ok, detail: t.map(e => e.outerHTML.slice(0, 120)).join(' | ') }; }",
-    "desc": "entry 賞欄: 「後ほど更新」は2つだけ、data-tbd=R-020-c/d 付き（R-020-c/d/e）"
+    "fn": "s => { const leaf = [...s.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.includes('後ほど更新')); const tbd = s.querySelectorAll('.prize__text--tbd, [data-tbd^=\"R-020-\"]').length; const n = (s.innerText.match(/後ほど更新/g) || []).length; return { ok: leaf.length === 0 && tbd === 0 && n === 0, detail: '要素=' + leaf.length + ' tbdクラス/属性=' + tbd + ' 表示上の件数=' + n }; }",
+    "desc": "entry 賞欄: 「後ほど更新」が0件、.prize__text--tbd・data-tbd=R-020-c/d も残っていない（R-020-c/d/e → R-021-a/b、D-040）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。同上（entry の賞欄）。 旧: {\"type\": \"eval\", \"selector\": \".guide__row:has(> dt.guide__label:text-is(\\\"賞\\\"))\", \"fn\": \"s => { const t = [...s.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.includes('後ほど更新')); const ok = t.length === 2 && t.every(e => e.textContent.trim() === '後ほど更新' && /^R-020-[cd]$/.test(e.getAttribute('data-tbd') || '')) && (s.innerText.match(/後ほど更新/g) || []).length === 2; return { ok, detail: t.map(e => e.outerHTML.slice(0, 120)).join(' | ') }; }\", \"desc\": \"entry 賞欄: 「後ほど更新」は2つだけ、data-tbd=R-020-c/d 付き（R-020-c/d/e）\"}"
   },
   {
     "id": "R20-c3",
     "page": "/",
     "type": "css",
-    "selector": "#award .prize__text--tbd",
+    "selector": "#award li.prize--judge:has(.prize__name:text-is(\"2997賞\")) .prize__text",
     "property": "color",
-    "equals": "rgb(201, 169, 176)",
-    "desc": "index AWARD: 「後ほど更新」は控えめな muted 色（#c9a9b0）（R-020-c/d）"
+    "equals": "rgb(251, 239, 241)",
+    "desc": "index AWARD: 2997賞の内容はよそぷ賞と同じ本文色 var(--text)（#fbeff1）（R-021-a、D-040。MaCky:賞は R21-c1 で確認）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。「後ほど更新」の muted 色（#c9a9b0）を廃止し、よそぷ賞と同じ本文色にしたため、期待値と対象を差し替えた。 旧: {\"type\": \"css\", \"selector\": \"#award .prize__text--tbd\", \"property\": \"color\", \"equals\": \"rgb(201, 169, 176)\", \"desc\": \"index AWARD: 「後ほど更新」は控えめな muted 色（#c9a9b0）（R-020-c/d）\"}"
   },
   {
     "id": "R20-c4",
     "page": "/entry.html",
     "type": "css",
-    "selector": ".prize-rows .prize__text--tbd",
+    "selector": ".prize-rows .prize-row:has(.prize__name:text-is(\"MaCky:賞\")) .prize__text",
     "property": "color",
-    "equals": "rgb(201, 169, 176)",
-    "desc": "entry 賞欄: 「後ほど更新」は控えめな muted 色（#c9a9b0）（R-020-c/d/e）"
+    "equals": "rgb(251, 239, 241)",
+    "desc": "entry 賞欄: MaCky:賞の内容は muted 色ではない（本文色 #fbeff1）（R-021-b、D-040。よそぷ賞との一致は R21-c2 で確認）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。同上（entry の賞欄。entry の .prize-row .prize__text は色指定なし＝継承の本文色）。 旧: {\"type\": \"css\", \"selector\": \".prize-rows .prize__text--tbd\", \"property\": \"color\", \"equals\": \"rgb(201, 169, 176)\", \"desc\": \"entry 賞欄: 「後ほど更新」は控えめな muted 色（#c9a9b0）（R-020-c/d/e）\"}"
   },
   {
     "id": "R20-e3i",
     "page": "/",
     "type": "not-exists",
-    "selector": ":is(p, li, dd, span, div)[data-tbd]:not([data-tbd^=\"R-020-\"]):has-text(\"賞\")",
-    "desc": "index: 賞についての data-tbd（「決まり次第」等の未確定扱い）が無い（2997賞・MaCky:賞の「後ほど更新」は除く）（R-020-e、D-039）"
+    "selector": ":is(p, li, dd, span, div)[data-tbd]:has-text(\"賞\")",
+    "desc": "index: 賞についての data-tbd（「決まり次第」「後ほど更新」等の未確定扱い）が無い（R-020-e、D-039、R-021、D-040）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-020 では2997賞・MaCky:賞の「後ほど更新」（data-tbd=R-020-c/d）を除外していたが、D-040 で確定し除外が不要になったため、除外を外して例外なしの確認に強めた。 旧: {\"type\": \"not-exists\", \"selector\": \":is(p, li, dd, span, div)[data-tbd]:not([data-tbd^=\\\"R-020-\\\"]):has-text(\\\"賞\\\")\", \"desc\": \"index: 賞についての data-tbd（「決まり次第」等の未確定扱い）が無い（2997賞・MaCky:賞の「後ほど更新」は除く）（R-020-e、D-039）\"}"
   },
   {
     "id": "R20-e4i",
@@ -1977,8 +1984,9 @@
     "id": "R20-e3e",
     "page": "/entry.html",
     "type": "not-exists",
-    "selector": ":is(p, li, dd, span, div)[data-tbd]:not([data-tbd^=\"R-020-\"]):has-text(\"賞\")",
-    "desc": "entry: 賞についての data-tbd（「決まり次第」等の未確定扱い）が無い（2997賞・MaCky:賞の「後ほど更新」は除く）（R-020-e、D-039）"
+    "selector": ":is(p, li, dd, span, div)[data-tbd]:has-text(\"賞\")",
+    "desc": "entry: 賞についての data-tbd（「決まり次第」「後ほど更新」等の未確定扱い）が無い（R-020-e、D-039、R-021、D-040）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-020 では2997賞・MaCky:賞の「後ほど更新」（data-tbd=R-020-c/d）を除外していたが、D-040 で確定し除外が不要になったため、除外を外して例外なしの確認に強めた。 旧: {\"type\": \"not-exists\", \"selector\": \":is(p, li, dd, span, div)[data-tbd]:not([data-tbd^=\\\"R-020-\\\"]):has-text(\\\"賞\\\")\", \"desc\": \"entry: 賞についての data-tbd（「決まり次第」等の未確定扱い）が無い（2997賞・MaCky:賞の「後ほど更新」は除く）（R-020-e、D-039）\"}"
   },
   {
     "id": "R20-e4e",
@@ -1991,8 +1999,9 @@
     "id": "R20-e3f",
     "page": "/faq.html",
     "type": "not-exists",
-    "selector": ":is(p, li, dd, span, div)[data-tbd]:not([data-tbd^=\"R-020-\"]):has-text(\"賞\")",
-    "desc": "faq: 賞についての data-tbd（「決まり次第」等の未確定扱い）が無い（2997賞・MaCky:賞の「後ほど更新」は除く）（R-020-e、D-039）"
+    "selector": ":is(p, li, dd, span, div)[data-tbd]:has-text(\"賞\")",
+    "desc": "faq: 賞についての data-tbd（「決まり次第」「後ほど更新」等の未確定扱い）が無い（R-020-e、D-039、R-021、D-040）",
+    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-020 では2997賞・MaCky:賞の「後ほど更新」（data-tbd=R-020-c/d）を除外していたが、D-040 で確定し除外が不要になったため、除外を外して例外なしの確認に強めた。 旧: {\"type\": \"not-exists\", \"selector\": \":is(p, li, dd, span, div)[data-tbd]:not([data-tbd^=\\\"R-020-\\\"]):has-text(\\\"賞\\\")\", \"desc\": \"faq: 賞についての data-tbd（「決まり次第」等の未確定扱い）が無い（2997賞・MaCky:賞の「後ほど更新」は除く）（R-020-e、D-039）\"}"
   },
   {
     "id": "R20-e4f",
@@ -2066,5 +2075,193 @@
     "page": "/entry.html",
     "type": "no-errors",
     "desc": "R-020 変更後も entry に JS エラー・404 が無い"
+  },
+  {
+    "id": "R21-a1i",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "fn": "l => { const li = [...l.querySelectorAll(':scope > li')].find(x => x.querySelector('.prize__name')?.textContent.trim() === \"2997賞\"); if (!li) return { ok: false, detail: '賞が無い' }; const t = li.querySelector('.prize__text')?.textContent; const want = \"あなたのメロディを形にする、オリジナル曲の作曲サポート\"; return { ok: t === want, detail: JSON.stringify(t) + ' 期待 ' + JSON.stringify(want) }; }",
+    "desc": "index AWARD: 2997賞の内容が「あなたのメロディを形にする、オリジナル曲の作曲サポート」と一字一句一致（前後の空白も含め完全一致）（R-021-a、D-040）"
+  },
+  {
+    "id": "R21-b1i",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "fn": "l => { const li = [...l.querySelectorAll(':scope > li')].find(x => x.querySelector('.prize__name')?.textContent.trim() === \"MaCky:賞\"); if (!li) return { ok: false, detail: '賞が無い' }; const t = li.querySelector('.prize__text')?.textContent; const want = \"あなたの魅力を引き出すカウンセリング付き楽曲提供\"; return { ok: t === want, detail: JSON.stringify(t) + ' 期待 ' + JSON.stringify(want) }; }",
+    "desc": "index AWARD: MaCky:賞の内容が「あなたの魅力を引き出すカウンセリング付き楽曲提供」と一字一句一致（前後の空白も含め完全一致）（R-021-b、D-040）"
+  },
+  {
+    "id": "R21-a1e",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\")) ul.prize-rows",
+    "fn": "l => { const li = [...l.querySelectorAll(':scope > li')].find(x => x.querySelector('.prize__name')?.textContent.trim() === \"2997賞\"); if (!li) return { ok: false, detail: '賞が無い' }; const t = li.querySelector('.prize__text')?.textContent; const want = \"あなたのメロディを形にする、オリジナル曲の作曲サポート\"; return { ok: t === want, detail: JSON.stringify(t) + ' 期待 ' + JSON.stringify(want) }; }",
+    "desc": "entry 賞欄: 2997賞の内容が「あなたのメロディを形にする、オリジナル曲の作曲サポート」と一字一句一致（前後の空白も含め完全一致）（R-021-a、D-040）"
+  },
+  {
+    "id": "R21-b1e",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\")) ul.prize-rows",
+    "fn": "l => { const li = [...l.querySelectorAll(':scope > li')].find(x => x.querySelector('.prize__name')?.textContent.trim() === \"MaCky:賞\"); if (!li) return { ok: false, detail: '賞が無い' }; const t = li.querySelector('.prize__text')?.textContent; const want = \"あなたの魅力を引き出すカウンセリング付き楽曲提供\"; return { ok: t === want, detail: JSON.stringify(t) + ' 期待 ' + JSON.stringify(want) }; }",
+    "desc": "entry 賞欄: MaCky:賞の内容が「あなたの魅力を引き出すカウンセリング付き楽曲提供」と一字一句一致（前後の空白も含め完全一致）（R-021-b、D-040）"
+  },
+  {
+    "id": "R21-m1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async l => { const pick = root => [...root.children].map(li => [li.querySelector('.prize__name')?.textContent, li.querySelector('.prize__text')?.textContent]); const a = pick(l); const html = await (await fetch('entry.html', { cache: 'no-store' })).text(); const doc = new DOMParser().parseFromString(html, 'text/html'); const ul = doc.querySelector('.guide__row ul.prize-rows'); if (!ul) return { ok: false, detail: 'entry に ul.prize-rows が無い' }; const b = pick(ul); const want = [[\"GP（優勝）\", \"アマギフ or PayPay 1万円分\"], [\"よそぷ賞\", \"あなたのイメージに寄り添うプロボーカルMIX無償券\"], [\"2997賞\", \"あなたのメロディを形にする、オリジナル曲の作曲サポート\"], [\"MaCky:賞\", \"あなたの魅力を引き出すカウンセリング付き楽曲提供\"]]; return { ok: JSON.stringify(a) === JSON.stringify(want) && JSON.stringify(b) === JSON.stringify(want), detail: 'index=' + JSON.stringify(a) + ' entry=' + JSON.stringify(b) }; }",
+    "desc": "index の AWARD と entry の賞欄が、4つの賞名・内容・順とも決定文言と完全一致（trim なし）（R-021-a/b、D-039、D-040）"
+  },
+  {
+    "id": "R21-n1i",
+    "page": "/",
+    "type": "not-text",
+    "text": "後ほど更新",
+    "desc": "index: 表示上に「後ほど更新」が0件（R-021、D-040）"
+  },
+  {
+    "id": "R21-n2i",
+    "page": "/",
+    "type": "not-exists",
+    "selector": ".prize__text--tbd, [data-tbd^=\"R-020-\"], :text(\"後ほど更新\")",
+    "desc": "index: 「後ほど更新」用のクラス・data-tbd=R-020-c/d・文言を持つ要素が DOM に無い（R-021、D-040）"
+  },
+  {
+    "id": "R21-n1e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "後ほど更新",
+    "desc": "entry: 表示上に「後ほど更新」が0件（R-021、D-040）"
+  },
+  {
+    "id": "R21-n2e",
+    "page": "/entry.html",
+    "type": "not-exists",
+    "selector": ".prize__text--tbd, [data-tbd^=\"R-020-\"], :text(\"後ほど更新\")",
+    "desc": "entry: 「後ほど更新」用のクラス・data-tbd=R-020-c/d・文言を持つ要素が DOM に無い（R-021、D-040）"
+  },
+  {
+    "id": "R21-n1f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "後ほど更新",
+    "desc": "faq: 表示上に「後ほど更新」が0件（R-021、D-040）"
+  },
+  {
+    "id": "R21-n2f",
+    "page": "/faq.html",
+    "type": "not-exists",
+    "selector": ".prize__text--tbd, [data-tbd^=\"R-020-\"], :text(\"後ほど更新\")",
+    "desc": "faq: 「後ほど更新」用のクラス・data-tbd=R-020-c/d・文言を持つ要素が DOM に無い（R-021、D-040）"
+  },
+  {
+    "id": "R21-n3",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const bad = []; for (const f of ['index.html', 'entry.html', 'faq.html', 'assets/style.css', 'assets/main.js']) { const t = await (await fetch(f, { cache: 'no-store' })).text(); if (t.includes('後ほど更新')) bad.push(f + ':後ほど更新'); if (t.includes('prize__text--tbd')) bad.push(f + ':prize__text--tbd'); if (/data-tbd=\"R-020-/.test(t)) bad.push(f + ':data-tbd=R-020-'); } return { ok: bad.length === 0, detail: bad.join(', ') }; }",
+    "desc": "ソース（3ページの HTML・style.css・main.js）に「後ほど更新」・.prize__text--tbd・data-tbd=R-020- が残っていない（非表示部分も含む）（R-021、D-040）"
+  },
+  {
+    "id": "R21-o1i",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "fn": "l => { const t = [...l.children].map(li => [li.querySelector('.prize__name')?.textContent.trim(), li.querySelector('.prize__text')?.textContent.trim()]); const want = [[\"GP（優勝）\", \"アマギフ or PayPay 1万円分\"], [\"よそぷ賞\", \"あなたのイメージに寄り添うプロボーカルMIX無償券\"], [\"2997賞\", \"あなたのメロディを形にする、オリジナル曲の作曲サポート\"], [\"MaCky:賞\", \"あなたの魅力を引き出すカウンセリング付き楽曲提供\"]]; return { ok: l.children.length === 4 && JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
+    "desc": "index AWARD: 賞は4つだけで、順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）と文言が決定どおり（R-021-a/b、D-039、D-040）"
+  },
+  {
+    "id": "R21-o1e",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\")) ul.prize-rows",
+    "fn": "l => { const t = [...l.children].map(li => [li.querySelector('.prize__name')?.textContent.trim(), li.querySelector('.prize__text')?.textContent.trim()]); const want = [[\"GP（優勝）\", \"アマギフ or PayPay 1万円分\"], [\"よそぷ賞\", \"あなたのイメージに寄り添うプロボーカルMIX無償券\"], [\"2997賞\", \"あなたのメロディを形にする、オリジナル曲の作曲サポート\"], [\"MaCky:賞\", \"あなたの魅力を引き出すカウンセリング付き楽曲提供\"]]; return { ok: l.children.length === 4 && JSON.stringify(t) === JSON.stringify(want), detail: JSON.stringify(t) }; }",
+    "desc": "entry 賞欄: 賞は4つだけで、順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）と文言が決定どおり（R-021-a/b、D-039、D-040）"
+  },
+  {
+    "id": "R21-c1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "fn": "l => { const st = n => { const li = [...l.querySelectorAll(':scope > li.prize--judge')].find(x => x.querySelector('.prize__name')?.textContent.trim() === n); const e = li && li.querySelector('.prize__text'); if (!e) return null; const c = getComputedStyle(e); return [c.color, c.fontWeight, c.fontSize, c.lineHeight, e.className, e.hasAttribute('data-tbd')].join('|'); }; const y = st('よそぷ賞'), a = st('2997賞'), b = st('MaCky:賞'); return { ok: !!y && y === a && y === b && !y.includes('rgb(201, 169, 176)'), detail: 'よそぷ=' + y + ' / 2997=' + a + ' / MaCky=' + b }; }",
+    "desc": "index AWARD: 2997賞・MaCky:賞の内容の色・太さ・大きさ・行高・クラス・data-tbd 有無がよそぷ賞と同じ（muted 色ではない）（R-021-a/b、D-040）"
+  },
+  {
+    "id": "R21-c2",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\")) ul.prize-rows",
+    "fn": "l => { const st = n => { const li = [...l.querySelectorAll(':scope > li.prize-row')].find(x => x.querySelector('.prize__name')?.textContent.trim() === n); const e = li && li.querySelector('.prize__text'); if (!e) return null; const c = getComputedStyle(e); return [c.color, c.fontWeight, c.fontSize, c.lineHeight, e.className, e.hasAttribute('data-tbd')].join('|'); }; const y = st('よそぷ賞'), a = st('2997賞'), b = st('MaCky:賞'); return { ok: !!y && y === a && y === b && !y.includes('rgb(201, 169, 176)'), detail: 'よそぷ=' + y + ' / 2997=' + a + ' / MaCky=' + b }; }",
+    "desc": "entry 賞欄: 2997賞・MaCky:賞の内容の色・太さ・大きさ・行高・クラス・data-tbd 有無がよそぷ賞と同じ（muted 色ではない）（R-021-a/b、D-040）"
+  },
+  {
+    "id": "R21-x1i",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award",
+    "fn": "s => { const hit = (s.innerText.match(/MV|※|後ほど|決まり次第|楽曲のみ|含まれません|含みません/g) || []); return { ok: hit.length === 0, detail: JSON.stringify(hit) }; }",
+    "desc": "index AWARD: 2997賞・MaCky:賞に補足（MV等は含まない・※等）を付けていない（D-031、D-040）"
+  },
+  {
+    "id": "R21-x1e",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\")) > dd",
+    "fn": "s => { const hit = (s.innerText.match(/MV|※|後ほど|決まり次第|楽曲のみ|含まれません|含みません/g) || []); return { ok: hit.length === 0, detail: JSON.stringify(hit) }; }",
+    "desc": "entry 賞欄: 2997賞・MaCky:賞に補足（MV等は含まない・※等）を付けていない（D-031、D-040）"
+  },
+  {
+    "id": "R21-h1i",
+    "page": "/",
+    "type": "no-hscroll",
+    "desc": "R-021 変更後も index に横スクロールが出ない（PC 1280／SP 390）"
+  },
+  {
+    "id": "R21-h2i",
+    "page": "/",
+    "type": "no-errors",
+    "desc": "R-021 変更後も index に JS エラー・404 が無い"
+  },
+  {
+    "id": "R21-h1e",
+    "page": "/entry.html",
+    "type": "no-hscroll",
+    "desc": "R-021 変更後も entry に横スクロールが出ない（PC 1280／SP 390）"
+  },
+  {
+    "id": "R21-h2e",
+    "page": "/entry.html",
+    "type": "no-errors",
+    "desc": "R-021 変更後も entry に JS エラー・404 が無い"
+  },
+  {
+    "id": "R21-h1f",
+    "page": "/faq.html",
+    "type": "no-hscroll",
+    "desc": "R-021 変更後も faq に横スクロールが出ない（PC 1280／SP 390）"
+  },
+  {
+    "id": "R21-h2f",
+    "page": "/faq.html",
+    "type": "no-errors",
+    "desc": "R-021 変更後も faq に JS エラー・404 が無い"
+  },
+  {
+    "id": "R21-w1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "fn": "l => { const bad = [...l.querySelectorAll('.prize__text')].filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > l.getBoundingClientRect().right + 1).map(e => e.textContent.trim()); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "index AWARD: 賞の内容文がカード・一覧からはみ出していない（R-021-a/b）"
   }
 ]

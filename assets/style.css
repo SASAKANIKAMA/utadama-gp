@@ -2172,7 +2172,6 @@ button { font: inherit; color: inherit; }
 }
 .prize--judge .prize__name { font-size: 16px; font-weight: 900; line-height: 1.5; }
 .prize--judge .prize__text { margin-top: 2px; font-size: 13.5px; font-weight: 700; line-height: 1.7; color: var(--text); }
-.prize--judge .prize__text--tbd { color: var(--muted); font-weight: 400; }
 /* entry の賞欄（R-020-e）: index と同じ賞名・内容を行で並べる */
 .prize-rows { list-style: none; display: grid; gap: 8px; }
 .prize-row {
@@ -2188,7 +2187,6 @@ button { font: inherit; color: inherit; }
 .prize-row--gp { border-color: rgba(254, 188, 92, .6); }
 .prize-row--gp .prize__name { color: #fff0d6; }
 .prize-row--gp .prize__text { color: var(--accent); }
-.prize-row .prize__text--tbd { color: var(--muted); font-weight: 400; }
 @media (min-width: 640px) {
   .prizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .prize--gp { grid-column: 1 / -1; }
