@@ -2479,5 +2479,16 @@
     "selector": "#how ol.steps",
     "fn": "l => { const bad = [...l.querySelectorAll('li')].filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > l.getBoundingClientRect().right + 1).map(e => e.textContent.trim()); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
     "desc": "entry 応募方法: 手順の文がはみ出していない（R-023-a）"
+  },
+  {
+    "id": "R23-v1",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const ban = /上限|辞退|ひとり1|1人1|1人あたり|一人あたり|何曲でも|何作品でも/g; const bad = []; for (const f of [\"entry.html\", \"faq.html\"]) { const t = await (await fetch(f, { cache: \"no-store\" })).text(); for (const m of (t.match(ban) || [])) bad.push(f + \":\" + m); } return { ok: bad.length === 0, detail: bad.join(\", \") }; }",
+    "desc": "検証担当追加: entry・faq のソースに、出典に回答のない1人あたりの応募上限・辞退の可否などの言い過ぎが 0 件（R-023-c、D-041。代表者が異なれば両方可、の範囲を越えない）"
   }
 ]
