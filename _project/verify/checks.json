@@ -2490,5 +2490,76 @@
     ],
     "fn": "async () => { const ban = /上限|辞退|ひとり1|1人1|1人あたり|一人あたり|何曲でも|何作品でも/g; const bad = []; for (const f of [\"entry.html\", \"faq.html\"]) { const t = await (await fetch(f, { cache: \"no-store\" })).text(); for (const m of (t.match(ban) || [])) bad.push(f + \":\" + m); } return { ok: bad.length === 0, detail: bad.join(\", \") }; }",
     "desc": "検証担当追加: entry・faq のソースに、出典に回答のない1人あたりの応募上限・辞退の可否などの言い過ぎが 0 件（R-023-c、D-041。代表者が異なれば両方可、の範囲を越えない）"
+  },
+  {
+    "id": "R24-a1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#judges-list > li.judge-card:nth-child(1)",
+    "fn": "c => { const want = \"\\u8089\\u30c1\\u30e7\\u30e2\\u30e9\\u30f3\\u30de\\u4f01\\u753b\\u300c800\\u4eba\\u306e\\u6b4c\\u3044\\u624b\\u304c\\u9078\\u3076\\\"\\u30ac\\u30c1\\u3067\\u6b4c\\u304c\\u4e0a\\u624b\\u3044\\u6b4c\\u3044\\u624b\\u30e9\\u30f3\\u30ad\\u30f3\\u30b0\\\"\\u300d19\\u4f4d\"; const name = c.querySelector('.judge-card__name')?.textContent.trim(); const li = [...c.querySelectorAll('ul.judge-card__ach > li')]; const got = li[2] ? li[2].innerText : null; const ok = name === 'miyakan。' && li.length === 3 && got === want; return { ok, detail: ok ? '' : `name=${name} 件数=${li.length} 3つ目=${JSON.stringify(got)}` }; }",
+    "desc": "miyakan。のカードの主な実績は3つで、3つ目の表示文字が「肉チョモランマ企画「800人の歌い手が選ぶ\"ガチで歌が上手い歌い手ランキング\"」19位」と完全一致（R-024-a、D-042）"
+  },
+  {
+    "id": "R24-a2",
+    "page": "/",
+    "type": "not-text",
+    "text": "NRC",
+    "desc": "index に「NRC」の表示が 0 件（R-024-a、D-042）"
+  },
+  {
+    "id": "R24-a3",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "NRC",
+    "desc": "entry に「NRC」の表示が 0 件（R-024-a、D-042）"
+  },
+  {
+    "id": "R24-a4",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "NRC",
+    "desc": "faq に「NRC」の表示が 0 件（R-024-a、D-042）"
+  },
+  {
+    "id": "R24-a5",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const bad = []; for (const f of ['index.html', 'entry.html', 'faq.html']) { const t = await (await fetch(f, { cache: 'no-store' })).text(); const n = (t.match(/NRC/g) || []).length; if (n) bad.push(f + ':NRC×' + n); if (t.includes('歌コレ2024春 NRC賞 優秀賞')) bad.push(f + ':旧文言'); } return { ok: bad.length === 0, detail: bad.join(', ') }; }",
+    "desc": "index・entry・faq のソース（非表示部分・コメント・meta 含む）に「NRC」が 0 件、旧文言「歌コレ2024春 NRC賞 優秀賞」も 0 件（R-024-a、D-042）"
+  },
+  {
+    "id": "R24-a6",
+    "page": "/",
+    "type": "eval",
+    "selector": "#judges-list > li.judge-card:nth-child(1)",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async c => { const md = await (await fetch('_project/source/judges/_formatted.md', { cache: 'no-store' })).text(); const sec = (md.split(/^## /m).find(s => s.startsWith('1. miyakan。')) || ''); const m = sec.match(/- 主な実績:\\n((?:  - .*\\n?)+)/); const want = m ? m[1].split('\\n').filter(Boolean).map(l => l.replace(/^  - /, '')) : []; const got = [...c.querySelectorAll('ul.judge-card__ach > li')].map(e => e.innerText); const ok = want.length === 3 && JSON.stringify(want) === JSON.stringify(got) && want[2] === \"\\u8089\\u30c1\\u30e7\\u30e2\\u30e9\\u30f3\\u30de\\u4f01\\u753b\\u300c800\\u4eba\\u306e\\u6b4c\\u3044\\u624b\\u304c\\u9078\\u3076\\\"\\u30ac\\u30c1\\u3067\\u6b4c\\u304c\\u4e0a\\u624b\\u3044\\u6b4c\\u3044\\u624b\\u30e9\\u30f3\\u30ad\\u30f3\\u30b0\\\"\\u300d19\\u4f4d\"; return { ok, detail: ok ? '' : `md=${JSON.stringify(want)} html=${JSON.stringify(got)}` }; }",
+    "desc": "miyakan。の主な実績3つが _project/source/judges/_formatted.md の「1. miyakan。」の主な実績と順番・文言とも完全一致し、3つ目が新文言（R-024-a、D-042）"
+  },
+  {
+    "id": "R24-a7",
+    "page": "/",
+    "type": "eval",
+    "selector": "#judges-list > li.judge-card:nth-child(1) ul.judge-card__ach",
+    "fn": "l => { const card = l.closest('.judge-card').getBoundingClientRect(); const bad = [...l.querySelectorAll('li')].filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > card.right + 1).map(e => e.textContent.trim()); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "miyakan。の主な実績（長い新文言）がカードからはみ出していない（R-024-a）"
+  },
+  {
+    "id": "R24-h1",
+    "page": "/",
+    "type": "no-hscroll",
+    "desc": "R-024 変更後も index に横スクロールが出ない（PC 1280／SP 390）"
+  },
+  {
+    "id": "R24-h2",
+    "page": "/",
+    "type": "no-errors",
+    "desc": "R-024 変更後も index に JS エラー・404 が無い"
   }
 ]
