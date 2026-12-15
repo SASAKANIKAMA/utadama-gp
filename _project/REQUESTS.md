@@ -190,7 +190,7 @@
 ### R-024（2026-12-15 原文ログ #28）
 | ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
 |---|---|---|---|---|
-| R-024-a | miyakan。の主な実績「歌コレ2024春 NRC賞 優秀賞」を「肉チョモランマ企画「800人の歌い手が選ぶ"ガチで歌が上手い歌い手ランキング"」19位」に差し替える（index.html:299 と judges/_formatted.md:21 を同じ文言に） | 実装済(未検証) | 出典: ユーザー（主催）の発言。文言は原文どおり（内側の半角 " もそのまま）。並び位置は旧 NRC 賞と同じ3番目 | D-042 |
+| R-024-a | miyakan。の主な実績「歌コレ2024春 NRC賞 優秀賞」を「肉チョモランマ企画「800人の歌い手が選ぶ"ガチで歌が上手い歌い手ランキング"」19位」に差し替える（index.html:299 と judges/_formatted.md:21 を同じ文言に） | 検証OK | 出典: ユーザー（主催）の発言。文言は原文どおり（内側の半角 " もそのまま）。並び位置は旧 NRC 賞と同じ3番目。verify-r024（c91e71b）: index.html:299 の `<li>` が原文と一字一句一致（半角 " 、全角“”＂0件）。1・2つ目の実績・紹介文・ほかの審査員は不変（index の差分はこの1行のみ）。「NRC」は index・entry・faq のソースに0件。_formatted.md:21 と一致、SPEC v1.8 §3-6（SPEC.md:39）も一致。checks.json の差分は R24-* 追加9件のみ（削除・弱体化なし）。run.mjs 614/614 PASS、陰性テスト（worktree で c91e71b~1 に新 checks）608/614 で R24-a1/a2/a5/a6 が FAIL。Playwright PC1280/SP390: 横スクロールなし・実績のはみ出しなし・JSエラー/404 0件。スクショ /tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r024/judges-pc.png / judges-sp.png / miyakan-card-pc.png / miyakan-card-sp.png | D-042 |
 
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
@@ -233,3 +233,4 @@
 - 2026-12-14 #27: 「https://x.com/utaite_damashii/status/1875452107190345935?a=gfaTacx4j1eSEhNY8pc&s=19 このツイートの画像やリプライをもとに、応募要項やFAQの内容を更新または質問追加して」
 - 2026-12-14 検証 verify-r023（検証担当、対象 20ee2e3 未push）: R-023-a〜e 検証OK。run.mjs 597/597 PASS → 検証担当がチェック R23-v1（上限・辞退などの言い過ぎ 0 件）を追加して 598/598 PASS。checks.json の差分は追加29件＋R12-d1/R15-b1/R15-b2 の対象差し替え3件（note あり・全文一致のまま、削除なし）。陰性テスト（worktree で 20ee2e3~1 に新 checks を適用）で 560/597、R-023 関連 37件 FAIL を確認。3ページ×PC1280/SP390 横スクロールなし・JSエラー/404 0件、FAQ 新2問の絞り込み・開閉OK。entry の meta/og description「応募方法・応募条件・審査についてのご案内です。」は内容と合っており妥当。軽微（参考）: entry の未定注記は「エントリー告知ポストと応募フォームのURL」、FAQ は「応募フォームのURL」のみで、範囲の言い方が少し違う（矛盾ではない）。スクショ /tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r023/
 - 2026-12-15 #28: 「Miyakanさんの受賞歴、NRC賞を 肉チョモランマ企画「800人の歌い手が選ぶ"ガチで歌が上手い歌い手ランキング"」19位 に変更で」
+- 2026-12-15 検証 verify-r024（検証担当、対象 c91e71b 未push）: R-024-a 検証OK。run.mjs 614/614 PASS、checks.json は追加9件のみ（削除・弱体化なし）、陰性テスト（worktree で c91e71b~1）608/614。PC1280/SP390 横スクロール・はみ出し・JSエラー/404 なし。スクショ /tmp/claude-0/-home-user-singer-diagnosis/d2d48540-af39-5e06-a591-d95c6c7a6b9d/scratchpad/verify-r024/
