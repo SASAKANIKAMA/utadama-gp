@@ -15,11 +15,11 @@ const END   = new Date('2027-01-02T00:00:00+09:00'); // この時刻から受付
 // 受付開始前に表示する文（フォームを公開したまま「受付していません」状態にして見せる）
 const BEFORE_MESSAGE =
   '歌魂GP2027 のエントリー受付は 2026.12.26(土) 0:00:00 から始まります（締切 2027.1.1(金) 23:59:59）。\n' +
-  '受付開始までもう少しお待ちください🔥 最新情報は公式X（@utaite_damashii）で。';
+  '受付開始までもう少しお待ちください。最新情報は公式X（@utaite_damashii）で。';
 // 締切後に表示する文
 const CLOSED_MESSAGE =
   '歌魂GP2027 のエントリー受付は終了しました（受付期間 2026.12.26(土) 0:00:00 〜 2027.1.1(金) 23:59:59）。\n' +
-  '結果発表は 2027.1.10(日) 21:00〜 歌魂GP 公式YouTubeチャンネルで🔥';
+  '結果発表は 2027.1.10(日) 21:00〜 歌魂GP 公式YouTubeチャンネルで。';
 
 /** 最初に1回だけ実行する */
 function setup() {
@@ -49,15 +49,15 @@ function tick() {
   const now = new Date();
   if (now < START) {
     // 公開はするが受付はしない → 回答者には BEFORE_MESSAGE が表示される
-    form.setCustomClosedFormMessage(BEFORE_MESSAGE);
     if (!form.isPublished()) form.setPublished(true); // 公開すると受付も始まるので、すぐ下で止める
     if (form.isAcceptingResponses()) form.setAcceptingResponses(false);
+    setClosedMessage_(form, BEFORE_MESSAGE);
   } else if (now < END) {
     if (!form.isPublished()) form.setPublished(true); // 公開すると回答受付も始まる
     if (!form.isAcceptingResponses()) form.setAcceptingResponses(true);
   } else {
-    form.setCustomClosedFormMessage(CLOSED_MESSAGE);
     if (form.isAcceptingResponses()) form.setAcceptingResponses(false);
+    setClosedMessage_(form, CLOSED_MESSAGE);
     deleteTriggers_(); // 終了したらチェックを止める
   }
 }
@@ -70,8 +70,22 @@ function status_() {
   return JSON.stringify({
     published: form.isPublished(),
     accepting: form.isAcceptingResponses(),
+    newPublishing: form.supportsAdvancedResponderPermissions(),
     triggers: ScriptApp.getProjectTriggers().map(t => t.getHandlerFunction()),
   });
+}
+
+/** 受付停止中のメッセージを設定。失敗しても受付の開閉は止めない */
+function setClosedMessage_(form, message) {
+  try {
+    form.setCustomClosedFormMessage(message);
+  } catch (e) {
+    try {
+      form.setCustomClosedFormMessage(message.replace(/\n/g, ' ')); // 改行なしで再試行
+    } catch (e2) {
+      Logger.log('メッセージを設定できませんでした（受付の開閉は続けます）: %s', e2);
+    }
+  }
 }
 
 function deleteTriggers_() {
