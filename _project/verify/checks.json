@@ -1026,8 +1026,9 @@
     "id": "R11-b5",
     "page": "/",
     "type": "selector",
-    "selector": "#judges-list > li.judge-card:nth-child(3) .judge-card__name:text-is(\"かわうそ子（Kawausoko）\")",
-    "desc": "審査員 3番目が かわうそ子（Kawausoko）（並び順 R-008-e）"
+    "selector": "#judges-list > li.judge-card:nth-child(3) .judge-card__name:text-is(\"かわうそ子\")",
+    "desc": "審査員 3番目が かわうそ子（並び順 R-008-e。表記は R-025-d / D-043）",
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 でかわうそ子の表記を「かわうそ子」のみにしたため、3番目の名前の完全一致（text-is）の対象を差し替えた（並び順・完全一致の条件はそのまま）。 旧: {\"page\":\"/\",\"type\":\"selector\",\"selector\":\"#judges-list > li.judge-card:nth-child(3) .judge-card__name:text-is(\\\"かわうそ子（Kawausoko）\\\")\",\"desc\":\"審査員 3番目が かわうそ子（Kawausoko）（並び順 R-008-e）\"}"
   },
   {
     "id": "R11-b6",
@@ -1137,9 +1138,10 @@
   {
     "id": "R11-c3",
     "page": "/",
-    "type": "text",
-    "text": "ボカロ社歌 歌ってみたコンテスト サンテレビ賞",
-    "desc": "主催カードの実績（_formatted.md 主催セクション）"
+    "type": "not-exists",
+    "desc": "主催カードに実績リストが無い（_formatted.md 主催セクションに主な実績なし。R-025-e、D-043）",
+    "selector": "#judges .judge-card--org .judge-card__ach",
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 で主催 笹かにかまの受賞歴を載せないことになり、_formatted.md 主催セクションからも「主な実績」を削除したため、「主催カードの実績が _formatted.md と一致」の確認を「_formatted.md と同じく主催カードに実績リストが無い」に差し替えた（R25-e4 で _formatted.md 側に実績が無いことも確認）。 旧: {\"page\":\"/\",\"type\":\"text\",\"text\":\"ボカロ社歌 歌ってみたコンテスト サンテレビ賞\",\"desc\":\"主催カードの実績（_formatted.md 主催セクション）\"}"
   },
   {
     "id": "R11-v1",
@@ -1197,8 +1199,9 @@
     "id": "R11-v8",
     "page": "/",
     "type": "text",
-    "text": "楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。歌魂GPを第1回から主催し、結果発表配信のメインMCも務める。",
-    "desc": "笹かにかま の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）"
+    "text": "楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、頑張って生きている。えらすぎる。",
+    "desc": "笹かにかま の紹介文が _formatted.md と一字一句一致（verify-r011。文言は R-025-f / D-043）",
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 で笹かにかまの紹介文をユーザー指定の文に差し替え、_formatted.md も同じ文にしたため、一字一句一致の対象を新しい文に差し替えた（全文一致のまま）。 旧: {\"page\":\"/\",\"type\":\"text\",\"text\":\"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。歌魂GPを第1回から主催し、結果発表配信のメインMCも務める。\",\"desc\":\"笹かにかま の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）\"}"
   },
   {
     "id": "R12-3x-i",
@@ -1358,9 +1361,9 @@
     "id": "R12-d1",
     "page": "/",
     "type": "text",
-    "text": "運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定。",
+    "text": "運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね数を得点換算）を合算して順位を決定。",
     "desc": "審査の流れ「順位決定」の合算の文は残っている（R-012-d、R-023-e）",
-    "note": "対象差し替え（2026-12-14、R-023 / D-041 による仕様変更）。D-041 でオーディエンス得点の中身（エントリー時の引用リポストへのいいね・リプライ・リポスト数を得点換算）を書くことになり、「オーディエンス投票のスコア」を「オーディエンス得点（…）」に置き換えたため、同じ「合算の文が残っている」確認の対象を新しい文に差し替えた（全文一致のまま。弱めていない）。 旧: {\"page\":\"/\",\"type\":\"text\",\"text\":\"運営を含む審査員の合計得点と、オーディエンス投票のスコアを合算して順位を決定。\",\"desc\":\"審査の流れ「順位決定」の合算の文は残っている（R-012-d）\"}"
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 でオーディエンス得点を「エントリー時の引用リポストについたいいね数」のみにし（リプライ・リポストを外す）、合算の文を書き換えたため、同じ文の全文一致の対象を新しい文に差し替えた（全文一致のまま。弱めていない）。 旧: {\"page\":\"/\",\"type\":\"text\",\"text\":\"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定。\",\"desc\":\"審査の流れ「順位決定」の合算の文は残っている（R-012-d、R-023-e）\"}。それ以前の note: 対象差し替え（2026-12-14、R-023 / D-041 による仕様変更）。D-041 でオーディエンス得点の中身（エントリー時の引用リポストへのいいね・リプライ・リポスト数を得点換算）を書くことになり、「オーディエンス投票のスコア」を「オーディエンス得点（…）」に置き換えたため、同じ「合算の文が残っている」確認の対象を新しい文に差し替えた（全文一致のまま。弱めていない）。 旧: {\"page\":\"/\",\"type\":\"text\",\"text\":\"運営を含む審査員の合計得点と、オーディエンス投票のスコアを合算して順位を決定。\",\"desc\":\"審査の流れ「順位決定」の合算の文は残っている（R-012-d）\"}"
   },
   {
     "id": "R12-d2",
@@ -1482,17 +1485,17 @@
     "id": "R15-b1",
     "page": "/faq.html",
     "type": "exists",
-    "selector": "details.faq-item:has(summary:has-text(\"順位はどうやって決まりますか？\")):has(p:text-is(\"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定します。\"))",
+    "selector": "details.faq-item:has(summary:has-text(\"順位はどうやって決まりますか？\")):has(p:text-is(\"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね数を得点換算）を合算して順位を決定します。\"))",
     "desc": "FAQ「順位はどうやって決まりますか？」と合算の説明文は残っている（R-015-b、R-023-e）",
-    "note": "対象差し替え（2026-12-14、R-023 / D-041 による仕様変更）。D-041 で FAQ「順位はどうやって決まりますか？」の答えを「オーディエンス得点（…を得点換算）を合算」に書き換えたため、同じ「質問と合算の説明文が残っている」確認の対象文を差し替えた（text-is の全文一致のまま）。 旧: {\"page\":\"/faq.html\",\"type\":\"exists\",\"selector\":\"details.faq-item:has(summary:has-text(\\\"順位はどうやって決まりますか？\\\")):has(p:text-is(\\\"運営を含む審査員の合計得点と、オーディエンス投票のスコアを合算して順位を決定します。\\\"))\",\"desc\":\"FAQ「順位はどうやって決まりますか？」と合算の説明文は残っている（R-015-b）\"}"
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 でオーディエンス得点を「エントリー時の引用リポストについたいいね数」のみにし（リプライ・リポストを外す）、合算の文を書き換えたため、同じ文の全文一致の対象を新しい文に差し替えた（全文一致のまま。弱めていない）。 旧: {\"page\":\"/faq.html\",\"type\":\"exists\",\"selector\":\"details.faq-item:has(summary:has-text(\\\"順位はどうやって決まりますか？\\\")):has(p:text-is(\\\"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定します。\\\"))\",\"desc\":\"FAQ「順位はどうやって決まりますか？」と合算の説明文は残っている（R-015-b、R-023-e）\"}。それ以前の note: 対象差し替え（2026-12-14、R-023 / D-041 による仕様変更）。D-041 で FAQ「順位はどうやって決まりますか？」の答えを「オーディエンス得点（…を得点換算）を合算」に書き換えたため、同じ「質問と合算の説明文が残っている」確認の対象文を差し替えた（text-is の全文一致のまま）。 旧: {\"page\":\"/faq.html\",\"type\":\"exists\",\"selector\":\"details.faq-item:has(summary:has-text(\\\"順位はどうやって決まりますか？\\\")):has(p:text-is(\\\"運営を含む審査員の合計得点と、オーディエンス投票のスコアを合算して順位を決定します。\\\"))\",\"desc\":\"FAQ「順位はどうやって決まりますか？」と合算の説明文は残っている（R-015-b）\"}"
   },
   {
     "id": "R15-b2",
     "page": "/entry.html",
     "type": "text",
-    "text": "オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定します。",
+    "text": "オーディエンス得点（エントリー時の引用リポストについたいいね数を得点換算）を合算して順位を決定します。",
     "desc": "entry 審査欄の合算の文は残っている（R-015-b、R-023-e）",
-    "note": "対象差し替え（2026-12-14、R-023 / D-041 による仕様変更）。D-041 で entry「審査」の文を「オーディエンス得点（…を得点換算）を合算」に書き換えたため、同じ「合算の文が残っている」確認の対象文を差し替えた（旧より長い文字列で照合。弱めていない）。 旧: {\"page\":\"/entry.html\",\"type\":\"text\",\"text\":\"オーディエンス投票のスコアを合算して順位を決定します。\",\"desc\":\"entry 審査欄の合算の文は残っている（R-015-b）\"}"
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 でオーディエンス得点を「エントリー時の引用リポストについたいいね数」のみにし（リプライ・リポストを外す）、合算の文を書き換えたため、同じ文の全文一致の対象を新しい文に差し替えた（全文一致のまま。弱めていない）。 旧: {\"page\":\"/entry.html\",\"type\":\"text\",\"text\":\"オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定します。\",\"desc\":\"entry 審査欄の合算の文は残っている（R-015-b、R-023-e）\"}。それ以前の note: 対象差し替え（2026-12-14、R-023 / D-041 による仕様変更）。D-041 で entry「審査」の文を「オーディエンス得点（…を得点換算）を合算」に書き換えたため、同じ「合算の文が残っている」確認の対象文を差し替えた（旧より長い文字列で照合。弱めていない）。 旧: {\"page\":\"/entry.html\",\"type\":\"text\",\"text\":\"オーディエンス投票のスコアを合算して順位を決定します。\",\"desc\":\"entry 審査欄の合算の文は残っている（R-015-b）\"}"
   },
   {
     "id": "R15-b3i",
@@ -2316,30 +2319,34 @@
     "id": "R23-d1",
     "page": "/faq.html",
     "type": "exists",
-    "selector": "details.faq-item[data-cat=\"judge\"]:has(summary:has-text(\"リスナーはどうやって応援できますか？\")):has(.faq-item__cat:text-is(\"審査\")):has(p:text-is(\"参加者のエントリー（引用リポスト）に、いいね・リプライ・リポストで応援してください。その数を得点に換算したオーディエンス得点が、最終順位に加わります。\"))",
-    "desc": "FAQ（審査）に「リスナーはどうやって応援できますか？」とその答えがある（R-023-d）"
+    "selector": "details.faq-item[data-cat=\"judge\"]:has(summary:has-text(\"リスナーはどうやって応援できますか？\")):has(.faq-item__cat:text-is(\"審査\")):has(p:text-is(\"参加者のエントリー（引用リポスト）に、いいねで応援してください。いいね数を得点に換算したオーディエンス得点が、最終順位に加わります。\"))",
+    "desc": "FAQ（審査）に「リスナーはどうやって応援できますか？」とその答え（いいねのみ）がある（R-023-d、R-025-c、D-043）",
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 で FAQ「リスナーはどうやって応援できますか？」の答えをいいねのみに書き換えたため、答えの全文一致の対象を新しい文に差し替えた（質問・カテゴリ・全文一致の条件はそのまま。弱めていない）。 旧: {\"page\":\"/faq.html\",\"type\":\"exists\",\"selector\":\"details.faq-item[data-cat=\\\"judge\\\"]:has(summary:has-text(\\\"リスナーはどうやって応援できますか？\\\")):has(.faq-item__cat:text-is(\\\"審査\\\")):has(p:text-is(\\\"参加者のエントリー（引用リポスト）に、いいね・リプライ・リポストで応援してください。その数を得点に換算したオーディエンス得点が、最終順位に加わります。\\\"))\",\"desc\":\"FAQ（審査）に「リスナーはどうやって応援できますか？」とその答えがある（R-023-d）\"}"
   },
   {
     "id": "R23-e1",
     "page": "/entry.html",
     "type": "text",
-    "text": "運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定します。",
-    "desc": "entry 審査: 審査員の合計得点＋オーディエンス得点（引用リポストへのいいね・リプライ・リポスト数を得点換算）の合算で順位決定（R-023-e、D-041）"
+    "text": "運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね数を得点換算）を合算して順位を決定します。",
+    "desc": "entry 審査: 審査員の合計得点＋オーディエンス得点（引用リポストへのいいね数を得点換算）の合算で順位決定（R-023-e、D-041）",
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 でオーディエンス得点を「エントリー時の引用リポストについたいいね数」のみにし（リプライ・リポストを外す）、合算の文を書き換えたため、同じ文の全文一致の対象を新しい文に差し替えた（全文一致のまま。弱めていない）。 旧: {\"page\":\"/entry.html\",\"type\":\"text\",\"text\":\"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定します。\",\"desc\":\"entry 審査: 審査員の合計得点＋オーディエンス得点（引用リポストへのいいね・リプライ・リポスト数を得点換算）の合算で順位決定（R-023-e、D-041）\"}"
   },
   {
     "id": "R23-e2",
     "page": "/faq.html",
     "type": "exists",
-    "selector": "details.faq-item[data-cat=\"judge\"]:has(summary:has-text(\"順位はどうやって決まりますか？\")):has(p:text-is(\"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定します。\"))",
-    "desc": "FAQ「順位はどうやって決まりますか？」がオーディエンス得点の説明つきの文（R-023-e）"
+    "selector": "details.faq-item[data-cat=\"judge\"]:has(summary:has-text(\"順位はどうやって決まりますか？\")):has(p:text-is(\"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね数を得点換算）を合算して順位を決定します。\"))",
+    "desc": "FAQ「順位はどうやって決まりますか？」がオーディエンス得点の説明つきの文（R-023-e）",
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 でオーディエンス得点を「エントリー時の引用リポストについたいいね数」のみにし（リプライ・リポストを外す）、合算の文を書き換えたため、同じ文の全文一致の対象を新しい文に差し替えた（全文一致のまま。弱めていない）。 旧: {\"page\":\"/faq.html\",\"type\":\"exists\",\"selector\":\"details.faq-item[data-cat=\\\"judge\\\"]:has(summary:has-text(\\\"順位はどうやって決まりますか？\\\")):has(p:text-is(\\\"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定します。\\\"))\",\"desc\":\"FAQ「順位はどうやって決まりますか？」がオーディエンス得点の説明つきの文（R-023-e）\"}"
   },
   {
     "id": "R23-e3",
     "page": "/",
     "type": "eval",
     "selector": "#point .flow__step--final",
-    "fn": "s => { const who = s.querySelector('.flow__step-who').textContent.trim(); const txt = s.querySelector('.flow__step-text').textContent.trim(); const ok = who === '審査員得点＋オーディエンス得点' && txt === \"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定。\"; return { ok, detail: who + ' / ' + txt }; }",
-    "desc": "index POINT「審査の流れ」の順位決定が「審査員得点＋オーディエンス得点」と entry・FAQ と同じ意味の合算文（R-023-e）"
+    "fn": "s => { const who = s.querySelector('.flow__step-who').textContent.trim(); const txt = s.querySelector('.flow__step-text').textContent.trim(); const ok = who === '審査員得点＋オーディエンス得点' && txt === \"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね数を得点換算）を合算して順位を決定。\"; return { ok, detail: who + ' / ' + txt }; }",
+    "desc": "index POINT「審査の流れ」の順位決定が「審査員得点＋オーディエンス得点」と entry・FAQ と同じ意味の合算文（R-023-e）",
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 でオーディエンス得点を「エントリー時の引用リポストについたいいね数」のみにし（リプライ・リポストを外す）、合算の文を書き換えたため、同じ文の全文一致の対象を新しい文に差し替えた（全文一致のまま。弱めていない）。 旧: {\"page\":\"/\",\"type\":\"eval\",\"selector\":\"#point .flow__step--final\",\"fn\":\"s => { const who = s.querySelector('.flow__step-who').textContent.trim(); const txt = s.querySelector('.flow__step-text').textContent.trim(); const ok = who === '審査員得点＋オーディエンス得点' && txt === \\\"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね・リプライ・リポスト数を得点換算）を合算して順位を決定。\\\"; return { ok, detail: who + ' / ' + txt }; }\",\"desc\":\"index POINT「審査の流れ」の順位決定が「審査員得点＋オーディエンス得点」と entry・FAQ と同じ意味の合算文（R-023-e）\"}"
   },
   {
     "id": "R23-f1",
@@ -2395,16 +2402,19 @@
   {
     "id": "R23-q1",
     "page": "/entry.html",
-    "type": "exists",
-    "selector": "#period [data-tbd=\"Q-006\"]:text-is(\"決まり次第お知らせ\")",
-    "desc": "entry: 締切時刻は未定（Q-006）のまま（R-023、D-041）"
+    "type": "eval",
+    "selector": "#period > dd",
+    "desc": "entry 期間欄: 締切時刻は「締切時刻：2027.1.1(金) 23:59:59」（data-tbd・.tbd なし）（R-025-b、D-043）",
+    "fn": "d => { const p = [...d.querySelectorAll('p')].find(e => e.textContent.includes('締切時刻')); const t = p ? p.textContent.trim() : ''; const ok = t === '締切時刻：2027.1.1(金) 23:59:59' && !p.querySelector('[data-tbd], .tbd') && !p.hasAttribute('data-tbd'); return { ok, detail: t }; }",
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 で締切時刻が 2027.1.1(金) 23:59:59 に確定し Q-006 から外れたため、「未定のまま」の確認を「確定の締切時刻が data-tbd なしで載っている」に差し替えた。 旧: {\"page\":\"/entry.html\",\"type\":\"exists\",\"selector\":\"#period [data-tbd=\\\"Q-006\\\"]:text-is(\\\"決まり次第お知らせ\\\")\",\"desc\":\"entry: 締切時刻は未定（Q-006）のまま（R-023、D-041）\"}"
   },
   {
     "id": "R23-q2",
     "page": "/entry.html",
     "type": "exists",
-    "selector": "#caution li[data-tbd=\"Q-006\"]:text-is(\"締切時刻は公式Xの告知をご確認ください。\")",
-    "desc": "entry 注意事項: 締切時刻の Q-006 注記は残っている（R-023、D-041）"
+    "selector": "#caution li:not([data-tbd]):text-is(\"締切は 2027.1.1(金) 23:59:59 です。\")",
+    "desc": "entry 注意事項: 締切の行は「締切は 2027.1.1(金) 23:59:59 です。」（data-tbd なし）（R-025-b、D-043）",
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 で締切時刻が確定したため、注意事項の Q-006 注記「締切時刻は公式Xの告知をご確認ください。」を「締切は 2027.1.1(金) 23:59:59 です。」に置き換えた。確認の対象を新しい行に差し替えた（完全一致のまま）。 旧: {\"page\":\"/entry.html\",\"type\":\"exists\",\"selector\":\"#caution li[data-tbd=\\\"Q-006\\\"]:text-is(\\\"締切時刻は公式Xの告知をご確認ください。\\\")\",\"desc\":\"entry 注意事項: 締切時刻の Q-006 注記は残っている（R-023、D-041）\"}"
   },
   {
     "id": "R23-q3",
@@ -2416,9 +2426,11 @@
   {
     "id": "R23-q4",
     "page": "/faq.html",
-    "type": "exists",
-    "selector": "details.faq-item:has(summary:has-text(\"エントリー期間はいつですか？\")) p[data-tbd=\"Q-006\"]:text-is(\"締切時刻は公式Xの告知をご確認ください。\")",
-    "desc": "faq: 締切時刻の Q-006 注記は残っている（R-023、D-041）"
+    "type": "eval",
+    "selector": "details.faq-item:has(summary:has-text(\"エントリー期間はいつですか？\"))",
+    "desc": "faq「エントリー期間はいつですか？」の答えは「2026.12.26(土)〜2027.1.1(金) 23:59:59 です。」だけで data-tbd なし（R-025-b、D-043）",
+    "fn": "d => { const ps = [...d.querySelectorAll('.faq-item__a > p')].map(p => p.textContent.trim()); const ok = JSON.stringify(ps) === JSON.stringify(['2026.12.26(土)〜2027.1.1(金) 23:59:59 です。']) && !d.querySelector('[data-tbd]'); return { ok, detail: JSON.stringify(ps) }; }",
+    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 で締切時刻が確定したため、FAQ「エントリー期間はいつですか？」の Q-006 注記を削除し、答えを「2026.12.26(土)〜2027.1.1(金) 23:59:59 です。」にした。確認の対象を新しい答えに差し替えた（完全一致）。 旧: {\"page\":\"/faq.html\",\"type\":\"exists\",\"selector\":\"details.faq-item:has(summary:has-text(\\\"エントリー期間はいつですか？\\\")) p[data-tbd=\\\"Q-006\\\"]:text-is(\\\"締切時刻は公式Xの告知をご確認ください。\\\")\",\"desc\":\"faq: 締切時刻の Q-006 注記は残っている（R-023、D-041）\"}"
   },
   {
     "id": "R23-g1",
@@ -2561,5 +2573,357 @@
     "page": "/",
     "type": "no-errors",
     "desc": "R-024 変更後も index に JS エラー・404 が無い"
+  },
+  {
+    "id": "R25-a1",
+    "page": "/",
+    "type": "eval",
+    "selector": ".free-badge__text",
+    "fn": "p => { const want = \"第1回・第2回とも「フォロワー数・再生数不問」で作品を募集しました。審査で見るのは、歌そのものです。\"; const br = p.querySelector('br'); const prev = br && br.previousSibling; const next = br && br.nextSibling; const okText = p.textContent.trim() === want && p.querySelectorAll('br').length === 1 && prev && prev.nodeType === 3 && prev.textContent.trim().endsWith('作品を募集しました。') && next && next.nodeType === 3 && next.textContent.trim() === '審査で見るのは、歌そのものです。'; let okPos = false, det = ''; if (okText) { const first = document.createRange(); const t0 = [...p.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); const s0 = t0.textContent.search(/\\S/); first.setStart(t0, s0); first.setEnd(t0, s0 + 1); const r1 = first.getBoundingClientRect(); const s1 = next.textContent.search(/\\S/); const sec = document.createRange(); sec.setStart(next, s1); sec.setEnd(next, s1 + 1); const r2 = sec.getBoundingClientRect(); const end = document.createRange(); const e0 = prev.textContent.lastIndexOf('。'); end.setStart(prev, e0); end.setEnd(prev, e0 + 1); const r0 = end.getBoundingClientRect(); okPos = Math.abs(r2.left - r1.left) < 2 && r2.top > r0.top + 4; det = `1字目left=${r1.left.toFixed(1)} 「審」left=${r2.left.toFixed(1)} top=${r2.top.toFixed(1)} 前の「。」top=${r0.top.toFixed(1)}`; } return { ok: okText && okPos, detail: (okText ? '' : '文言/br不一致: ' + p.innerHTML.trim() + ' ') + det }; }",
+    "desc": "index ABOUT「不問」枠: 説明文は文言そのままで「…作品を募集しました。」の後に <br> が1つあり、「審査で見るのは、歌そのものです。」が新しい行の行頭（1字目と同じ左端・前の「。」より下）から始まる（R-025-a）"
+  },
+  {
+    "id": "R25-b1",
+    "page": "/",
+    "type": "eval",
+    "selector": ".timeline > .tl-item:first-child",
+    "fn": "li => { const title = li.querySelector('.tl-item__title').textContent.trim(); const m = li.querySelector('.tl-item__meta'); const t = m ? m.textContent.trim() : ''; const ok = title === 'エントリー募集' && t === '締切時刻：2027.1.1(金) 23:59:59' && !m.querySelector('[data-tbd], .tbd') && !m.hasAttribute('data-tbd'); return { ok, detail: title + ' / ' + t + ' / ' + (m ? m.innerHTML : '') }; }",
+    "desc": "index スケジュール「エントリー募集」の締切時刻は「締切時刻：2027.1.1(金) 23:59:59」で、点線バッジ（.tbd）・data-tbd なし（R-025-b、D-043）"
+  },
+  {
+    "id": "R25-b2",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": "#period > dd",
+    "fn": "d => { const p = [...d.querySelectorAll('p')].find(e => e.textContent.includes('締切時刻')); const t = p ? p.textContent.trim() : ''; const ok = t === '締切時刻：2027.1.1(金) 23:59:59' && !p.querySelector('[data-tbd], .tbd') && !p.hasAttribute('data-tbd'); return { ok, detail: t }; }",
+    "desc": "entry 期間欄の締切時刻は「締切時刻：2027.1.1(金) 23:59:59」で .tbd・data-tbd なし（R-025-b、D-043）"
+  },
+  {
+    "id": "R25-b3",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": "#caution ul",
+    "fn": "u => { const li = [...u.querySelectorAll('li')].map(l => l.textContent.trim()); const ok = li[0] === '締切は 2027.1.1(金) 23:59:59 です。' && !u.querySelector('li[data-tbd]') && li.includes('最新情報・変更のお知らせは、公式Xで行います。'); return { ok, detail: JSON.stringify(li) }; }",
+    "desc": "entry 注意事項: 1行目が「締切は 2027.1.1(金) 23:59:59 です。」、data-tbd の行なし、「最新情報・変更のお知らせは…」は残る（R-025-b、D-043）"
+  },
+  {
+    "id": "R25-b4",
+    "page": "/faq.html",
+    "type": "eval",
+    "selector": "details.faq-item:has(summary:has-text(\"エントリー期間はいつですか？\"))",
+    "desc": "faq「エントリー期間はいつですか？」の答えは「2026.12.26(土)〜2027.1.1(金) 23:59:59 です。」で data-tbd なし（R-025-b、D-043）",
+    "fn": "d => { const ps = [...d.querySelectorAll('.faq-item__a > p')].map(p => p.textContent.replace(/\\s+/g, ' ').trim()); const ok = d.dataset.cat === 'entry' && JSON.stringify(ps) === JSON.stringify(['2026.12.26(土)〜2027.1.1(金) 23:59:59 です。']) && !d.querySelector('[data-tbd], .tbd') && d.querySelector('.faq-item__a strong').textContent.trim() === '2026.12.26(土)〜2027.1.1(金) 23:59:59'; return { ok, detail: d.dataset.cat + ' ' + JSON.stringify(ps) }; }"
+  },
+  {
+    "id": "R25-b5i",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "fn": "b => { const bad = []; document.querySelectorAll('[data-tbd]').forEach(e => { const host = e.closest('p, li, dd, td') || e; if (host.textContent.includes('締切')) bad.push('data-tbd: ' + host.textContent.trim()); }); document.querySelectorAll('.tbd').forEach(e => bad.push('.tbd: ' + e.textContent.trim())); const blocks = [...b.querySelectorAll('p, li, dd, td, th, h3, summary')].filter(e => !e.querySelector('p, li, dd, td')).map(e => e.textContent.replace(/\\s+/g, ' ').trim()); blocks.filter(l => /締切|期間/.test(l) || l.includes('2027.1.1')).forEach(l => { if (/決まり次第|ご確認ください|未定|近日/.test(l)) bad.push('行: ' + l); }); blocks.filter(l => l.includes('締切')).forEach(l => { if (!l.includes('23:59:59')) bad.push('時刻なし: ' + l); }); const has = b.textContent.includes('2027.1.1(金) 23:59:59'); return { ok: bad.length === 0 && has, detail: `23:59:59表記=${has} ` + bad.join(' | ') }; }",
+    "desc": "/: 「2027.1.1(金) 23:59:59」が載っていて（閉じた FAQ の中も含む）、「締切」を含む段落はすべて 23:59:59 を含み、締切・期間の段落に「決まり次第」「ご確認ください」等の未定表現が無く、締切についての data-tbd・.tbd バッジが0件（R-025-b、D-043）"
+  },
+  {
+    "id": "R25-b5e",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": "body",
+    "fn": "b => { const bad = []; document.querySelectorAll('[data-tbd]').forEach(e => { const host = e.closest('p, li, dd, td') || e; if (host.textContent.includes('締切')) bad.push('data-tbd: ' + host.textContent.trim()); }); document.querySelectorAll('.tbd').forEach(e => bad.push('.tbd: ' + e.textContent.trim())); const blocks = [...b.querySelectorAll('p, li, dd, td, th, h3, summary')].filter(e => !e.querySelector('p, li, dd, td')).map(e => e.textContent.replace(/\\s+/g, ' ').trim()); blocks.filter(l => /締切|期間/.test(l) || l.includes('2027.1.1')).forEach(l => { if (/決まり次第|ご確認ください|未定|近日/.test(l)) bad.push('行: ' + l); }); blocks.filter(l => l.includes('締切')).forEach(l => { if (!l.includes('23:59:59')) bad.push('時刻なし: ' + l); }); const has = b.textContent.includes('2027.1.1(金) 23:59:59'); return { ok: bad.length === 0 && has, detail: `23:59:59表記=${has} ` + bad.join(' | ') }; }",
+    "desc": "/entry.html: 「2027.1.1(金) 23:59:59」が載っていて（閉じた FAQ の中も含む）、「締切」を含む段落はすべて 23:59:59 を含み、締切・期間の段落に「決まり次第」「ご確認ください」等の未定表現が無く、締切についての data-tbd・.tbd バッジが0件（R-025-b、D-043）"
+  },
+  {
+    "id": "R25-b5f",
+    "page": "/faq.html",
+    "type": "eval",
+    "selector": "body",
+    "fn": "b => { const bad = []; document.querySelectorAll('[data-tbd]').forEach(e => { const host = e.closest('p, li, dd, td') || e; if (host.textContent.includes('締切')) bad.push('data-tbd: ' + host.textContent.trim()); }); document.querySelectorAll('.tbd').forEach(e => bad.push('.tbd: ' + e.textContent.trim())); const blocks = [...b.querySelectorAll('p, li, dd, td, th, h3, summary')].filter(e => !e.querySelector('p, li, dd, td')).map(e => e.textContent.replace(/\\s+/g, ' ').trim()); blocks.filter(l => /締切|期間/.test(l) || l.includes('2027.1.1')).forEach(l => { if (/決まり次第|ご確認ください|未定|近日/.test(l)) bad.push('行: ' + l); }); blocks.filter(l => l.includes('締切')).forEach(l => { if (!l.includes('23:59:59')) bad.push('時刻なし: ' + l); }); const has = b.textContent.includes('2027.1.1(金) 23:59:59'); return { ok: bad.length === 0 && has, detail: `23:59:59表記=${has} ` + bad.join(' | ') }; }",
+    "desc": "/faq.html: 「2027.1.1(金) 23:59:59」が載っていて（閉じた FAQ の中も含む）、「締切」を含む段落はすべて 23:59:59 を含み、締切・期間の段落に「決まり次第」「ご確認ください」等の未定表現が無く、締切についての data-tbd・.tbd バッジが0件（R-025-b、D-043）"
+  },
+  {
+    "id": "R25-b6",
+    "page": "/",
+    "type": "exists",
+    "selector": "[data-tbd=\"Q-006\"]:has-text(\"公式ハッシュタグは、決まり次第、公式Xでお知らせします。\")",
+    "desc": "index: 締切時刻以外の Q-006（ハッシュタグ）は未定のまま残っている（R-025-b、D-043）"
+  },
+  {
+    "id": "R25-b7",
+    "page": "/entry.html",
+    "type": "exists",
+    "selector": "#how [data-tbd=\"Q-006\"]:text-is(\"※エントリー告知ポストと応募フォームのURLは、決まり次第、公式Xでお知らせします。\")",
+    "desc": "entry: 締切時刻以外の Q-006（告知ポスト・応募フォームURL）は未定のまま残っている（R-025-b、D-043）"
+  },
+  {
+    "id": "R25-b8",
+    "page": "/faq.html",
+    "type": "exists",
+    "selector": "details.faq-item:has(summary:has-text(\"どうやって応募すればいいですか？\")) p[data-tbd=\"Q-006\"]:has-text(\"応募フォームのURLは、決まり次第、\")",
+    "desc": "faq: 締切時刻以外の Q-006（応募フォームURL）は未定のまま残っている（R-025-b、D-043）"
+  },
+  {
+    "id": "R25-c1i",
+    "page": "/",
+    "type": "not-text",
+    "text": "いいね・リプライ",
+    "desc": "/: 「いいね・リプライ」が0件（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c2i",
+    "page": "/",
+    "type": "not-text",
+    "text": "リプライ・リポスト数",
+    "desc": "/: 「リプライ・リポスト数」が0件（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c3i",
+    "page": "/",
+    "type": "eval",
+    "selector": "html",
+    "fn": "h => { const t = h.innerHTML; const bad = ['リプライ', 'リポストで応援', 'リポスト数'].filter(w => t.includes(w)); return { ok: bad.length === 0, detail: bad.join(', ') }; }",
+    "desc": "/: ソース（meta・非表示部分も含む）に「リプライ」「リポストで応援」「リポスト数」が0件（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c1e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "いいね・リプライ",
+    "desc": "/entry.html: 「いいね・リプライ」が0件（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c2e",
+    "page": "/entry.html",
+    "type": "not-text",
+    "text": "リプライ・リポスト数",
+    "desc": "/entry.html: 「リプライ・リポスト数」が0件（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c3e",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": "html",
+    "fn": "h => { const t = h.innerHTML; const bad = ['リプライ', 'リポストで応援', 'リポスト数'].filter(w => t.includes(w)); return { ok: bad.length === 0, detail: bad.join(', ') }; }",
+    "desc": "/entry.html: ソース（meta・非表示部分も含む）に「リプライ」「リポストで応援」「リポスト数」が0件（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c1f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "いいね・リプライ",
+    "desc": "/faq.html: 「いいね・リプライ」が0件（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c2f",
+    "page": "/faq.html",
+    "type": "not-text",
+    "text": "リプライ・リポスト数",
+    "desc": "/faq.html: 「リプライ・リポスト数」が0件（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c3f",
+    "page": "/faq.html",
+    "type": "eval",
+    "selector": "html",
+    "fn": "h => { const t = h.innerHTML; const bad = ['リプライ', 'リポストで応援', 'リポスト数'].filter(w => t.includes(w)); return { ok: bad.length === 0, detail: bad.join(', ') }; }",
+    "desc": "/faq.html: ソース（meta・非表示部分も含む）に「リプライ」「リポストで応援」「リポスト数」が0件（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c4",
+    "page": "/",
+    "type": "eval",
+    "selector": "#point .flow__step--final",
+    "fn": "s => { const t = s.querySelector('.flow__step-text').textContent.trim(); return { ok: t === \"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね数を得点換算）を合算して順位を決定。\", detail: t }; }",
+    "desc": "index 審査の流れ: 順位決定の文がいいね数のみの合算文と完全一致（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c5",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> .guide__label:text-is(\"審査\")) > dd",
+    "fn": "d => { const t = [...d.querySelectorAll('p')].map(p => p.textContent.trim()).find(x => x.includes('オーディエンス得点')) || ''; const want = '評価項目は「技術力」「個性」「選曲」「表現力」「変態性」の5つ。' + \"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね数を得点換算）を合算して順位を決定します。\"; return { ok: t === want, detail: t }; }",
+    "desc": "entry 審査: 合算の段落がいいね数のみの文と完全一致（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c6",
+    "page": "/faq.html",
+    "type": "exists",
+    "selector": "details.faq-item[data-cat=\"judge\"]:has(summary:has-text(\"順位はどうやって決まりますか？\")):has(.faq-item__a > p:text-is(\"運営を含む審査員の合計得点と、オーディエンス得点（エントリー時の引用リポストについたいいね数を得点換算）を合算して順位を決定します。\"))",
+    "desc": "faq 順位: 答えがいいね数のみの合算文と完全一致（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-c7",
+    "page": "/faq.html",
+    "type": "eval",
+    "selector": "details.faq-item:has(summary:has-text(\"リスナーはどうやって応援できますか？\"))",
+    "fn": "d => { const ps = [...d.querySelectorAll('.faq-item__a > p')].map(p => p.textContent.trim()); return { ok: JSON.stringify(ps) === JSON.stringify(['参加者のエントリー（引用リポスト）に、いいねで応援してください。いいね数を得点に換算したオーディエンス得点が、最終順位に加わります。']), detail: JSON.stringify(ps) }; }",
+    "desc": "faq 応援: 答えは「参加者のエントリー（引用リポスト）に、いいねで応援してください。いいね数を得点に換算したオーディエンス得点が、最終順位に加わります。」の1段落だけ（R-025-c、D-043）"
+  },
+  {
+    "id": "R25-d1",
+    "page": "/",
+    "type": "not-text",
+    "text": "Kawausoko",
+    "desc": "index: 表示テキストに「Kawausoko」が0件（R-025-d、D-043）"
+  },
+  {
+    "id": "R25-d2",
+    "page": "/",
+    "type": "not-exists",
+    "selector": "[alt*=\"Kawausoko\" i], [aria-label*=\"Kawausoko\" i], [title*=\"Kawausoko\" i]",
+    "viewports": [
+      "pc"
+    ],
+    "desc": "index: alt・aria-label・title に「Kawausoko」が0件（R-025-d、D-043）"
+  },
+  {
+    "id": "R25-d3",
+    "page": "/",
+    "type": "eval",
+    "selector": "#judges-list > li.judge-card:nth-child(3)",
+    "fn": "c => { const h = c.querySelector('h3.judge-card__name').textContent.trim(); const alt = c.querySelector('img.judge-card__icon').getAttribute('alt'); const links = [...c.querySelectorAll('.judge-card__links a')].map(a => a.getAttribute('href')); const ok = h === 'かわうそ子' && alt === 'かわうそ子' && JSON.stringify(links) === JSON.stringify(['https://x.com/nameiskawausoko', 'https://www.youtube.com/@kawausoko-utauyo', 'https://kawausoko.com/']); return { ok, detail: h + ' / alt=' + alt + ' / ' + links.join(' ') }; }",
+    "desc": "かわうそ子のカード: 見出し・img alt とも「かわうそ子」、リンク（ハンドル・URL）は変わっていない（R-025-d、D-043）"
+  },
+  {
+    "id": "R25-d4i",
+    "page": "/",
+    "type": "eval",
+    "selector": "html",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "h => { const t = h.innerHTML; return { ok: !t.includes('Kawausoko') && !t.includes('（Kawausoko）'), detail: '' }; }",
+    "desc": "/: ソースに「Kawausoko」（大文字K）が0件（R-025-d、D-043）"
+  },
+  {
+    "id": "R25-d4e",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": "html",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "h => { const t = h.innerHTML; return { ok: !t.includes('Kawausoko') && !t.includes('（Kawausoko）'), detail: '' }; }",
+    "desc": "/entry.html: ソースに「Kawausoko」（大文字K）が0件（R-025-d、D-043）"
+  },
+  {
+    "id": "R25-d4f",
+    "page": "/faq.html",
+    "type": "eval",
+    "selector": "html",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "h => { const t = h.innerHTML; return { ok: !t.includes('Kawausoko') && !t.includes('（Kawausoko）'), detail: '' }; }",
+    "desc": "/faq.html: ソースに「Kawausoko」（大文字K）が0件（R-025-d、D-043）"
+  },
+  {
+    "id": "R25-e1i",
+    "page": "/",
+    "type": "eval",
+    "selector": "html",
+    "fn": "h => ({ ok: !h.innerHTML.includes('サンテレビ'), detail: '' })",
+    "desc": "/: 「サンテレビ」が0件（ソース含む）（R-025-e、D-043）"
+  },
+  {
+    "id": "R25-e1e",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": "html",
+    "fn": "h => ({ ok: !h.innerHTML.includes('サンテレビ'), detail: '' })",
+    "desc": "/entry.html: 「サンテレビ」が0件（ソース含む）（R-025-e、D-043）"
+  },
+  {
+    "id": "R25-e1f",
+    "page": "/faq.html",
+    "type": "eval",
+    "selector": "html",
+    "fn": "h => ({ ok: !h.innerHTML.includes('サンテレビ'), detail: '' })",
+    "desc": "/faq.html: 「サンテレビ」が0件（ソース含む）（R-025-e、D-043）"
+  },
+  {
+    "id": "R25-e2",
+    "page": "/",
+    "type": "not-exists",
+    "selector": "#judges .judge-card--org ul.judge-card__ach, #judges .judge-card--org [aria-label=\"主な実績\"]",
+    "desc": "主催 笹かにかまのカードに実績リスト（ul.judge-card__ach／aria-label=主な実績）が無い（R-025-e、D-043）"
+  },
+  {
+    "id": "R25-e3",
+    "page": "/",
+    "type": "eval",
+    "selector": "#judges .judge-card--org",
+    "fn": "c => { const role = c.querySelector('.judge-card__role').textContent.trim(); const name = c.querySelector('.judge-card__name').textContent.trim(); const kids = [...c.children].map(e => e.className); const ok = role === '主催／歌い手（結果発表配信 メインMC）' && name === '笹かにかま' && JSON.stringify(kids) === JSON.stringify(['judge-card__head', 'judge-card__bio', 'judge-card__links']); return { ok, detail: role + ' / ' + name + ' / ' + kids.join(',') }; }",
+    "desc": "主催カード: 肩書き「主催／歌い手（結果発表配信 メインMC）」・名前はそのままで、構成は head → 紹介文 → リンク（実績なし）（R-025-e/f、D-043）"
+  },
+  {
+    "id": "R25-e4",
+    "page": "/",
+    "type": "eval",
+    "selector": "#judges .judge-card--org",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async c => { const md = await (await fetch('_project/source/judges/_formatted.md', { cache: 'no-store' })).text(); const sec = md.split(/^## /m).find(s => s.startsWith('主催')) || ''; const ok = sec.includes('- 名前: 笹かにかま') && !sec.includes('主な実績') && !sec.includes('サンテレビ'); return { ok, detail: sec.slice(0, 200) }; }",
+    "desc": "_formatted.md の主催セクションにも主な実績・サンテレビが無い（index と一致）（R-025-e、D-043）"
+  },
+  {
+    "id": "R25-f1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#judges .judge-card--org",
+    "fn": "c => { const ps = [...c.querySelectorAll('.judge-card__bio')]; const p = ps[0]; const ok = ps.length === 1 && p.textContent === \"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、頑張って生きている。えらすぎる。\" && p.children.length === 0; return { ok, detail: ps.length + '段落 / ' + (p ? p.innerHTML : '') }; }",
+    "desc": "主催 笹かにかまの紹介文が指定の文と完全一致（1段落・改行や子要素なし）（R-025-f、D-043）"
+  },
+  {
+    "id": "R25-f2",
+    "page": "/",
+    "type": "not-text",
+    "text": "歌魂GPを第1回から主催し",
+    "desc": "index: 旧紹介文「歌魂GPを第1回から主催し、…」が0件（R-025-f、D-043）"
+  },
+  {
+    "id": "R25-m1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#judges",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async j => { const md = await (await fetch('_project/source/judges/_formatted.md', { cache: 'no-store' })).text(); const secs = md.split(/^## /m); const get = (sec, k) => { const m = sec.match(new RegExp('^- ' + k + ': (.*)$', 'm')); return m ? m[1].trim() : null; }; const org = secs.find(s => s.startsWith('主催')) || ''; const kw = secs.find(s => s.startsWith('3. かわうそ子')) || ''; const card = j.querySelector('.judge-card--org'); const k3 = j.querySelector('#judges-list > li.judge-card:nth-child(3)'); const pairs = [[get(org, '紹介文'), card.querySelector('.judge-card__bio').textContent.trim()], [get(org, '名前'), card.querySelector('.judge-card__name').textContent.trim()], [get(org, '肩書き'), card.querySelector('.judge-card__role').textContent.trim()], [get(kw, '名前'), k3.querySelector('.judge-card__name').textContent.trim()], [get(kw, '名前'), k3.querySelector('img').getAttribute('alt')]]; const bad = pairs.filter(([a, b]) => a !== b); return { ok: bad.length === 0, detail: JSON.stringify(bad) }; }",
+    "desc": "_formatted.md と index が一字一句一致: 主催の紹介文・名前・肩書き、かわうそ子の名前（見出し・alt）（R-025-d/f、D-043）"
+  },
+  {
+    "id": "R25-h1i",
+    "page": "/",
+    "type": "no-hscroll",
+    "desc": "R-025 変更後も / に横スクロールが出ない（PC 1280／SP 390）"
+  },
+  {
+    "id": "R25-h2i",
+    "page": "/",
+    "type": "no-errors",
+    "desc": "R-025 変更後も / に JS エラー・404 が無い"
+  },
+  {
+    "id": "R25-h1e",
+    "page": "/entry.html",
+    "type": "no-hscroll",
+    "desc": "R-025 変更後も /entry.html に横スクロールが出ない（PC 1280／SP 390）"
+  },
+  {
+    "id": "R25-h2e",
+    "page": "/entry.html",
+    "type": "no-errors",
+    "desc": "R-025 変更後も /entry.html に JS エラー・404 が無い"
+  },
+  {
+    "id": "R25-h1f",
+    "page": "/faq.html",
+    "type": "no-hscroll",
+    "desc": "R-025 変更後も /faq.html に横スクロールが出ない（PC 1280／SP 390）"
+  },
+  {
+    "id": "R25-h2f",
+    "page": "/faq.html",
+    "type": "no-errors",
+    "desc": "R-025 変更後も /faq.html に JS エラー・404 が無い"
   }
 ]
