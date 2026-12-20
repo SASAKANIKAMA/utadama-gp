@@ -1571,6 +1571,19 @@ button { font: inherit; color: inherit; }
 }
 .share__text { font-size: 15px; font-weight: 700; line-height: 1.9; }
 .share__note { margin-top: 8px; }
+/* 公式ハッシュタグ（R-026-c、D-044）: 2つのタグをチップ風に */
+.share__tags { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--muted); line-height: 2.2; }
+.share__tag {
+  display: inline-block;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 179, 187, .45);
+  background: rgba(255, 59, 92, .12);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: nowrap;
+}
 .btn--x {
   background: #fff;
   color: #0b0507;
@@ -2184,10 +2197,14 @@ button { font: inherit; color: inherit; }
 }
 .prize-row .prize__name { font-weight: 900; }
 .prize-row .prize__text { font-size: 14px; font-weight: 700; }
+/* 審査員賞の内容文（R-026-b）: 句（.phrase-unit）の途中では折り返さず、句の境目でだけ折り返す。
+   句がカードより広い時だけ句の中で折り返す（はみ出し防止の保険） */
+.phrase-unit { display: inline-block; max-width: 100%; }
 .prize-row--gp { border-color: rgba(254, 188, 92, .6); }
 .prize-row--gp .prize__name { color: #fff0d6; }
 .prize-row--gp .prize__text { color: var(--accent); }
-@media (min-width: 640px) {
+/* R-026-b: 3列は句（最長「あなたのメロディを形にする、」）がカード内に1行で収まる幅から。640〜767px は SP と同じ横並びカード */
+@media (min-width: 768px) {
   .prizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .prize--gp { grid-column: 1 / -1; }
   .prize--judge { flex-direction: column; }

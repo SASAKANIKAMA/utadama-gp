@@ -335,16 +335,23 @@
   {
     "id": "V2-01",
     "page": "/",
-    "type": "not-text",
-    "text": "#歌魂GP",
-    "desc": "F-2 第3回ハッシュタグを確定扱いしない（verify-v2）"
+    "type": "eval",
+    "selector": "body",
+    "fn": "b => { const t = b.innerText; const tags = t.match(/#[^\\s#]+/g) || []; const ok = JSON.stringify(tags) === JSON.stringify(['#歌魂GP', '#歌魂GP2027']); return { ok, detail: JSON.stringify(tags) }; }",
+    "desc": "index: 表示上のハッシュタグは公式の #歌魂GP #歌魂GP2027 の2つだけ（未確定・別名のタグを載せない）（verify-v2 F-2 → R-026-c、D-044）",
+    "note": "対象差し替え（2026-12-20、R-026 / D-044 による仕様変更）。D-044 で公式ハッシュタグが確定し掲載することになったため、「#歌魂GP を載せない」から「載っているタグは公式の2つだけ」に差し替えた（確定前の独自タグ掲載を防ぐ趣旨は維持）。 旧: {\"page\": \"/\", \"type\": \"not-text\", \"text\": \"#歌魂GP\", \"desc\": \"F-2 第3回ハッシュタグを確定扱いしない（verify-v2）\"}"
   },
   {
     "id": "V2-02",
     "page": "/",
-    "type": "exists",
-    "selector": "a#share-x:not([href*='%23'])",
-    "desc": "F-2 X共有文にハッシュタグ(%23)を入れない（verify-v2）"
+    "type": "eval",
+    "selector": "#share-x",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "a => { const u = new URL(a.href); const text = u.searchParams.get('text') || ''; const tags = u.searchParams.get('hashtags'); const ok = !text.includes('#') && tags === '歌魂GP,歌魂GP2027'; return { ok, detail: 'text=' + JSON.stringify(text) + ' hashtags=' + JSON.stringify(tags) }; }",
+    "desc": "X共有: ハッシュタグは text に直書きせず hashtags パラメータで公式の2つ（歌魂GP,歌魂GP2027）だけを付ける（verify-v2 F-2 → R-026-c、D-044）",
+    "note": "対象差し替え（2026-12-20、R-026 / D-044 による仕様変更）。D-044 でシェアボタンの投稿に公式ハッシュタグを付けることになったため、「href に %23 を入れない」から「text に # を入れず、hashtags=歌魂GP,歌魂GP2027 だけ」に差し替えた。 旧: {\"page\": \"/\", \"type\": \"exists\", \"selector\": \"a#share-x:not([href*='%23'])\", \"desc\": \"F-2 X共有文にハッシュタグ(%23)を入れない（verify-v2）\"}"
   },
   {
     "id": "V2-03",
@@ -1199,9 +1206,9 @@
     "id": "R11-v8",
     "page": "/",
     "type": "text",
-    "text": "楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、頑張って生きている。えらすぎる。",
-    "desc": "笹かにかま の紹介文が _formatted.md と一字一句一致（verify-r011。文言は R-025-f / D-043）",
-    "note": "対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 で笹かにかまの紹介文をユーザー指定の文に差し替え、_formatted.md も同じ文にしたため、一字一句一致の対象を新しい文に差し替えた（全文一致のまま）。 旧: {\"page\":\"/\",\"type\":\"text\",\"text\":\"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。歌魂GPを第1回から主催し、結果発表配信のメインMCも務める。\",\"desc\":\"笹かにかま の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）\"}"
+    "text": "楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、一生懸命生きている。えらすぎる。",
+    "desc": "笹かにかま の紹介文が _formatted.md と一字一句一致（verify-r011。文言は R-025-f / D-043、R-026-a / D-044）",
+    "note": "対象差し替え（2026-12-20、R-026 / D-044 による仕様変更）。D-044 で紹介文の3文目が「日々、一生懸命生きている。」に変わり _formatted.md も同じにしたため、完全一致の対象を新しい文に差し替えた（全文一致のまま）。 旧: {\"page\": \"/\", \"type\": \"text\", \"text\": \"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、頑張って生きている。えらすぎる。\", \"desc\": \"笹かにかま の紹介文が _formatted.md と一字一句一致（verify-r011。文言は R-025-f / D-043）\"}。それ以前の note: 対象差し替え（2026-12-19、R-025 / D-043 による仕様変更）。D-043 で笹かにかまの紹介文をユーザー指定の文に差し替え、_formatted.md も同じ文にしたため、一字一句一致の対象を新しい文に差し替えた（全文一致のまま）。 旧: {\"page\":\"/\",\"type\":\"text\",\"text\":\"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。歌魂GPを第1回から主催し、結果発表配信のメインMCも務める。\",\"desc\":\"笹かにかま の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）\"}"
   },
   {
     "id": "R12-3x-i",
@@ -1634,25 +1641,25 @@
     "id": "R16-a9",
     "page": "/",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261214a\"]",
-    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021、D-019）",
-    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-021 で CSS（「後ほど更新」用の .prize__text--tbd を削除）を変更したため D-019 に従い現行値 20261214a に差し替えた。旧: href=\"assets/style.css?v=20261213f\"。それ以前の note: 対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261220a\"]",
+    "desc": "CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021→R-026、D-019）",
+    "note": "対象差し替え（2026-12-20、R-026 / D-044 による仕様変更）。R-026-b で CSS（審査員賞の句の折り返し・3列の開始幅・ハッシュタグのチップ）を変更したため D-019 に従い現行値 20261220a に差し替えた。 旧: {\"page\": \"/\", \"type\": \"exists\", \"selector\": \"link[rel=stylesheet][href=\\\"assets/style.css?v=20261214a\\\"]\", \"desc\": \"CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021、D-019）\"}。それ以前の note: 対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-021 で CSS（「後ほど更新」用の .prize__text--tbd を削除）を変更したため D-019 に従い現行値 20261214a に差し替えた。旧: href=\"assets/style.css?v=20261213f\"。それ以前の note: 対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9e",
     "page": "/entry.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261214a\"]",
-    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021、D-019）",
-    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-021 で CSS（「後ほど更新」用の .prize__text--tbd を削除）を変更したため D-019 に従い現行値 20261214a に差し替えた。旧: href=\"assets/style.css?v=20261213f\"。それ以前の note: 対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261220a\"]",
+    "desc": "/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021→R-026、D-019）",
+    "note": "対象差し替え（2026-12-20、R-026 / D-044 による仕様変更）。R-026-b で CSS（審査員賞の句の折り返し・3列の開始幅・ハッシュタグのチップ）を変更したため D-019 に従い現行値 20261220a に差し替えた。 旧: {\"page\": \"/entry.html\", \"type\": \"exists\", \"selector\": \"link[rel=stylesheet][href=\\\"assets/style.css?v=20261214a\\\"]\", \"desc\": \"/entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021、D-019）\"}。それ以前の note: 対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-021 で CSS（「後ほど更新」用の .prize__text--tbd を削除）を変更したため D-019 に従い現行値 20261214a に差し替えた。旧: href=\"assets/style.css?v=20261213f\"。それ以前の note: 対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R16-a9f",
     "page": "/faq.html",
     "type": "exists",
-    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261214a\"]",
-    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021、D-019）",
-    "note": "対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-021 で CSS（「後ほど更新」用の .prize__text--tbd を削除）を変更したため D-019 に従い現行値 20261214a に差し替えた。旧: href=\"assets/style.css?v=20261213f\"。それ以前の note: 対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
+    "selector": "link[rel=stylesheet][href=\"assets/style.css?v=20261220a\"]",
+    "desc": "/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021→R-026、D-019）",
+    "note": "対象差し替え（2026-12-20、R-026 / D-044 による仕様変更）。R-026-b で CSS（審査員賞の句の折り返し・3列の開始幅・ハッシュタグのチップ）を変更したため D-019 に従い現行値 20261220a に差し替えた。 旧: {\"page\": \"/faq.html\", \"type\": \"exists\", \"selector\": \"link[rel=stylesheet][href=\\\"assets/style.css?v=20261214a\\\"]\", \"desc\": \"/faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021、D-019）\"}。それ以前の note: 対象差し替え（2026-12-14、R-021 / D-040 による仕様変更）。R-021 で CSS（「後ほど更新」用の .prize__text--tbd を削除）を変更したため D-019 に従い現行値 20261214a に差し替えた。旧: href=\"assets/style.css?v=20261213f\"。それ以前の note: 対象差し替え（2026-12-13、R-020 / D-039 による仕様変更）。R-020 で CSS（AWARD の賞一覧・entry の賞欄）を追加したため D-019 に従い現行値 20261213f に差し替えた。旧: href=\"assets/style.css?v=20261213e\"。それ以前の note: 対象差し替え（2026-12-13、R-019-a / D-038 による仕様変更）。R-019-a で CSS（RECORDS の数字の列幅・字幅）を変更したため D-019 に従い現行値 20261213e に差し替えた。旧: href=\"assets/style.css?v=20261213d\"。それ以前の note: 対象差し替え（2026-12-13、R-018 / D-037 による仕様変更）。R-018 で CSS を変更したため D-019 に従い現行値 20261213d に差し替えた。旧: href=\"assets/style.css?v=20261213c\"。それ以前の note: 対象差し替え（2026-12-13、R-017-a による仕様変更）。旧: selector link[rel=stylesheet][href=\"assets/style.css?v=20261213b\"]＝R-016-a 時点のキャッシュ値。R-017-a で CSS を変更したため D-019 に従い現行値 20261213c に差し替えた。"
   },
   {
     "id": "R17-a1",
@@ -2419,9 +2426,11 @@
   {
     "id": "R23-q3",
     "page": "/",
-    "type": "exists",
-    "selector": "[data-tbd=\"Q-006\"]:has-text(\"公式ハッシュタグは、決まり次第、公式Xでお知らせします。\")",
-    "desc": "index: ハッシュタグは未定（Q-006）のまま（R-023、D-041）"
+    "type": "eval",
+    "selector": "#share",
+    "fn": "s => { const p = s.querySelector('.share__tags'); const t = p ? p.innerText.trim() : ''; const tbd = s.querySelectorAll('[data-tbd]').length; const left = /決まり次第/.test(s.innerText); return { ok: t === '公式ハッシュタグ：#歌魂GP #歌魂GP2027' && !p.hasAttribute('data-tbd') && tbd === 0 && !left, detail: JSON.stringify(t) + ' data-tbd=' + tbd + ' 決まり次第=' + left }; }",
+    "desc": "index SHARE: 公式ハッシュタグは確定表記「公式ハッシュタグ：#歌魂GP #歌魂GP2027」で、data-tbd・「決まり次第」なし（R-026-c、D-044）",
+    "note": "対象差し替え（2026-12-20、R-026 / D-044 による仕様変更）。D-044 でハッシュタグが確定し Q-006 から外れたため、「ハッシュタグの Q-006 が残っている」確認を、確定表記の完全一致＋data-tbd なしの確認に差し替えた。応募フォームURL等の Q-006 残存は R25-b7 / R25-b8 で引き続き確認。 旧: {\"page\": \"/\", \"type\": \"exists\", \"selector\": \"[data-tbd=\\\"Q-006\\\"]:has-text(\\\"公式ハッシュタグは、決まり次第、公式Xでお知らせします。\\\")\", \"desc\": \"index: ハッシュタグは未定（Q-006）のまま（R-023、D-041）\"}"
   },
   {
     "id": "R23-q4",
@@ -2641,9 +2650,11 @@
   {
     "id": "R25-b6",
     "page": "/",
-    "type": "exists",
-    "selector": "[data-tbd=\"Q-006\"]:has-text(\"公式ハッシュタグは、決まり次第、公式Xでお知らせします。\")",
-    "desc": "index: 締切時刻以外の Q-006（ハッシュタグ）は未定のまま残っている（R-025-b、D-043）"
+    "type": "eval",
+    "selector": "#share",
+    "fn": "s => { const p = s.querySelector('.share__tags'); const t = p ? p.innerText.trim() : ''; const tbd = s.querySelectorAll('[data-tbd]').length; const left = /決まり次第/.test(s.innerText); return { ok: t === '公式ハッシュタグ：#歌魂GP #歌魂GP2027' && !p.hasAttribute('data-tbd') && tbd === 0 && !left, detail: JSON.stringify(t) + ' data-tbd=' + tbd + ' 決まり次第=' + left }; }",
+    "desc": "index SHARE: 公式ハッシュタグは確定表記「公式ハッシュタグ：#歌魂GP #歌魂GP2027」で、data-tbd・「決まり次第」なし（R-026-c、D-044）",
+    "note": "対象差し替え（2026-12-20、R-026 / D-044 による仕様変更）。D-044 でハッシュタグが確定し Q-006 から外れたため、「ハッシュタグの Q-006 が残っている」確認を、確定表記の完全一致＋data-tbd なしの確認に差し替えた。応募フォームURL等の Q-006 残存は R25-b7 / R25-b8 で引き続き確認。 旧: {\"page\": \"/\", \"type\": \"exists\", \"selector\": \"[data-tbd=\\\"Q-006\\\"]:has-text(\\\"公式ハッシュタグは、決まり次第、公式Xでお知らせします。\\\")\", \"desc\": \"index: 締切時刻以外の Q-006（ハッシュタグ）は未定のまま残っている（R-025-b、D-043）\"}"
   },
   {
     "id": "R25-b7",
@@ -2869,8 +2880,9 @@
     "page": "/",
     "type": "eval",
     "selector": "#judges .judge-card--org",
-    "fn": "c => { const ps = [...c.querySelectorAll('.judge-card__bio')]; const p = ps[0]; const ok = ps.length === 1 && p.textContent === \"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、頑張って生きている。えらすぎる。\" && p.children.length === 0; return { ok, detail: ps.length + '段落 / ' + (p ? p.innerHTML : '') }; }",
-    "desc": "主催 笹かにかまの紹介文が指定の文と完全一致（1段落・改行や子要素なし）（R-025-f、D-043）"
+    "fn": "c => { const ps = [...c.querySelectorAll('.judge-card__bio')]; const p = ps[0]; const ok = ps.length === 1 && p.textContent === \"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、一生懸命生きている。えらすぎる。\" && p.children.length === 0; return { ok, detail: ps.length + '段落 / ' + (p ? p.innerHTML : '') }; }",
+    "desc": "主催 笹かにかまの紹介文が指定の文と完全一致（1段落・改行や子要素なし）（R-025-f、D-043、R-026-a、D-044）",
+    "note": "対象差し替え（2026-12-20、R-026 / D-044 による仕様変更）。D-044 で紹介文の3文目が「日々、一生懸命生きている。」に変わり _formatted.md も同じにしたため、完全一致の対象を新しい文に差し替えた（全文一致のまま）。 旧: {\"page\": \"/\", \"type\": \"eval\", \"selector\": \"#judges .judge-card--org\", \"fn\": \"c => { const ps = [...c.querySelectorAll('.judge-card__bio')]; const p = ps[0]; const ok = ps.length === 1 && p.textContent === \\\"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、頑張って生きている。えらすぎる。\\\" && p.children.length === 0; return { ok, detail: ps.length + '段落 / ' + (p ? p.innerHTML : '') }; }\", \"desc\": \"主催 笹かにかまの紹介文が指定の文と完全一致（1段落・改行や子要素なし）（R-025-f、D-043）\"}"
   },
   {
     "id": "R25-f2",
@@ -2925,5 +2937,186 @@
     "page": "/faq.html",
     "type": "no-errors",
     "desc": "R-025 変更後も /faq.html に JS エラー・404 が無い"
+  },
+  {
+    "id": "R26-a1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#judges .judge-card--org .judge-card__bio",
+    "fn": "p => ({ ok: p.textContent === \"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、一生懸命生きている。えらすぎる。\" && p.innerText === \"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、一生懸命生きている。えらすぎる。\", detail: JSON.stringify(p.textContent) })",
+    "desc": "主催 笹かにかまの紹介文が「…日々、一生懸命生きている。えらすぎる。」と完全一致（R-026-a、D-044）"
+  },
+  {
+    "id": "R26-a2",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const bad = []; for (const f of ['index.html', 'entry.html', 'faq.html', '_project/source/judges/_formatted.md']) { const r = await fetch(f, { cache: 'no-store' }); const t = await r.text(); if (!r.ok) { bad.push(f + ':' + r.status); continue; } if (t.includes('頑張って生きている')) bad.push(f + ':頑張って生きている'); } const md = await (await fetch('_project/source/judges/_formatted.md', { cache: 'no-store' })).text(); const html = await (await fetch('index.html', { cache: 'no-store' })).text(); const want = \"楽曲解釈に基づく歌唱表現と独特なコーラスワークによる世界観に定評のある歌い手。関わる人がありたい姿に一歩でも歩み出せる活力を、という想いから歌魂GPを開催。日々、一生懸命生きている。えらすぎる。\"; if (!md.includes('紹介文: ' + want)) bad.push('_formatted.md に新しい紹介文が無い'); if (!html.includes('>' + want + '<')) bad.push('index.html に新しい紹介文が無い'); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "3ページと _formatted.md のソースに「頑張って生きている」が0件、index と _formatted.md の紹介文が一字一句一致（R-026-a、D-044）"
+  },
+  {
+    "id": "R26-b1i",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "fn": "l => { const PH = [[\"あなたのイメージに寄り添う\", \"プロボーカルMIX無償券\"], [\"あなたのメロディを形にする、\", \"オリジナル曲の作曲サポート\"], [\"あなたの魅力を引き出す\", \"カウンセリング付き楽曲提供\"]]; const got = [...l.querySelectorAll('.prize__text')].filter(e => !e.closest('.prize--gp, .prize-row--gp')).map(e => e.innerText); const tc = [...l.querySelectorAll('.prize__text')].filter(e => !e.closest('.prize--gp, .prize-row--gp')).map(e => e.textContent); const want = PH.map(p => p.join('')); const units = [...l.querySelectorAll('.phrase-unit')].map(e => e.textContent); const ok = JSON.stringify(got) === JSON.stringify(want) && JSON.stringify(tc) === JSON.stringify(want) && JSON.stringify(units) === JSON.stringify(PH.flat()); return { ok, detail: 'innerText=' + JSON.stringify(got) + ' units=' + JSON.stringify(units) }; }",
+    "desc": "index AWARD: 審査員賞3つの内容文の innerText・textContent が従来の文言と完全一致（句の span で空白・改行が増えていない）（R-026-b）"
+  },
+  {
+    "id": "R26-b1e",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\")) ul.prize-rows",
+    "fn": "l => { const PH = [[\"あなたのイメージに寄り添う\", \"プロボーカルMIX無償券\"], [\"あなたのメロディを形にする、\", \"オリジナル曲の作曲サポート\"], [\"あなたの魅力を引き出す\", \"カウンセリング付き楽曲提供\"]]; const got = [...l.querySelectorAll('.prize__text')].filter(e => !e.closest('.prize--gp, .prize-row--gp')).map(e => e.innerText); const tc = [...l.querySelectorAll('.prize__text')].filter(e => !e.closest('.prize--gp, .prize-row--gp')).map(e => e.textContent); const want = PH.map(p => p.join('')); const units = [...l.querySelectorAll('.phrase-unit')].map(e => e.textContent); const ok = JSON.stringify(got) === JSON.stringify(want) && JSON.stringify(tc) === JSON.stringify(want) && JSON.stringify(units) === JSON.stringify(PH.flat()); return { ok, detail: 'innerText=' + JSON.stringify(got) + ' units=' + JSON.stringify(units) }; }",
+    "desc": "entry 賞欄: 審査員賞3つの内容文の innerText・textContent が従来の文言と完全一致（R-026-b）"
+  },
+  {
+    "id": "R26-b2i",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes",
+    "fn": "root => { const lines = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const ch = []; let n; while ((n = tw.nextNode())) for (let i = 0; i < n.data.length; i++) { const r = n.ownerDocument.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const rs = [...r.getClientRects()].filter(x => x.width > 0); if (rs.length) ch.push([n.data[i], rs[0].top]); } const out = []; let cur = '', top = null; for (const [c, t] of ch) { if (top !== null && t > top + 4) { out.push(cur); cur = ''; } if (cur === '') top = t; cur += c; } if (cur) out.push(cur); return out; }; const okLines = (ls, ph) => ls.length === 1 ? ls[0] === ph.join('') : (ls.length === 2 && ls[0] === ph[0] && ls[1] === ph[1]); const PH = [[\"あなたのイメージに寄り添う\", \"プロボーカルMIX無償券\"], [\"あなたのメロディを形にする、\", \"オリジナル曲の作曲サポート\"], [\"あなたの魅力を引き出す\", \"カウンセリング付き楽曲提供\"]]; const els = [...root.querySelectorAll(':scope > li.prize--judge .prize__text')]; if (els.length !== 3) return { ok: false, detail: '対象=' + els.length }; const bad = []; els.forEach((e, i) => { const ls = lines(e); const box = e.closest('li').getBoundingClientRect(); const over = [...e.querySelectorAll('*')].concat([e]).some(x => x.getBoundingClientRect().right > box.right + 0.5) || e.scrollWidth > e.clientWidth + 1; if (!okLines(ls, PH[i]) || over) bad.push(ls.join('／') + (over ? ' [はみ出し]' : '')); }); return { ok: bad.length === 0, detail: innerWidth + 'px ' + bad.join(' | ') }; }",
+    "desc": "index AWARD（PC 1280／SP 390）: 審査員賞の内容文は指定の区切り（寄り添う／プロ…、形にする、／オリジナル…、引き出す／カウンセリング…）でだけ折り返すか1行。カードからはみ出さない（R-026-b）"
+  },
+  {
+    "id": "R26-b2e",
+    "page": "/entry.html",
+    "type": "eval",
+    "selector": ".guide__row:has(> dt.guide__label:text-is(\"賞\")) ul.prize-rows",
+    "fn": "root => { const lines = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const ch = []; let n; while ((n = tw.nextNode())) for (let i = 0; i < n.data.length; i++) { const r = n.ownerDocument.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const rs = [...r.getClientRects()].filter(x => x.width > 0); if (rs.length) ch.push([n.data[i], rs[0].top]); } const out = []; let cur = '', top = null; for (const [c, t] of ch) { if (top !== null && t > top + 4) { out.push(cur); cur = ''; } if (cur === '') top = t; cur += c; } if (cur) out.push(cur); return out; }; const okLines = (ls, ph) => ls.length === 1 ? ls[0] === ph.join('') : (ls.length === 2 && ls[0] === ph[0] && ls[1] === ph[1]); const PH = [[\"あなたのイメージに寄り添う\", \"プロボーカルMIX無償券\"], [\"あなたのメロディを形にする、\", \"オリジナル曲の作曲サポート\"], [\"あなたの魅力を引き出す\", \"カウンセリング付き楽曲提供\"]]; const els = [...root.querySelectorAll(':scope > li.prize-row:not(.prize-row--gp) .prize__text')]; if (els.length !== 3) return { ok: false, detail: '対象=' + els.length }; const bad = []; els.forEach((e, i) => { const ls = lines(e); const box = e.closest('li').getBoundingClientRect(); const over = [...e.querySelectorAll('*')].concat([e]).some(x => x.getBoundingClientRect().right > box.right + 0.5) || e.scrollWidth > e.clientWidth + 1; if (!okLines(ls, PH[i]) || over) bad.push(ls.join('／') + (over ? ' [はみ出し]' : '')); }); return { ok: bad.length === 0, detail: innerWidth + 'px ' + bad.join(' | ') }; }",
+    "desc": "entry 賞欄（PC 1280／SP 390）: 審査員賞の内容文は指定の区切りでだけ折り返すか1行。はみ出さない（R-026-b）"
+  },
+  {
+    "id": "R26-b3i",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const lines = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const ch = []; let n; while ((n = tw.nextNode())) for (let i = 0; i < n.data.length; i++) { const r = n.ownerDocument.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const rs = [...r.getClientRects()].filter(x => x.width > 0); if (rs.length) ch.push([n.data[i], rs[0].top]); } const out = []; let cur = '', top = null; for (const [c, t] of ch) { if (top !== null && t > top + 4) { out.push(cur); cur = ''; } if (cur === '') top = t; cur += c; } if (cur) out.push(cur); return out; }; const okLines = (ls, ph) => ls.length === 1 ? ls[0] === ph.join('') : (ls.length === 2 && ls[0] === ph[0] && ls[1] === ph[1]); const PH = [[\"あなたのイメージに寄り添う\", \"プロボーカルMIX無償券\"], [\"あなたのメロディを形にする、\", \"オリジナル曲の作曲サポート\"], [\"あなたの魅力を引き出す\", \"カウンセリング付き楽曲提供\"]]; const bad = []; for (const w of [360, 480, 600, 640, 700, 720, 767, 768, 800, 900, 1000]) { const f = document.createElement('iframe'); f.style.cssText = 'position:absolute;left:0;top:0;height:900px;border:0;visibility:hidden;width:' + w + 'px'; f.src = 'index.html'; await new Promise(r => { f.onload = r; document.body.appendChild(f); }); const d = f.contentDocument; await d.fonts.ready; const root = d.querySelector('#award ul.prizes'); const els = root ? [...root.querySelectorAll(':scope > li.prize--judge .prize__text')] : []; if (els.length !== 3) bad.push(w + 'px 対象=' + els.length); els.forEach((e, i) => { const ls = lines(e); const box = e.closest('li').getBoundingClientRect(); const over = [...e.querySelectorAll('*')].concat([e]).some(x => x.getBoundingClientRect().right > box.right + 0.5) || e.scrollWidth > e.clientWidth + 1; if (!okLines(ls, PH[i]) || over) bad.push(w + 'px ' + ls.join('／') + (over ? ' [はみ出し]' : '')); }); const hs = d.documentElement.scrollWidth > d.documentElement.clientWidth; if (hs) bad.push(w + 'px 横スクロール'); f.remove(); } return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "index AWARD（iframe で 360/480/600/640/700/720/767/768/800/900/1000px）: 各幅で審査員賞の内容文は指定の区切りでだけ折り返すか1行、はみ出し・横スクロールなし（R-026-b）"
+  },
+  {
+    "id": "R26-b3e",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const lines = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const ch = []; let n; while ((n = tw.nextNode())) for (let i = 0; i < n.data.length; i++) { const r = n.ownerDocument.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const rs = [...r.getClientRects()].filter(x => x.width > 0); if (rs.length) ch.push([n.data[i], rs[0].top]); } const out = []; let cur = '', top = null; for (const [c, t] of ch) { if (top !== null && t > top + 4) { out.push(cur); cur = ''; } if (cur === '') top = t; cur += c; } if (cur) out.push(cur); return out; }; const okLines = (ls, ph) => ls.length === 1 ? ls[0] === ph.join('') : (ls.length === 2 && ls[0] === ph[0] && ls[1] === ph[1]); const PH = [[\"あなたのイメージに寄り添う\", \"プロボーカルMIX無償券\"], [\"あなたのメロディを形にする、\", \"オリジナル曲の作曲サポート\"], [\"あなたの魅力を引き出す\", \"カウンセリング付き楽曲提供\"]]; const bad = []; for (const w of [360, 480, 600, 640, 700, 720, 767, 768, 800, 900, 1000]) { const f = document.createElement('iframe'); f.style.cssText = 'position:absolute;left:0;top:0;height:900px;border:0;visibility:hidden;width:' + w + 'px'; f.src = 'entry.html'; await new Promise(r => { f.onload = r; document.body.appendChild(f); }); const d = f.contentDocument; await d.fonts.ready; const root = d.querySelector('.guide__row ul.prize-rows'); const els = root ? [...root.querySelectorAll(':scope > li.prize-row:not(.prize-row--gp) .prize__text')] : []; if (els.length !== 3) bad.push(w + 'px 対象=' + els.length); els.forEach((e, i) => { const ls = lines(e); const box = e.closest('li').getBoundingClientRect(); const over = [...e.querySelectorAll('*')].concat([e]).some(x => x.getBoundingClientRect().right > box.right + 0.5) || e.scrollWidth > e.clientWidth + 1; if (!okLines(ls, PH[i]) || over) bad.push(w + 'px ' + ls.join('／') + (over ? ' [はみ出し]' : '')); }); const hs = d.documentElement.scrollWidth > d.documentElement.clientWidth; if (hs) bad.push(w + 'px 横スクロール'); f.remove(); } return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "entry 賞欄（iframe で 360〜1000px の各幅）: 審査員賞の内容文は指定の区切りでだけ折り返すか1行、はみ出し・横スクロールなし（R-026-b）"
+  },
+  {
+    "id": "R26-b4",
+    "page": "/",
+    "type": "eval",
+    "selector": "#award ul.prizes > li.prize--gp",
+    "fn": "li => { const n = li.querySelector('.prize__name'), t = li.querySelector('.prize__text'); const box = li.getBoundingClientRect(); const over = [n, t].some(e => e.getBoundingClientRect().right > box.right + 0.5 || e.scrollWidth > e.clientWidth + 1); return { ok: n.textContent.trim() === 'GP（優勝）' && t.textContent === 'アマギフ or PayPay 1万円分' && !over && !li.querySelector('.phrase-unit'), detail: n.textContent + ' / ' + t.textContent + (over ? ' はみ出し' : '') }; }",
+    "desc": "index AWARD: GP（優勝）の枠は対象外のまま崩れていない（文言一致・はみ出しなし）（R-026-b）"
+  },
+  {
+    "id": "R26-c1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#share .share__tags",
+    "fn": "p => { const tags = [...p.querySelectorAll('.share__tag')].map(e => e.textContent); const t = p.innerText.trim(); const bad = /※|決まり次第|お知らせ/.test(t); return { ok: t === '公式ハッシュタグ：#歌魂GP #歌魂GP2027' && JSON.stringify(tags) === JSON.stringify(['#歌魂GP', '#歌魂GP2027']) && !p.hasAttribute('data-tbd') && !p.closest('[data-tbd]') && !bad, detail: JSON.stringify(t) + ' tags=' + JSON.stringify(tags) }; }",
+    "desc": "index SHARE: 「公式ハッシュタグ：#歌魂GP #歌魂GP2027」（2つのタグ・data-tbd なし・※や補足なし）（R-026-c、D-044、D-031）"
+  },
+  {
+    "id": "R26-c2",
+    "page": "/",
+    "type": "eval",
+    "selector": "#share-x",
+    "fn": "a => { const raw = a.getAttribute('href'); const u = new URL(raw); const tags = u.searchParams.get('hashtags'); const text = u.searchParams.get('text'); const wantText = 'ネットに埋もれた「魂、震わす歌ってみた」を発掘する🔥\\n歌魂GP2027'; const ok = u.origin + u.pathname === 'https://x.com/intent/post' && tags === '歌魂GP,歌魂GP2027' && text === wantText && u.searchParams.get('url') === 'https://sasakanikama.github.io/utadama-gp/' && /hashtags=%E6%AD%8C%E9%AD%82GP%2C%E6%AD%8C%E9%AD%82GP2027(&|$)/.test(raw); return { ok, detail: 'hashtags=' + JSON.stringify(tags) + ' text=' + JSON.stringify(text) }; }",
+    "desc": "#share-x の intent URL: デコードすると hashtags=歌魂GP,歌魂GP2027（正しくエンコード）、text・url は従来どおり（R-026-c、D-044）"
+  },
+  {
+    "id": "R26-c3",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const bad = []; for (const f of ['index.html', 'entry.html', 'faq.html', 'assets/main.js']) { const t = await (await fetch(f, { cache: 'no-store' })).text(); const doc = new DOMParser().parseFromString(t, 'text/html'); const blocks = f.endsWith('.js') ? t.split('\\n') : [...doc.querySelectorAll('p, li, dd, td, span, div, meta, summary')].map(e => e.getAttribute('content') || e.textContent); blocks.filter(s => /ハッシュタグ|#歌魂/.test(s) && /決まり次第|お知らせ/.test(s)).forEach(s => bad.push(f + ':' + s.trim().slice(0, 60))); if (/data-tbd=\"[^\"]*\"[^>]*>[^<]*ハッシュタグ/.test(t)) bad.push(f + ':data-tbd 付きのハッシュタグ'); } return { ok: bad.length === 0, detail: [...new Set(bad)].join(' | ') }; }",
+    "desc": "3ページ（＋main.js）のソースに、ハッシュタグについての「決まり次第」「お知らせ」や data-tbd が0件（R-026-c、D-044）"
+  },
+  {
+    "id": "R26-d1",
+    "page": "/",
+    "type": "eval",
+    "selector": "#about .about__body",
+    "fn": "p => { const s = p.querySelector('strong'); const html = p.innerHTML.replace(/\\s+/g, ' ').trim(); const want = '想いを込めて創った一作が、<br class=\"pc-br\">まだ名前も知らない「あなた」の心を震わせる。<br> 再生数では測れない<strong>「心からの熱」</strong>を届けられるような<br class=\"pc-br\"> <strong>「携わるすべての人の魂が震える一夜」</strong>を、創りませんか？'; return { ok: html === want, detail: JSON.stringify(html) }; }",
+    "desc": "index ABOUT コンセプト文: 「再生数では測れない<strong>「心からの熱」</strong>」で、ほかの文字・タグ・br は従来どおり（innerHTML 完全一致）（R-026-d、D-044）"
+  },
+  {
+    "id": "R26-d2",
+    "page": "/",
+    "type": "text",
+    "text": "再生数では測れない「心からの熱」を届けられるような",
+    "desc": "index: コンセプト文「再生数では測れない「心からの熱」を届けられるような」が表示されている（R-026-d、D-044）"
+  },
+  {
+    "id": "R26-d3",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const bad = []; for (const f of ['index.html', 'entry.html', 'faq.html']) { const t = await (await fetch(f, { cache: 'no-store' })).text(); if (t.includes('いいね数では測れない')) bad.push(f + ':いいね数では測れない'); if (t.includes('やいいね数')) bad.push(f + ':やいいね数'); } return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "3ページのソース（meta・og 含む）に「いいね数では測れない」「やいいね数」が0件（R-026-d、D-044）"
+  },
+  {
+    "id": "R26-h1i",
+    "page": "/",
+    "type": "no-hscroll",
+    "desc": "R-026 変更後も / に横スクロールが出ない（PC 1280／SP 390）"
+  },
+  {
+    "id": "R26-h2i",
+    "page": "/",
+    "type": "no-errors",
+    "desc": "R-026 変更後も / に JS エラー・404 が無い"
+  },
+  {
+    "id": "R26-h1e",
+    "page": "/entry.html",
+    "type": "no-hscroll",
+    "desc": "R-026 変更後も /entry.html に横スクロールが出ない（PC 1280／SP 390）"
+  },
+  {
+    "id": "R26-h2e",
+    "page": "/entry.html",
+    "type": "no-errors",
+    "desc": "R-026 変更後も /entry.html に JS エラー・404 が無い"
+  },
+  {
+    "id": "R26-h1f",
+    "page": "/faq.html",
+    "type": "no-hscroll",
+    "desc": "R-026 変更後も /faq.html に横スクロールが出ない（PC 1280／SP 390）"
+  },
+  {
+    "id": "R26-h2f",
+    "page": "/faq.html",
+    "type": "no-errors",
+    "desc": "R-026 変更後も /faq.html に JS エラー・404 が無い"
+  },
+  {
+    "id": "R26-h3",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const bad = []; for (const w of [360, 700, 1000]) { for (const p of ['index.html', 'entry.html']) { const f = document.createElement('iframe'); f.style.cssText = 'position:absolute;left:0;top:0;height:800px;border:0;visibility:hidden;width:' + w + 'px'; f.src = p; await new Promise(r => { f.onload = r; document.body.appendChild(f); }); const d = f.contentDocument.documentElement; if (d.scrollWidth > d.clientWidth) bad.push(p + ' ' + w + 'px scrollWidth=' + d.scrollWidth); f.remove(); } } return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "R-026 変更後、index・entry を 360／700／1000px で開いても横スクロールが出ない（R-026-b）"
   }
 ]
