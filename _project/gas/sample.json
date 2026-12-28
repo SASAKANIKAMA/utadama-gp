@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12-28T00:00:00.000Z",
+  "items": [
+    { "url": "https://www.youtube.com/watch?v=M7lc1UVf-VE", "name": "テスト用の歌い手A（架空）", "x": "https://x.com/hakkutsu_test1" },
+    { "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ", "name": "テスト用の歌い手B（架空）", "x": "https://x.com/hakkutsu_test2" },
+    { "url": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "name": "テスト用の歌い手C（架空）", "x": "" },
+    { "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "name": "テスト用の歌い手D（架空）", "x": "https://x.com/hakkutsu_test4" }
+  ]
+}

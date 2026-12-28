@@ -3118,5 +3118,158 @@
     ],
     "fn": "async () => { const bad = []; for (const w of [360, 700, 1000]) { for (const p of ['index.html', 'entry.html']) { const f = document.createElement('iframe'); f.style.cssText = 'position:absolute;left:0;top:0;height:800px;border:0;visibility:hidden;width:' + w + 'px'; f.src = p; await new Promise(r => { f.onload = r; document.body.appendChild(f); }); const d = f.contentDocument.documentElement; if (d.scrollWidth > d.clientWidth) bad.push(p + ' ' + w + 'px scrollWidth=' + d.scrollWidth); f.remove(); } } return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
     "desc": "R-026 変更後、index・entry を 360／700／1000px で開いても横スクロールが出ない（R-026-b）"
+  },
+  {
+    "id": "R28-a1",
+    "page": "/hakkutsu/",
+    "type": "exists",
+    "selector": "meta[name=\"robots\"][content=\"noindex\"]",
+    "desc": "R-028 発掘ページに noindex がある（公開前の限定公開）"
+  },
+  {
+    "id": "R28-a2",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const bad = []; for (const p of ['/index.html','/entry.html','/faq.html','/assets/main.js']) { const r = await fetch(p); if (!r.ok) { bad.push(p + ' 読めない'); continue; } const t = await r.text(); if (/hakkutsu|発掘ページ/.test(t)) bad.push(p); } return { ok: bad.length === 0, detail: bad.join(', ') }; }",
+    "desc": "R-028 既存ページ（index/entry/faq/main.js）から発掘ページへのリンク・記載が無い"
+  },
+  {
+    "id": "R28-a3",
+    "page": "/hakkutsu/?data=:",
+    "type": "no-hscroll",
+    "desc": "R-028 発掘ページに横スクロールが出ない（PC 1280／SP 390）（?data=: で DATA_URL 設定後も「データなし」状態で確認）"
+  },
+  {
+    "id": "R28-a4",
+    "page": "/hakkutsu/?data=:",
+    "type": "no-errors",
+    "desc": "R-028 発掘ページ（データなし）に JS エラー・404 が無い（?data=: で DATA_URL 設定後も「データなし」状態で確認）"
+  },
+  {
+    "id": "R28-a5",
+    "page": "/hakkutsu/?data=:",
+    "type": "eval",
+    "selector": "body",
+    "fn": "e => { const dis = ['play','dig','next','seek'].map(id => document.getElementById(id).disabled); const yt = !!document.querySelector('script[src*=\"youtube.com\"], iframe'); const t = document.getElementById('screen').innerText; return { ok: dis.every(Boolean) && !yt && t.includes('ただいま発掘の準備中です'), detail: 'disabled=' + dis.join(',') + ' player=' + yt + ' text=' + t.slice(0, 40) }; }",
+    "desc": "R-028 データ未設定のときは「ただいま発掘の準備中です」を出し、4つの操作は押せず、プレイヤーも読み込まない（?data=: で DATA_URL 設定後も「データなし」状態で確認）"
+  },
+  {
+    "id": "R28-a6",
+    "page": "/hakkutsu/?data=:",
+    "type": "eval",
+    "selector": "body",
+    "fn": "e => { const btn = [...document.querySelectorAll('body button')].map(b => b.id); const inp = [...document.querySelectorAll('body input, body select, body textarea')].map(b => b.id + ':' + b.type); const ok = btn.join(',') === 'play,dig,next' && inp.join(',') === 'seek:range' && !document.querySelector('header.site-header, footer, nav'); const timeText = /\\d+:\\d\\d/.test(document.querySelector('.ctrl').innerText); return { ok: ok && !timeText, detail: 'buttons=' + btn.join(',') + ' inputs=' + inp.join(',') + ' time表示=' + timeText }; }",
+    "desc": "R-027-a 操作は 再生・シークバー・発掘！・次の曲へ の4つだけ（時間表示なし、共通ヘッダー・フッターなし）（?data=: で DATA_URL 設定後も「データなし」状態で確認）"
+  },
+  {
+    "id": "R28-a7",
+    "page": "/hakkutsu/?data=:",
+    "type": "eval",
+    "selector": "#screen",
+    "fn": "e => { const r = e.getBoundingClientRect(); const bad = []; if (r.width < 200 || r.height < 200) bad.push('小さい ' + r.width.toFixed(1) + '×' + r.height.toFixed(1)); let a = e; while (a && a.nodeType === 1) { const s = getComputedStyle(a); if (s.filter !== 'none' || s.clipPath !== 'none' || (s.maskImage && s.maskImage !== 'none') || s.transform !== 'none' || s.opacity !== '1' || s.mixBlendMode !== 'normal') bad.push(a.tagName + '.' + a.className + ' に加工'); a = a.parentElement; } const hits = []; for (const el of document.querySelectorAll('body *')) { if (el === e || el.contains(e) || e.contains(el) || el.closest('.scene')) continue; const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') continue; const q = el.getBoundingClientRect(); if (!q.width || !q.height) continue; if (q.left < r.right - .5 && q.right > r.left + .5 && q.top < r.bottom - .5 && q.bottom > r.top + .5) hits.push(el.tagName + '.' + el.className); } if (hits.length) bad.push('重なり ' + hits.join(',')); return { ok: bad.length === 0, detail: r.width.toFixed(1) + '×' + r.height.toFixed(1) + ' ' + bad.join(' | ') }; }",
+    "desc": "D-046 プレイヤー枠は 200×200 以上、祖先に filter/clip-path/transform/opacity が無く、他の要素と重ならない（?data=: で DATA_URL 設定後も「データなし」状態で確認）"
+  },
+  {
+    "id": "R28-a8",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const bad = []; for (const p of ['/hakkutsu/index.html','/hakkutsu/app.js','/hakkutsu/style.css']) { const t = await (await fetch(p)).text(); if (/docs\\.google\\.com\\/(spreadsheets|forms)|spreadsheets\\/d\\/|getActiveSpreadsheet|SpreadsheetApp/i.test(t)) bad.push(p + ': シート/フォームへの参照'); const rest = t.split('\\n').filter(l => !/^const DATA_URL = /.test(l)).join('\\n'); const m = rest.match(/[A-Za-z0-9_-]{40,}/); if (m) bad.push(p + ': ID らしき長い文字列 ' + m[0].slice(0, 12) + '…'); } const js = await (await fetch('/hakkutsu/app.js')).text(); const d = js.match(/^const DATA_URL = (.*);$/m); if (!d) bad.push('app.js に const DATA_URL が無い'); else if (!/^\"(https:\\/\\/script\\.google\\.com\\/macros\\/s\\/[A-Za-z0-9_-]+\\/exec)?\"$/.test(d[1])) bad.push('DATA_URL が空でも GAS の /exec でもない: ' + d[1].slice(0, 40)); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "R-028-d 発掘ページの HTML/JS/CSS にスプレッドシート・フォームの URL や ID らしき文字列が無く、DATA_URL は空か GAS の /exec だけ"
+  },
+  {
+    "id": "R28-a9",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const src = await (await fetch('/_project/gas/hakkutsu.gs')).text(); const H = ['タイムスタンプ','活動者名','よみがな','X ID (@からご入力ください。)','応募作品の【YouTube or ニコ動リンク】','条件1','条件2','審査員特別賞','応募作品を、歌魂GPの結果発表配信や公式Xで紹介（再生・URL掲載）することに同意しますか？','その他1','その他2','審査員A 点数','審査結果']; const row = ['2026/1/1 0:00','テスト歌い手','てすと','@test_a','https://youtu.be/AAAAAAAAAAA?si=x','はい','はい','賞A','同意します','メモ','備考','99','通過']; const sheet = v => ({ getDataRange: () => ({ getDisplayValues: () => v }), getLastRow: () => v.length, getRange: () => ({ getDisplayValues: () => [] }) }); const SA = { getActiveSpreadsheet: () => ({ getSheetByName: n => n === '回答生データ（いじらない）' ? sheet([H, row, row]) : null }) }; const CS = { getScriptCache: () => ({ get: () => null, put: () => {}, remove: () => {} }) }; const CT = { MimeType: { JSON: 'j' }, createTextOutput: b => ({ b, setMimeType() { return this; } }) }; const g = new Function('SpreadsheetApp','CacheService','ContentService','FormApp','console', src + '\\n;return { doGet };')(SA, CS, CT, {}, { log() {}, error() {} }); const body = g.doGet().b; const o = JSON.parse(body); const top = Object.keys(o).sort().join(','); const keys = [...new Set(o.items.flatMap(i => Object.keys(i)))].sort().join(','); const leak = ['2026/1/1','てすと','賞A','99','通過','メモ','備考','はい'].filter(w => body.includes(w)); const ok = top === 'items,updated' && keys === 'name,url,x' && o.items.length === 1 && o.items[0].url === 'https://www.youtube.com/watch?v=AAAAAAAAAAA' && o.items[0].x === 'https://x.com/test_a' && leak.length === 0; return { ok, detail: 'top=' + top + ' keys=' + keys + ' n=' + o.items.length + ' leak=' + leak.join('/') }; }",
+    "desc": "R-028-c hakkutsu.gs の doGet が返すのは updated/items だけで、items のキーは url/name/x だけ（審査列・よみがな・タイムスタンプが出ない）"
+  },
+  {
+    "id": "R28-a10",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const src = await (await fetch('/_project/gas/hakkutsu.gs')).text(); const g = new Function(src + '\\n;return { HK_FORM_URL_PATTERN, HK_FORM_X_PATTERN };')(); const u = new RegExp(g.HK_FORM_URL_PATTERN), x = new RegExp(g.HK_FORM_X_PATTERN); const okU = ['https://youtu.be/AAAAAAAAAAA','https://youtu.be/A-_AAAAAAAA?si=xxxx ','https://www.youtube.com/watch?v=AAAAAAAAAAA','youtu.be/AAAAAAAAAAA','https://www.nicovideo.jp/watch/sm12345678?ref=nicoiphone_other','https://www.nicovideo.jp/watch/sm12345678?ref=androidapp_other','https://nico.ms/sm1']; const ngU = ['よろしくお願いします','','https://example.com/','https://youtu.be/AAAAAAAAAAA https://youtu.be/BBBBBBBBBBB','動画 https://youtu.be/AAAAAAAAAAA','https://x.com/a/status/1']; const okX = ['@abc_123','＠abc','@ abc','abc']; const ngX = ['@yu_ka.abc','@abcdefghijklmnop','よろしくお願いします','https://x.com/abc']; const bad = [...okU.filter(s => !u.test(s)).map(s => 'url通らない:' + s), ...ngU.filter(s => u.test(s)).map(s => 'url弾かない:' + s), ...okX.filter(s => !x.test(s)).map(s => 'x通らない:' + s), ...ngX.filter(s => x.test(s)).map(s => 'x弾かない:' + s)]; if (/\\(\\?[=!<]/.test(g.HK_FORM_URL_PATTERN + g.HK_FORM_X_PATTERN)) bad.push('先読み・後読みあり（Googleフォーム不可）'); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "R-028-e フォーム用の正規表現が YouTube・ニコニコの形を通し、文章・他サイト・2つ並びを弾く（Google フォームで使える形）。X ID は R-029-c で @ なし・@ の後ろの空白も通す",
+    "note": "対象差し替え（2026-12-28、R-029-c / D-049 による仕様変更）。D-049 でフォームの X ID 欄は @ なしも許すことになったため、X ID の「弾くもの」から '@ abc'・'abc' を外して「通るもの」に移し、代わりに文章・X の URL を「弾くもの」に加えた（16文字以上・「.」を弾くのはそのまま。緩めた正規表現の通す・弾くの詳細は R29-a2）。動画URL 側の条件は変更なし。 旧: {\"fn\":\"async () => { const src = await (await fetch('/_project/gas/hakkutsu.gs')).text(); const g = new Function(src + '\\\\n;return { HK_FORM_URL_PATTERN, HK_FORM_X_PATTERN };')(); const u = new RegExp(g.HK_FORM_URL_PATTERN), x = new RegExp(g.HK_FORM_X_PATTERN); const okU = ['https://youtu.be/AAAAAAAAAAA','https://youtu.be/A-_AAAAAAAA?si=xxxx ','https://www.youtube.com/watch?v=AAAAAAAAAAA','youtu.be/AAAAAAAAAAA','https://www.nicovideo.jp/watch/sm12345678?ref=nicoiphone_other','https://www.nicovideo.jp/watch/sm12345678?ref=androidapp_other','https://nico.ms/sm1']; const ngU = ['よろしくお願いします','','https://example.com/','https://youtu.be/AAAAAAAAAAA https://youtu.be/BBBBBBBBBBB','動画 https://youtu.be/AAAAAAAAAAA','https://x.com/a/status/1']; const okX = ['@abc_123','＠abc']; const ngX = ['@ abc','@yu_ka.abc','abc','@abcdefghijklmnop']; const bad = [...okU.filter(s => !u.test(s)).map(s => 'url通らない:' + s), ...ngU.filter(s => u.test(s)).map(s => 'url弾かない:' + s), ...okX.filter(s => !x.test(s)).map(s => 'x通らない:' + s), ...ngX.filter(s => x.test(s)).map(s => 'x弾かない:' + s)]; if (/\\\\(\\\\?[=!<]/.test(g.HK_FORM_URL_PATTERN + g.HK_FORM_X_PATTERN)) bad.push('先読み・後読みあり（Googleフォーム不可）'); return { ok: bad.length === 0, detail: bad.join(' | ') }; }\",\"desc\":\"R-028-e フォーム用の正規表現が YouTube・ニコニコの形を通し、文章・他サイト・2つ並びを弾く（Google フォームで使える形）\"}"
+  },
+  {
+    "id": "R28-a11",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const js = await (await fetch('/hakkutsu/app.js')).text(); const need = ['/^https:\\\\/\\\\/www\\\\.youtube\\\\.com\\\\/watch\\\\?v=([A-Za-z0-9_-]{11})$/', '/^https:\\\\/\\\\/www\\\\.nicovideo\\\\.jp\\\\/watch\\\\/((?:sm|so|nm)[0-9]{1,12})$/', '/^https:\\\\/\\\\/x\\\\.com\\\\/([A-Za-z0-9_]{1,15})$/', 'e.origin !== NICO_ORIGIN', 'const NICO_ORIGIN = \"https://embed.nicovideo.jp\"', 'a.rel = \"noopener\"', 'a.target = \"_blank\"', 'controls: 0', 'playsinline: 1', 'rel: 0', 'loadVideoById', 'YT_ERRORS = [2, 5, 100, 101, 150]']; const miss = need.filter(s => !js.includes(s)); const banned = ['innerHTML', 'insertAdjacentHTML', 'document.write', 'eval(']; const hit = banned.filter(s => js.includes(s)); return { ok: miss.length === 0 && hit.length === 0, detail: '不足=' + JSON.stringify(miss) + ' 禁止=' + JSON.stringify(hit) }; }",
+    "desc": "R-028 ページ側の再検査（動画URL・X の正規表現、ニコニコの origin 確認、noopener）と YouTube の設定が残っていて、innerHTML 等を使っていない"
+  },
+  {
+    "id": "R28-a12",
+    "page": "/hakkutsu/?data=https://example.com/x.json",
+    "type": "text",
+    "text": "ただいま発掘の準備中です",
+    "viewports": [
+      "pc"
+    ],
+    "desc": "R-028 ?data= に外部の URL を入れても読まない（同じオリジンの相対パスだけ）"
+  },
+  {
+    "id": "R29-a1",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const src = await (await fetch('/_project/gas/hakkutsu.gs')).text(); const H = ['タイムスタンプ','活動者名','よみがな','X ID (@からご入力ください。)','応募作品の【YouTube or ニコ動リンク】','条件1','条件2','審査員特別賞','応募作品を、歌魂GPの結果発表配信や公式Xで紹介（再生・URL掲載）することに同意しますか？']; const row = (n, x, u) => ['2026/1/1 0:00', n, 'てすと', x, u, 'はい', 'はい', '賞A', '同意します']; const R = [H, row('テスト歌い手P', 'よろしくお願いします', 'https://youtu.be/PPPPPPPPPPP'), row('テスト歌い手Q', '@test_q', 'https://youtu.be/QQQQQQQQQQQ'), row('テスト歌い手R', '@Test_R', 'https://www.nicovideo.jp/watch/sm22222222')]; const D = [['エントリーNo.','X ID（@・空白・大文字小文字の違いを除いたもの）','同じX IDの最新エントリーNo.','重複のため無効'],['1','test_p','1','FALSE'],['2','test_q','9','TRUE'],['3','test_r','3','FALSE']]; const sheet = v => ({ getDataRange: () => ({ getDisplayValues: () => v }), getLastRow: () => v.length, getRange: () => ({ getDisplayValues: () => [] }) }); const SA = { getActiveSpreadsheet: () => ({ getSheetByName: n => n === '回答生データ（いじらない）' ? sheet(R) : (n === '重複判定' && D) ? sheet(D) : null }) }; const CS = { getScriptCache: () => ({ get: () => null, put: () => {}, remove: () => {} }) }; const CT = { MimeType: { JSON: 'j' }, createTextOutput: b => ({ b, setMimeType() { return this; } }) }; const g = new Function('SpreadsheetApp','CacheService','ContentService','FormApp','console', src + '\\n;return { doGet };')(SA, CS, CT, {}, { log() {}, error() {} }); const o = JSON.parse(g.doGet().b); const got = o.items.map(i => i.name + '|' + i.x).join(' / '); const want = 'テスト歌い手P|https://x.com/test_p / テスト歌い手R|https://x.com/test_r'; const keys = [...new Set(o.items.flatMap(i => Object.keys(i)))].sort().join(','); const ref = /getSheetByName\\(HK_DUP_SHEET\\)/.test(src) && /var HK_DUP_SHEET = '重複判定';/.test(src); return { ok: got === want && keys === 'name,url,x' && ref, detail: 'got=' + got + ' keys=' + keys + ' ref=' + ref }; }",
+    "desc": "R-029-b・d hakkutsu.gs が「重複判定」シートを読み、X をB列（エントリーNo. で照合）から作り、D列「重複のため無効」=TRUE のエントリーを載せない（架空データで doGet を実行）"
+  },
+  {
+    "id": "R29-a2",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const src = await (await fetch('/_project/gas/hakkutsu.gs')).text(); const g = new Function(src + '\\n;return { HK_FORM_X_PATTERN, normalizeXHandle };')(); const x = new RegExp(g.HK_FORM_X_PATTERN); const okX = ['@abc_123','abc_123','＠abc',' @abc ','@ abc','　＠　abc　','@abcdefghijklmno']; const ngX = ['よろしくお願いします','https://x.com/abc','x.com/abc','@abcdefghijklmnop','abcdefghijklmnop','@yu_ka.abc','@あいう','@','','abc def','@@abc']; const bad = [...okX.filter(s => !x.test(s)).map(s => '通らない:' + s), ...ngX.filter(s => x.test(s)).map(s => '弾かない:' + s), ...okX.filter(s => !g.normalizeXHandle(s)).map(s => '正規化できない:' + s)]; if (/\\(\\?[=!<]|\\\\[1-9]/.test(g.HK_FORM_X_PATTERN)) bad.push('先読み・後読み・後方参照あり（RE2 不可）'); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "R-029-c フォームの X ID 欄の正規表現は @ なし・全角＠・前後の空白・@ の後ろの空白を通し、文章・URL・16文字以上・「.」・日本語を弾く（RE2 で使える形）"
+  },
+  {
+    "id": "R29-a3",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const src = await (await fetch('/_project/gas/hakkutsu.gs')).text(); const H = ['タイムスタンプ','活動者名','よみがな','X ID (@からご入力ください。)','応募作品の【YouTube or ニコ動リンク】','条件1','条件2','審査員特別賞','応募作品を、歌魂GPの結果発表配信や公式Xで紹介（再生・URL掲載）することに同意しますか？']; const row = (n, x, u) => ['2026/1/1 0:00', n, 'てすと', x, u, 'はい', 'はい', '賞A', '同意します']; const R = [H, row('テスト歌い手P', 'よろしくお願いします', 'https://youtu.be/PPPPPPPPPPP'), row('テスト歌い手Q', '@test_q', 'https://youtu.be/QQQQQQQQQQQ'), row('テスト歌い手R', '@Test_R', 'https://www.nicovideo.jp/watch/sm22222222')]; const D = null; const sheet = v => ({ getDataRange: () => ({ getDisplayValues: () => v }), getLastRow: () => v.length, getRange: () => ({ getDisplayValues: () => [] }) }); const SA = { getActiveSpreadsheet: () => ({ getSheetByName: n => n === '回答生データ（いじらない）' ? sheet(R) : (n === '重複判定' && D) ? sheet(D) : null }) }; const CS = { getScriptCache: () => ({ get: () => null, put: () => {}, remove: () => {} }) }; const CT = { MimeType: { JSON: 'j' }, createTextOutput: b => ({ b, setMimeType() { return this; } }) }; const g = new Function('SpreadsheetApp','CacheService','ContentService','FormApp','console', src + '\\n;return { doGet };')(SA, CS, CT, {}, { log() {}, error() {} }); const o = JSON.parse(g.doGet().b); const got = o.items.map(i => i.name + '|' + i.x).join(' / '); const want = 'テスト歌い手P| / テスト歌い手Q|https://x.com/test_q / テスト歌い手R|https://x.com/Test_R'; return { ok: got === want, detail: 'got=' + got }; }",
+    "desc": "R-029-b 「重複判定」シートが無いときは、元どおり回答シートの X ID 列から X を作り、D列による除外もしない"
+  },
+  {
+    "id": "R29-a4",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const md = await (await fetch('/_project/gas/README.md')).text(); const src = await (await fetch('/_project/gas/hakkutsu.gs')).text(); const g = new Function(src + '\\n;return { HK_FORM_X_PATTERN, HK_FORM_X_HELP, HK_FORM_URL_PATTERN, HK_FORM_URL_HELP };')(); const blocks = [...md.matchAll(/```\\n([\\s\\S]*?)\\n```/g)].map(m => m[1]); const bad = []; for (const k of ['HK_FORM_URL_PATTERN','HK_FORM_URL_HELP','HK_FORM_X_PATTERN','HK_FORM_X_HELP']) if (!blocks.includes(g[k])) bad.push('README に ' + k + ' と同じ文字列が無い'); if (/掲載してよいかは運営の判断が必要/.test(md)) bad.push('古い同意の注意が残っている'); if (!/サイト（発掘ページ）への掲載も、I 列の同意[^\\n]*で可とします（運営判断済み、D-049）/.test(md)) bad.push('同意の注意（D-049）が無い'); if (!/「重複判定」シート/.test(md) || !/元どおり回答シートの X ID 列から/.test(md)) bad.push('重複判定シートの説明が無い'); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "R-029-a・b・c README の同意の注意が「サイト掲載もこの同意で可（運営判断済み、D-049）」に直り、重複判定シートの説明があり、手動設定の正規表現・エラーテキストが hakkutsu.gs と一字一句同じ"
   }
 ]

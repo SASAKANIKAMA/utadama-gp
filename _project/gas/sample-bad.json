@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-28T00:00:00.000Z",
+  "items": [
+    { "url": "javascript:alert(1)", "name": "x", "x": "" },
+    { "url": "https://example.com/watch?v=AAAAAAAAAAA", "name": "x", "x": "" },
+    { "url": "https://www.youtube.com/watch?v=M7lc1UVf-VE", "name": "<img src=x onerror=alert(1)>テスト（架空）", "x": "javascript:alert(1)" },
+    { "url": "https://www.youtube.com/watch?v=M7lc1UVf-VE\"><script>", "name": "y", "x": "" },
+    { "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ", "name": "   ", "x": "" }
+  ]
+}
