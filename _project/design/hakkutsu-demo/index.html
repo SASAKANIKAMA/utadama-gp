@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>発掘</title>
-<meta name="claude:search" content="歌魂GP2027のエントリー作品（歌ってみた）をランダムに聴いて、心に刺さった一曲を「発掘！」するデモページです。発掘すると投稿者名・応募動画の枠・投稿者のXが出土します。音源と投稿者はすべて架空のサンプルで、遺跡発掘風のデザインです。">
+<meta name="claude:search" content="歌魂GP2027のエントリー作品（歌ってみた）をランダムに再生し、心に刺さった一曲を「発掘！」するデモページです。動画画面は最初から見えていて（本番は応募動画のYouTubeプレイヤー）、発掘！を押すと横の出土スペースの土が掘られ、投稿者名と投稿者のXが出土します。音源・映像・投稿者はすべて架空のサンプルで、遺跡発掘風のデザインです。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,51 +64,67 @@ body{
 /* ===== レイアウト ===== */
 .app{position:relative;z-index:1;min-height:100vh;min-height:100svh;
   display:grid;grid-template-rows:auto 1fr auto auto;
-  padding:max(14px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom));
+  padding:max(12px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom));
   max-width:760px;margin:0 auto;gap:10px}
 .hd{text-align:center;padding:2px 34px 0}
-.title{margin:0;font-family:var(--font-logo);font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.1;letter-spacing:.12em;
+.title{margin:0;font-family:var(--font-logo);font-weight:400;font-size:clamp(32px,8vw,50px);line-height:1.1;letter-spacing:.12em;
   color:var(--neon-core);
   text-shadow:0 0 1px #fff,0 0 6px rgba(255,59,92,.95),0 0 16px var(--neon-glow),0 0 34px rgba(255,59,92,.7)}
 .lead{margin:6px 0 0;font-size:clamp(12px,3.3vw,15px);font-weight:700;line-height:1.6;color:#f6d9b0;
   text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9)}
 .lead span{display:inline-block}
 
-/* ===== 発掘区画 ===== */
-.pit{display:flex;align-items:center;justify-content:center;min-height:0;overflow:clip;padding:6px 0}
-.tablet{position:relative;width:min(100%,600px);
-  padding:14px 14px 16px;
+/* ===== 発掘区画（石板） =====
+   石板の質感・欠け・光は ::before に描く。
+   プレイヤーの祖先要素に clip-path / filter を掛けないため（本番の YouTube プレイヤーを加工しない）。 */
+.pit{display:flex;align-items:center;justify-content:center;min-height:0;padding:4px 0}
+.tablet{position:relative;width:100%;padding:10px}
+.tablet::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .42  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
     linear-gradient(160deg,#4f4340 0%,#2f2624 55%,#1c1514 100%);
-  clip-path:polygon(2% 0,30% 1%,62% 0,97% 1.5%,100% 6%,99.4% 40%,100% 78%,98.5% 100%,60% 99%,24% 100%,1.5% 98.5%,0 70%,.6% 30%,0 4%);
-  filter:drop-shadow(0 0 calc(4px + 22px*var(--pulse)) rgba(255,59,92,calc(.25 + .6*var(--pulse))));
-}
-.tablet::before{ /* 石の縁の欠け・掘り跡 */
-  content:"";position:absolute;inset:6px;border:1px solid rgba(255,228,232,.08);border-radius:4px;pointer-events:none}
-.face{position:relative;display:grid;gap:8px;justify-items:center;text-align:center;padding:10px 8px 6px;
-  border-radius:6px;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.45))}
+  clip-path:polygon(2% 0,30% .6%,62% 0,97% 1%,100% 4%,99.6% 40%,100% 78%,99% 100%,60% 99.4%,24% 100%,1% 99%,0 70%,.4% 30%,0 3%);
+  filter:drop-shadow(0 0 calc(4px + 22px*var(--pulse)) rgba(255,59,92,calc(.25 + .6*var(--pulse))))}
+.stage{position:relative;z-index:1;display:grid;gap:10px;justify-items:center}
+
+/* ===== 動画画面（デモではダミー。本番はここに YouTube の iframe） ===== */
+.screen-frame{width:min(100%,640px);padding:3px;border-radius:10px;
+  background:linear-gradient(180deg,#1a1210,#0c0807);
+  box-shadow:0 0 0 1px rgba(248,179,187,.28),0 0 calc(6px + 20px*var(--pulse)) rgba(255,59,92,calc(.25 + .5*var(--pulse)))}
+.screen{position:relative;width:100%;aspect-ratio:16/9;min-height:180px;border-radius:7px;overflow:hidden;background:#000;cursor:pointer;
+  font-family:"Roboto","Noto Sans JP",system-ui,sans-serif}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* YouTube のタイトル表示をまねた帯（プレイヤー自身の表示の再現。本番では YouTube が出す） */
+.yt-top{position:absolute;left:0;right:0;top:0;display:flex;gap:9px;align-items:flex-start;padding:10px 12px 26px;
+  background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,0) 100%);
+  opacity:0;transition:opacity .45s ease;pointer-events:none}
+.yt-top.show{opacity:1;transition-duration:.15s}
+.yt-ava{flex:0 0 auto;width:32px;height:32px;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#e9d2d6 0 26%,transparent 27%),radial-gradient(circle at 50% 100%,#e9d2d6 0 42%,transparent 43%),#6a4a50}
+.yt-txt{min-width:0;flex:1 1 auto;text-align:left}
+.yt-txt p{margin:0;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.8)}
+.yt-note{font-size:10px;line-height:1.35;color:#ffd9a0 !important}
+.yt-title{font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yt-ch{font-size:11.5px;line-height:1.35;color:#ddd !important}
+.demo-tag{position:absolute;right:6px;bottom:6px;margin:0;padding:2px 6px;border-radius:4px;
+  font-size:10px;line-height:1.3;color:#fff3c4;background:rgba(0,0,0,.6);border:1px dashed rgba(254,188,92,.6);pointer-events:none}
+
+/* ===== 出土スペース（プレイヤーの外。土はこの中だけ） ===== */
+.site{position:relative;width:min(100%,640px);min-height:140px;border-radius:10px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.5));
+  box-shadow:inset 0 0 0 1px rgba(254,188,92,.16)}
+.face{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;padding:12px 10px}
 .face::before{ /* 刻まれた「魂」 */
   content:"魂";position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
-  font-family:var(--font-logo);font-size:clamp(120px,40vw,220px);line-height:1;color:rgba(255,59,92,.07)}
-.find-no{margin:0;font-family:var(--font-en);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--accent);min-height:1.5em}
-.find-name{margin:0;font-family:var(--font-logo);font-weight:400;font-size:clamp(20px,5.4vw,28px);line-height:1.25;min-height:1.25em;
+  font-family:var(--font-logo);font-size:clamp(90px,26vw,180px);line-height:1;color:rgba(255,59,92,.07)}
+.find-no{margin:0;font-family:var(--font-en);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--accent)}
+.find-name{margin:0;font-family:var(--font-logo);font-weight:400;font-size:clamp(20px,5.4vw,28px);line-height:1.25;
   color:var(--neon-core);text-shadow:0 0 8px rgba(255,59,92,.8),0 0 20px rgba(255,59,92,.5)}
-.find-video{position:relative;width:min(100%,calc((100svh - 480px)*1.7778));min-width:min(100%,240px);aspect-ratio:16/9;
-  border-radius:8px;overflow:hidden;border:1px solid rgba(248,179,187,.35);
-  background:radial-gradient(80% 90% at 50% 40%,#2a0b12,#0d0507);
-  display:grid;place-items:center;align-content:center;gap:6px;padding:10px}
-.find-video .playmark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
-  border:2px solid var(--neon);box-shadow:0 0 12px rgba(255,59,92,.7),inset 0 0 10px rgba(255,59,92,.4)}
-.find-video .playmark::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--neon-core)}
-.find-title span{display:inline-block}
-.find-title{margin:0;font-weight:900;font-size:clamp(12px,3.4vw,15px);line-height:1.45;color:var(--text);min-height:1.45em}
-.find-embed{margin:0;font-size:11px;color:var(--muted);line-height:1.4}
-.find-x{margin:0;display:flex;align-items:center;gap:8px;font-family:var(--font-en);font-weight:600;font-size:13px;color:var(--text);min-height:1.6em;flex-wrap:wrap;justify-content:center}
+.find-x{margin:0;display:flex;align-items:center;gap:8px;font-family:var(--font-en);font-weight:600;font-size:13px;color:var(--text);flex-wrap:wrap;justify-content:center}
 .find-x .xlogo{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#000;border:1px solid rgba(255,255,255,.3);font-size:13px;font-family:system-ui,sans-serif}
 .find-x small{font-family:var(--font-ja);font-weight:400;font-size:11px;color:var(--muted)}
 .face > *{opacity:0}
-.tablet.dug .face > *,.tablet.digging .face > *{opacity:1;transition:opacity .5s}
+.site.dug .face > *,.site.digging .face > *{opacity:1;transition:opacity .5s}
 
 /* 土（覆い） */
 .soil{position:absolute;inset:8px;border-radius:8px;overflow:hidden;
@@ -128,9 +144,9 @@ body{
   text-shadow:0 0 calc(6px + 26px*var(--pulse)) rgba(255,59,92,calc(.2 + .7*var(--pulse)));
   filter:blur(1.2px)}
 .soil svg.cracks{position:absolute;inset:0;width:100%;height:100%;opacity:calc(.25 + .75*var(--pulse))}
-.tablet.digging .soil{animation:sweep var(--dig-ms,1200ms) cubic-bezier(.4,.1,.5,1) forwards}
-.tablet.dug .soil{clip-path:inset(0 0 0 100%);visibility:hidden}
-.tablet.burying .soil{visibility:visible;animation:bury .45s ease-in forwards}
+.site.digging .soil{animation:sweep var(--dig-ms,1200ms) cubic-bezier(.4,.1,.5,1) forwards}
+.site.dug .soil{clip-path:inset(0 0 0 100%);visibility:hidden}
+.site.burying .soil{visibility:visible;animation:bury .45s ease-in forwards}
 @keyframes sweep{
   0%{clip-path:inset(0 0 0 0)} 18%{clip-path:inset(0 0 0 6%)} 40%{clip-path:inset(0 0 0 32%)}
   62%{clip-path:inset(0 0 0 55%)} 82%{clip-path:inset(0 0 0 82%)} 100%{clip-path:inset(0 0 0 100%)}}
@@ -138,7 +154,7 @@ body{
 
 /* 刷毛 */
 .brush{position:absolute;top:30%;left:0;width:70px;height:110px;opacity:0;pointer-events:none;z-index:3;transform-origin:50% 100%}
-.tablet.digging .brush{animation:brush var(--dig-ms,1200ms) ease-in-out forwards}
+.site.digging .brush{animation:brush var(--dig-ms,1200ms) ease-in-out forwards}
 @keyframes brush{
   0%{opacity:0;left:-4%;top:12%;transform:rotate(-28deg)}
   8%{opacity:1}
@@ -152,7 +168,6 @@ body{
 .debris i{position:absolute;width:var(--s);height:var(--s);border-radius:40% 60% 50% 45%;background:var(--c);opacity:0;
   animation:fall .9s cubic-bezier(.3,.1,.7,1) var(--d) forwards}
 @keyframes fall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
-
 /* ===== 操作 ===== */
 .ctrl{display:grid;gap:8px;padding:10px 12px 12px;border-radius:14px;
   background:linear-gradient(180deg,rgba(30,12,8,.78),rgba(16,6,6,.88));
@@ -193,17 +208,56 @@ button:focus-visible,.seek:focus-visible{outline:3px solid var(--neon-core);outl
 .btn-next svg{width:18px;height:18px;fill:currentColor}
 .btn-next:active{transform:translateY(3px);box-shadow:0 0 0 1px rgba(248,179,187,.4),0 1px 0 #120a09}
 .note{margin:0;text-align:center;font-size:11px;color:var(--muted);text-shadow:0 1px 4px #000}
+/* 出土スペース用に土・刷毛を調整 */
+.soil{inset:0;border-radius:10px}
+.soil .seep b{font-size:clamp(70px,22vw,150px)}
+.brush{top:0;width:auto;height:min(110px,78%);aspect-ratio:70/110}
+.brush svg{width:100%;height:100%;display:block}
+@keyframes brush{
+  0%{opacity:0;left:-6%;top:-6%;transform:rotate(-28deg)}
+  8%{opacity:1}
+  20%{left:12%;top:24%;transform:rotate(18deg)}
+  36%{left:26%;top:-2%;transform:rotate(-24deg)}
+  52%{left:44%;top:26%;transform:rotate(20deg)}
+  68%{left:60%;top:0%;transform:rotate(-20deg)}
+  84%{left:78%;top:22%;transform:rotate(16deg);opacity:1}
+  100%{left:92%;top:-4%;transform:rotate(-30deg);opacity:0}}
+
+/* ===== 操作 ===== */
+.ctrl{width:100%}
 
 @media (min-width:700px){
-  .app{gap:14px}
-  .tablet{padding:18px 20px 20px}
+  .app{gap:12px}
   .btn-next{padding:0 20px}
+}
+/* 幅の狭いスマホ：動画画面の幅 320px を確保するため余白を詰める */
+@media (max-width:380px){
+  .app{padding-left:10px;padding-right:10px}
+  .tablet{padding:6px}
+}
+/* 背の低いスマホ：1画面に収める */
+@media (max-width:899px) and (max-height:700px){
+  .app{gap:8px}
+  .title{font-size:28px}
+  .lead{margin-top:2px;line-height:1.45}
+  .site{min-height:112px}
+}
+/* PC：プレイヤーの横に出土スペース */
+@media (min-width:900px){
+  .app{max-width:1060px}
+  .tablet{width:auto;padding:16px 18px}
+  .stage{grid-template-columns:auto 280px;align-items:stretch;gap:16px}
+  .screen-frame{width:clamp(320px,min(calc((100svh - 410px)*1.7778),calc(100vw - 420px)),680px)}
+  .site{width:280px;min-height:0}
+  .find-name{font-size:30px}
+  .ctrl{width:min(100%,760px);justify-self:center}
 }
 @media (prefers-reduced-motion:reduce){
   .scene .light,.torch .fire,.btn-play[aria-busy="true"]{animation:none}
   .brush,.debris{display:none}
-  .tablet.digging .soil{animation:fade var(--dig-ms,250ms) linear forwards}
-  .tablet.burying .soil{animation:none;clip-path:inset(0)}
+  .site.digging .soil{animation:fade var(--dig-ms,250ms) linear forwards}
+  .site.burying .soil{animation:none;clip-path:inset(0)}
+  .yt-top{transition:none}
   @keyframes fade{to{opacity:0}}
 }
 </style>
@@ -243,40 +297,55 @@ button:focus-visible,.seek:focus-visible{outline:3px solid var(--neon-core);outl
   </header>
 
   <main class="pit">
-    <section class="tablet" id="tablet" aria-label="出土品">
-      <div class="face" id="face" inert>
-        <p class="find-no" id="fNo"></p>
-        <p class="find-name" id="fName"></p>
-        <div class="find-video">
-          <span class="playmark" aria-hidden="true"></span>
-          <p class="find-title" id="fTitle"></p>
-          <p class="find-embed">ここに応募動画（YouTube 埋め込み）が入ります</p>
+    <section class="tablet" id="tablet" aria-label="発掘区画">
+      <div class="stage">
+        <!-- 本番：この .screen の中身を YouTube IFrame Player（controls=0）に置き換える。上には何も重ねない -->
+        <div class="screen-frame">
+          <div class="screen" id="screen" role="img" aria-label="動画画面（デモ用のダミー）">
+            <canvas id="viz" aria-hidden="true"></canvas>
+            <div class="yt-top show" id="ytTop" aria-hidden="true">
+              <span class="yt-ava"></span>
+              <div class="yt-txt">
+                <p class="yt-note">（ここに YouTube の動画タイトルとチャンネル名が表示されます）</p>
+                <p class="yt-title" id="ytTitle"></p>
+                <p class="yt-ch" id="ytCh"></p>
+              </div>
+            </div>
+            <p class="demo-tag" aria-hidden="true">デモ：本番はここに YouTube プレイヤー</p>
+          </div>
         </div>
-        <p class="find-x"><span class="xlogo" aria-hidden="true">𝕏</span><span id="fX"></span></p>
+
+        <section class="site" id="site" aria-label="出土スペース">
+          <div class="face" id="face" inert>
+            <p class="find-no" id="fNo"></p>
+            <p class="find-name" id="fName"></p>
+            <p class="find-x"><span class="xlogo" aria-hidden="true">𝕏</span><span id="fX"></span></p>
+          </div>
+          <div class="soil" aria-hidden="true">
+            <svg class="cracks" viewBox="0 0 600 340" preserveAspectRatio="none">
+              <g fill="none" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round" style="filter:drop-shadow(0 0 4px #ff3b5c)">
+                <path d="M300 60 L284 110 L310 150 L292 200 L318 250 L300 300"/>
+                <path d="M310 150 L360 170 L410 160 L452 190"/>
+                <path d="M292 200 L240 214 L196 200 L150 226"/>
+                <path d="M318 250 L362 268 L392 300"/>
+                <path d="M284 110 L236 96 L200 70"/>
+              </g>
+            </svg>
+            <div class="seep"><b>魂</b></div>
+          </div>
+          <div class="brush" aria-hidden="true">
+            <svg viewBox="0 0 70 110">
+              <rect x="29" y="0" width="12" height="58" rx="5" fill="#8a5a2e"/>
+              <rect x="29" y="0" width="5" height="58" rx="2.5" fill="#b07a42"/>
+              <rect x="22" y="56" width="26" height="12" rx="2" fill="#c9a24a"/>
+              <path d="M20 68 H50 L58 108 H12 Z" fill="#e8d3a6"/>
+              <path d="M20 68 H50 L58 108 H12 Z" fill="none" stroke="#6b5130" stroke-width="1.5"/>
+              <g stroke="#a88a58" stroke-width="1.2"><path d="M24 70 L18 106"/><path d="M30 70 L28 106"/><path d="M36 70 L36 106"/><path d="M42 70 L44 106"/><path d="M47 70 L53 106"/></g>
+            </svg>
+          </div>
+          <div class="debris" id="debris" aria-hidden="true"></div>
+        </section>
       </div>
-      <div class="soil" aria-hidden="true">
-        <svg class="cracks" viewBox="0 0 600 340" preserveAspectRatio="none">
-          <g fill="none" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round" style="filter:drop-shadow(0 0 4px #ff3b5c)">
-            <path d="M300 60 L284 110 L310 150 L292 200 L318 250 L300 300"/>
-            <path d="M310 150 L360 170 L410 160 L452 190"/>
-            <path d="M292 200 L240 214 L196 200 L150 226"/>
-            <path d="M318 250 L362 268 L392 300"/>
-            <path d="M284 110 L236 96 L200 70"/>
-          </g>
-        </svg>
-        <div class="seep"><b>魂</b></div>
-      </div>
-      <div class="brush" aria-hidden="true">
-        <svg viewBox="0 0 70 110" width="70" height="110">
-          <rect x="29" y="0" width="12" height="58" rx="5" fill="#8a5a2e"/>
-          <rect x="29" y="0" width="5" height="58" rx="2.5" fill="#b07a42"/>
-          <rect x="22" y="56" width="26" height="12" rx="2" fill="#c9a24a"/>
-          <path d="M20 68 H50 L58 108 H12 Z" fill="#e8d3a6"/>
-          <path d="M20 68 H50 L58 108 H12 Z" fill="none" stroke="#6b5130" stroke-width="1.5"/>
-          <g stroke="#a88a58" stroke-width="1.2"><path d="M24 70 L18 106"/><path d="M30 70 L28 106"/><path d="M36 70 L36 106"/><path d="M42 70 L44 106"/><path d="M47 70 L53 106"/></g>
-        </svg>
-      </div>
-      <div class="debris" id="debris" aria-hidden="true"></div>
     </section>
   </main>
 
@@ -297,7 +366,7 @@ button:focus-visible,.seek:focus-visible{outline:3px solid var(--neon-core);outl
       </button>
     </div>
   </section>
-  <p class="note">デモ用のサンプルです</p>
+  <p class="note">デモ用のサンプルです（音・映像・投稿者はすべて架空。本番は動画画面に応募作の YouTube プレイヤーが入ります）</p>
   <p class="sr-only" id="live" aria-live="polite"></p>
 </div>
 
@@ -307,18 +376,26 @@ button:focus-visible,.seek:focus-visible{outline:3px solid var(--neon-core);outl
 
 /* ---------- 架空のサンプル作品（実在の人物・曲とは無関係） ---------- */
 const WORKS = [
-  { name:"サンプル歌い手A", x:"sample_a", title:"【歌ってみた】サンプル曲 No.1", bpm:92,  root:62, mode:"major", prog:[0,4,5,3], lead:"vowelA", drum:"ballad", seed:11 },
-  { name:"サンプル歌い手B", x:"sample_b", title:"【歌ってみた】サンプル曲 No.2", bpm:128, root:57, mode:"minor", prog:[0,5,2,6], lead:"square", drum:"four",   seed:23 },
-  { name:"サンプル歌い手C", x:"sample_c", title:"【歌ってみた】サンプル曲 No.3", bpm:76,  root:63, mode:"major", prog:[0,5,3,4], lead:"tri",    drum:"soft",   seed:37 },
-  { name:"サンプル歌い手D", x:"sample_d", title:"【歌ってみた】サンプル曲 No.4", bpm:140, root:66, mode:"minor", prog:[0,6,5,6], lead:"saw",    drum:"rock",   seed:41 },
-  { name:"サンプル歌い手E", x:"sample_e", title:"【歌ってみた】サンプル曲 No.5", bpm:108, root:55, mode:"major", prog:[3,4,2,5], lead:"organ",  drum:"hip",    seed:59 },
-  { name:"サンプル歌い手F", x:"sample_f", title:"【歌ってみた】サンプル曲 No.6", bpm:118, root:60, mode:"minor", prog:[0,2,6,5], lead:"vowelO", drum:"dance",  seed:73 },
+  { name:"サンプル歌い手A", x:"sample_a", title:"【歌ってみた】サンプル曲 No.1", hue:350, bpm:92,  root:62, mode:"major", prog:[0,4,5,3], lead:"vowelA", drum:"ballad", seed:11 },
+  { name:"サンプル歌い手B", x:"sample_b", title:"【歌ってみた】サンプル曲 No.2", hue:20,  bpm:128, root:57, mode:"minor", prog:[0,5,2,6], lead:"square", drum:"four",   seed:23 },
+  { name:"サンプル歌い手C", x:"sample_c", title:"【歌ってみた】サンプル曲 No.3", hue:205, bpm:76,  root:63, mode:"major", prog:[0,5,3,4], lead:"tri",    drum:"soft",   seed:37 },
+  { name:"サンプル歌い手D", x:"sample_d", title:"【歌ってみた】サンプル曲 No.4", hue:285, bpm:140, root:66, mode:"minor", prog:[0,6,5,6], lead:"saw",    drum:"rock",   seed:41 },
+  { name:"サンプル歌い手E", x:"sample_e", title:"【歌ってみた】サンプル曲 No.5", hue:42,  bpm:108, root:55, mode:"major", prog:[3,4,2,5], lead:"organ",  drum:"hip",    seed:59 },
+  { name:"サンプル歌い手F", x:"sample_f", title:"【歌ってみた】サンプル曲 No.6", hue:165, bpm:118, root:60, mode:"minor", prog:[0,2,6,5], lead:"vowelO", drum:"dance",  seed:73 },
 ];
+
+/* ---------- 本番の想定（YouTube IFrame Player API） ----------
+   new YT.Player(el, { videoId, playerVars:{ controls:0, playsinline:1, rel:0 } })
+   再生ボタン → player.playVideo() / player.pauseVideo()
+   シークバー → 表示: getCurrentTime()/getDuration()、操作: seekTo(秒, true)（時間の数字は出さない）
+   次の曲へ   → player.loadVideoById(次の videoId)
+   タイトル帯はプレイヤー自身が出す（このデモの .yt-top はその再現）。上に要素を重ねない。 */
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
-const tablet=$("tablet"), face=$("face"), seek=$("seek"), btnPlay=$("play"), btnDig=$("dig"), btnNext=$("next"), live=$("live"), debris=$("debris");
+const site=$("site"), face=$("face"), seek=$("seek"), btnPlay=$("play"), btnDig=$("dig"), btnNext=$("next"), live=$("live"), debris=$("debris");
+const screen=$("screen"), canvas=$("viz"), ytTop=$("ytTop");
 
 /* ---------- シャッフルバッグ（Fisher–Yates） ---------- */
 let bag = [], lastIdx = -1;
@@ -501,14 +578,14 @@ async function render(w){
 const cache = new Map();
 function getBuffer(i){ if(!cache.has(i)) cache.set(i, render(WORKS[i])); return cache.get(i); }
 
-/* ---------- 再生エンジン ---------- */
+/* ---------- 再生エンジン（デモ：Web Audio の合成音） ---------- */
 let ctx=null, analyser=null, src=null, token=0;
-const st = { idx:-1, playing:false, offset:0, startedAt:0, dur:1, loading:false, dragging:false, dug:false, digging:false };
+const st = { idx:-1, playing:false, offset:0, startedAt:0, dur:1, loading:false, dragging:false, dug:false, digging:false, started:false };
 
 function ensureCtx(){
   if (!ctx){
     ctx = new (window.AudioContext||window.webkitAudioContext)();
-    analyser = ctx.createAnalyser(); analyser.fftSize=1024; analyser.connect(ctx.destination);
+    analyser = ctx.createAnalyser(); analyser.fftSize=1024; analyser.smoothingTimeConstant=.75; analyser.connect(ctx.destination);
   }
   if (ctx.state!=="running") ctx.resume();   // クリック／キー操作の中で呼ぶ
 }
@@ -525,16 +602,17 @@ async function startAt(offset){
   st.dur = buf.duration;
   offset = Math.max(0, Math.min(offset, st.dur-0.05));
   src = ctx.createBufferSource(); src.buffer = buf; src.connect(analyser);
-  src.onended = () => { if (myTok===token){ st.playing=false; st.offset=st.dur; src=null; syncPlayBtn(); } };  // 終わったら止まる（自動で次へ行かない）
+  src.onended = () => { if (myTok===token){ st.playing=false; st.offset=st.dur; src=null; syncPlayBtn(); showBar(); } };  // 終わったら止まる（自動で次へ行かない）
   st.startedAt = ctx.currentTime - offset;
   src.start(0, offset);
-  st.playing = true; syncPlayBtn();
-  getBuffer(peek());   // 次に出る曲を先に書き出しておく
+  st.playing = true; st.started = true; syncPlayBtn();
+  showBar(3000);          // 本物の YouTube と同じく、再生開始から約3秒でタイトル帯が消える
+  getBuffer(peek());      // 次に出る曲を先に書き出しておく
 }
-function pause(){ if(!st.playing) return; st.offset = pos(); stopSrc(); st.playing=false; syncPlayBtn(); }
+function pause(){ if(!st.playing) return; st.offset = pos(); stopSrc(); st.playing=false; syncPlayBtn(); showBar(); }
 function togglePlay(){
   ensureCtx();
-  if (st.playing || st.loading){ if(st.loading){ token++; setLoading(false); } pause(); return; }
+  if (st.playing || st.loading){ if(st.loading){ token++; setLoading(false); } pause(); showBar(); return; }
   if (st.offset >= st.dur-0.06) st.offset = 0;
   startAt(st.offset);
 }
@@ -546,13 +624,25 @@ function nextSong(){
   startAt(0);
 }
 function selectSong(i){
-  st.idx=i; st.offset=0; st.dur = compose(WORKS[i]).dur;
+  st.idx=i; st.offset=0; st.started=false; st.dur = compose(WORKS[i]).dur;
   seek.value=0; root.style.setProperty("--p","0%"); syncPlayBtn();
+  $("ytTitle").textContent = WORKS[i].title;
+  $("ytCh").textContent = WORKS[i].name;
+  showBar();
+  needStill = true;
 }
 function setLoading(v){ st.loading=v; btnPlay.setAttribute("aria-busy", v?"true":"false"); }
 function syncPlayBtn(){
   btnPlay.dataset.state = st.playing ? "playing" : "paused";
   btnPlay.setAttribute("aria-label", st.playing ? "一時停止" : "再生");
+}
+
+/* ---------- タイトル帯（YouTube の表示のまね） ---------- */
+let barTimer = 0;
+function showBar(hideAfterMs){
+  clearTimeout(barTimer);
+  ytTop.classList.add("show");
+  if (hideAfterMs) barTimer = setTimeout(()=>{ if (st.playing) ytTop.classList.remove("show"); }, hideAfterMs);
 }
 
 /* ---------- シークバー（時間表示なし） ---------- */
@@ -565,13 +655,12 @@ seek.addEventListener("change", ()=>{
 });
 window.addEventListener("pointerup", ()=>{ if(st.dragging){ setTimeout(()=>{ st.dragging=false; },0); } });
 
-/* ---------- 発掘の演出 ---------- */
+/* ---------- 発掘の演出（出土スペースの中だけで起きる） ---------- */
 function fillFind(){
   const w = WORKS[st.idx], no = String(st.idx+1).padStart(2,"0");
   $("fNo").textContent = "出土品 No." + no;
   $("fName").textContent = w.name;
-  const tt=$("fTitle"); tt.textContent=""; const a=document.createElement("span"); a.textContent=w.title; const b=document.createElement("span"); b.textContent="／ "+w.name; tt.append(a," ",b);
-  $("fX").innerHTML = "";
+  $("fX").textContent = "";
   const t = document.createElement("span"); t.textContent = "x.com/" + w.x;
   const sm = document.createElement("small"); sm.textContent = "（デモのためリンクなし）";
   $("fX").append(t, sm);
@@ -580,16 +669,16 @@ function dig(){
   if (st.dug || st.digging) return;
   fillFind();
   const ms = reduceMotion.matches ? 250 : 1200;
-  tablet.style.setProperty("--dig-ms", ms+"ms");
-  tablet.classList.remove("burying"); tablet.classList.add("digging");
+  site.style.setProperty("--dig-ms", ms+"ms");
+  site.classList.remove("burying"); site.classList.add("digging");
   st.digging = true; btnDig.setAttribute("aria-disabled","true");
   if (!reduceMotion.matches) spawnDebris(ms);
   setTimeout(()=>{
     if (!st.digging) return;
     st.digging=false; st.dug=true;
-    tablet.classList.remove("digging"); tablet.classList.add("dug");
+    site.classList.remove("digging"); site.classList.add("dug");
     face.inert = false;
-    live.textContent = WORKS[st.idx].name + " の作品が出土しました";
+    live.textContent = WORKS[st.idx].name + " が出土しました";
   }, ms);
 }
 function spawnDebris(ms){
@@ -597,7 +686,7 @@ function spawnDebris(ms){
   const cols=["#5a3320","#7a5640","#3c1e11","#8a6248","#4a2716"];
   for (let i=0;i<34;i++){
     const f = i/34, el=document.createElement("i");
-    el.style.cssText = `left:${6+f*86}%;top:${15+Math.random()*60}%;--s:${3+Math.random()*7}px;--c:${cols[i%5]};--d:${(f*ms*.9)|0}ms;--dx:${(Math.random()*80-30)|0}px;--dy:${(60+Math.random()*120)|0}px;--r:${(Math.random()*360)|0}deg`;
+    el.style.cssText = `left:${6+f*86}%;top:${10+Math.random()*60}%;--s:${3+Math.random()*7}px;--c:${cols[i%5]};--d:${(f*ms*.9)|0}ms;--dx:${(Math.random()*40-20)|0}px;--dy:${(50+Math.random()*110)|0}px;--r:${(Math.random()*360)|0}deg`;
     debris.appendChild(el);
   }
   setTimeout(()=>{ debris.textContent=""; }, ms+1000);
@@ -605,26 +694,80 @@ function spawnDebris(ms){
 function rebury(){
   st.dug=false; st.digging=false;
   face.inert = true; btnDig.removeAttribute("aria-disabled");
-  tablet.classList.remove("dug","digging"); debris.textContent="";
-  void tablet.offsetWidth;
-  tablet.classList.add("burying");
-  const clear = ()=>{ ["fNo","fName","fTitle","fX"].forEach(id=>$(id).textContent=""); };
-  setTimeout(()=>{ if(!st.dug && !st.digging){ tablet.classList.remove("burying"); clear(); } }, reduceMotion.matches?0:460);
+  site.classList.remove("dug","digging"); debris.textContent="";
+  void site.offsetWidth;
+  site.classList.add("burying");
+  const clear = ()=>{ ["fNo","fName","fX"].forEach(id=>$(id).textContent=""); };
+  setTimeout(()=>{ if(!st.dug && !st.digging){ site.classList.remove("burying"); clear(); } }, reduceMotion.matches?0:460);
 }
 
-/* ---------- 毎フレーム：シークバーと脈動 ---------- */
-const tbuf = new Float32Array(1024); let pulse=0;
-function frame(){
+/* ---------- ダミー動画画面（canvas） ---------- */
+const g2 = canvas.getContext("2d");
+let cw=0, ch=0, dpr=1, needStill=true;
+function resize(){
+  const r = screen.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio||1);
+  cw = Math.max(1, Math.round(r.width*dpr)); ch = Math.max(1, Math.round(r.height*dpr));
+  canvas.width=cw; canvas.height=ch; needStill=true;
+}
+new ResizeObserver(resize).observe(screen);
+const fbuf = new Uint8Array(512), tbuf = new Float32Array(1024);
+function paint(level, time, live){
+  const w = WORKS[st.idx], h = w.hue, W=cw, H=ch, u=Math.min(W,H);
+  // 背景：曲ごとの色のステージ
+  const bg = g2.createRadialGradient(W*.5,H*.55,0,W*.5,H*.55,Math.max(W,H)*.75);
+  bg.addColorStop(0,`hsl(${h} 55% ${10+14*level}%)`); bg.addColorStop(.6,`hsl(${h} 50% 6%)`); bg.addColorStop(1,"#030102");
+  g2.globalCompositeOperation="source-over"; g2.fillStyle=bg; g2.fillRect(0,0,W,H);
+  // ゆっくり回る光の筋（静かな所でも「映像が動いている」と分かる）
+  g2.save(); g2.translate(W*.5,H*1.05); g2.globalCompositeOperation="lighter";
+  for (let i=0;i<7;i++){
+    const a = -Math.PI/2 + Math.sin(time*.35 + i*1.3)*.75;
+    g2.beginPath(); g2.moveTo(0,0);
+    g2.arc(0,0,H*1.4,a-.05,a+.05); g2.closePath();
+    g2.fillStyle=`hsla(${h+ i*8} 90% 65% / ${.035+.06*level})`; g2.fill();
+  }
+  g2.restore();
+  // 中央の光（音量で脈打つ）
+  const r0 = u*(.16 + .1*level);
+  const orb = g2.createRadialGradient(W*.5,H*.46,0,W*.5,H*.46,r0*2.2);
+  orb.addColorStop(0,`hsla(${h+30} 100% 92% / ${.75+.25*level})`); orb.addColorStop(.25,`hsla(${h} 95% 62% / ${.55})`); orb.addColorStop(1,`hsla(${h} 90% 40% / 0)`);
+  g2.globalCompositeOperation="lighter"; g2.fillStyle=orb; g2.beginPath(); g2.arc(W*.5,H*.46,r0*2.2,0,Math.PI*2); g2.fill();
+  // 下のイコライザー
+  const N = 40, bw = W/N;
+  for (let i=0;i<N;i++){
+    let v;
+    if (live){ const k = Math.floor(Math.pow(i/N,1.6)*180)+2; v = fbuf[k]/255; }
+    else v = .12 + .1*Math.abs(Math.sin(i*.7+st.idx));
+    const bh = Math.max(2*dpr, v*H*.42);
+    g2.fillStyle=`hsla(${h + v*40} 95% ${55+v*20}% / ${.35+.5*v})`;
+    g2.fillRect(i*bw+bw*.18, H-bh, bw*.64, bh);
+  }
+  // 波形
+  g2.lineWidth = Math.max(1.5, 2*dpr); g2.strokeStyle=`hsla(${h+20} 100% 85% / .85)`;
+  g2.shadowColor=`hsl(${h} 100% 60%)`; g2.shadowBlur=10*dpr; g2.beginPath();
+  for (let i=0;i<=120;i++){
+    const x = i/120*W; const s = live ? tbuf[Math.floor(i/120*(tbuf.length-1))] : Math.sin(i*.25)*.05;
+    const y = H*.46 + Math.max(-.3,Math.min(.3,s*.55))*H;
+    i ? g2.lineTo(x,y) : g2.moveTo(x,y);
+  }
+  g2.stroke(); g2.shadowBlur=0; g2.globalCompositeOperation="source-over";
+}
+
+/* ---------- 毎フレーム：シークバー・脈動・動画画面 ---------- */
+let pulse=0, frames=0;
+function frame(now){
   if (st.playing && !st.dragging){
     const p = pos()/st.dur; seek.value = Math.round(p*1000); root.style.setProperty("--p",(p*100).toFixed(2)+"%");
   }
   let target=0;
   if (st.playing && analyser){
+    analyser.getFloatTimeDomainData(tbuf); analyser.getByteFrequencyData(fbuf);
     if (reduceMotion.matches) target=.55;   // 動きは止め、光だけ灯す
-    else { analyser.getFloatTimeDomainData(tbuf); let s=0; for(let i=0;i<tbuf.length;i++) s+=tbuf[i]*tbuf[i]; target=Math.min(1, Math.sqrt(s/tbuf.length)*3.2); }
+    else { let s=0; for(let i=0;i<tbuf.length;i++) s+=tbuf[i]*tbuf[i]; target=Math.min(1, Math.sqrt(s/tbuf.length)*3.2); }
   }
   pulse = reduceMotion.matches ? target : pulse + (target-pulse)*(target>pulse?.45:.12);
   root.style.setProperty("--pulse", pulse.toFixed(3));
+  if (st.playing && !reduceMotion.matches){ paint(pulse, now/1000, true); frames++; }
+  else if (needStill || st.playing){ paint(st.playing ? .55 : (st.started ? pulse : .15), st.idx*2.1, false); needStill=false; }
   requestAnimationFrame(frame);
 }
 
@@ -632,6 +775,7 @@ function frame(){
 btnPlay.addEventListener("click", togglePlay);
 btnDig.addEventListener("click", dig);
 btnNext.addEventListener("click", nextSong);
+screen.addEventListener("click", togglePlay);   // 本物のプレイヤー同様、画面クリックでも再生／停止
 document.addEventListener("keydown", e=>{
   if (e.altKey||e.ctrlKey||e.metaKey) return;
   if (e.code==="Space" || e.key===" "){ e.preventDefault(); if(!e.repeat) togglePlay(); }
@@ -639,11 +783,13 @@ document.addEventListener("keydown", e=>{
 });
 document.addEventListener("keyup", e=>{ if (e.code==="Space" || e.key===" ") e.preventDefault(); });
 
+resize();
 selectSong(draw());
 getBuffer(st.idx);   // 最初の曲を先に書き出しておく（再生はクリックしてから）
 requestAnimationFrame(frame);
 
-window.__hakkutsu = { get ctx(){ return ctx; }, st, WORKS, compose, get bag(){ return bag.slice(); } };
+window.__hakkutsu = { get ctx(){ return ctx; }, st, WORKS, compose, get bag(){ return bag.slice(); },
+  get barShown(){ return ytTop.classList.contains("show"); }, get frames(){ return frames; } };
 })();
 </script>
 </body>
