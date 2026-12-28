@@ -1,4 +1,4 @@
-/* 歌魂GP「発掘」ページ（R-027 / R-028）。デモ v2（_project/design/hakkutsu-demo/）の見た目を引き継ぐ。
+/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033）。デモ v2（_project/design/hakkutsu-demo/）の見た目を引き継ぐ。
    規約（D-046）: プレイヤー（#player とその祖先）には clip-path / filter / opacity / transform / mask を掛けない。
    プレイヤーの上には何も重ねない。プレイヤーは 200×200px 以上。 */
 :root{
@@ -90,11 +90,12 @@ body{
   text-shadow:0 0 8px rgba(255,59,92,.8)}
 .screen .msg .m2{font-size:12px;line-height:1.6;color:var(--muted)}
 
-/* ===== 出土スペース（プレイヤーの外。土はこの中だけ） ===== */
-.site{position:relative;width:min(100%,640px);min-height:140px;border-radius:10px;overflow:hidden;
+/* ===== 発掘スペース（プレイヤーの外。土はこの中だけ） ===== */
+/* 発掘した作品の情報（.face）は流れの中に置き、名前が長いときや応援ボタンが入ったときは発掘スペースごと伸ばす（R-033-e） */
+.site{position:relative;display:grid;width:min(100%,640px);min-height:188px;border-radius:10px;overflow:hidden;
   background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.5));
   box-shadow:inset 0 0 0 1px rgba(254,188,92,.16)}
-.face{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;padding:12px 10px}
+.face{position:relative;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;padding:12px 10px}
 .face::before{content:"魂";position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
   font-family:var(--font-logo);font-size:clamp(90px,26vw,180px);line-height:1;color:rgba(255,59,92,.07)}
 .find-no{margin:0;font-family:var(--font-en);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--accent)}
@@ -106,6 +107,14 @@ body{
   display:inline-block;min-height:44px;line-height:44px;padding:0 4px;overflow-wrap:anywhere;position:relative;z-index:1}
 .find-x a:focus-visible{outline:3px solid var(--neon-core);outline-offset:2px;border-radius:6px}
 .find-x small{font-family:var(--font-ja);font-weight:400;font-size:11px;color:var(--muted)}
+/* 応援コメントを送る（発掘後だけ DOM に入る。副ボタン＝枠線） */
+.find-cheer{margin:0;max-width:100%}
+.find-cheer:empty{display:none}
+.cheer{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:0 18px;border-radius:999px;
+  font-weight:700;font-size:14px;line-height:1.3;color:var(--neon-core);text-decoration:none;text-align:center;
+  background:rgba(10,4,4,.55);box-shadow:inset 0 0 0 1.5px var(--neon),0 0 14px rgba(255,59,92,.35)}
+.cheer:hover{background:rgba(255,59,92,.18)}
+.cheer:focus-visible{outline:3px solid var(--neon-core);outline-offset:2px}
 .face > *{opacity:0}
 .site.dug .face > *,.site.digging .face > *{opacity:1;transition:opacity .5s}
 
@@ -192,6 +201,29 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   box-shadow:0 0 0 1px rgba(248,179,187,.4),0 4px 0 #120a09;display:flex;align-items:center;gap:6px}
 .btn-next svg{width:18px;height:18px;fill:currentColor}
 .btn-next:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 1px rgba(248,179,187,.4),0 1px 0 #120a09}
+/* ===== 初回チュートリアル（R-033）：操作部のボタンを光らせ、吹き出しで説明する =====
+   表示中はプレイヤー（iframe）がまだ無い（app.js が閉じてから読み込む）。 */
+.coach{position:fixed;inset:0;z-index:50}
+.coach-spot{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;
+  box-shadow:0 0 0 200vmax rgba(6,2,3,.76),0 0 0 3px var(--neon-core),0 0 22px 6px rgba(255,59,92,.85);
+  transition:left .25s,top .25s,width .25s,height .25s,border-radius .25s;
+  animation:coach-glow 1.4s ease-in-out infinite alternate}
+@keyframes coach-glow{to{box-shadow:0 0 0 200vmax rgba(6,2,3,.76),0 0 0 3px var(--accent),0 0 34px 12px rgba(255,120,60,.9)}}
+.coach-target:disabled{filter:none}
+.coach-tip{position:fixed;left:12px;top:12px;width:min(340px,calc(100vw - 24px));max-width:calc(100vw - 24px);padding:14px 16px 12px;border-radius:16px;
+  background:#1d0c09;border:1px solid rgba(254,188,92,.55);color:var(--text);
+  box-shadow:0 12px 40px rgba(0,0,0,.75),0 0 22px rgba(255,59,92,.35)}
+.coach-arrow{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;background:#1d0c09;transform:rotate(45deg)}
+.coach-tip[data-side="above"] .coach-arrow{top:100%;margin-top:-8px;border-right:1px solid rgba(254,188,92,.55);border-bottom:1px solid rgba(254,188,92,.55)}
+.coach-tip[data-side="below"] .coach-arrow{bottom:100%;margin-bottom:-8px;border-left:1px solid rgba(254,188,92,.55);border-top:1px solid rgba(254,188,92,.55)}
+.coach-count{margin:0 0 4px;font-family:var(--font-en);font-weight:700;font-size:12px;letter-spacing:.15em;color:var(--accent)}
+.coach-text{margin:0;font-size:15px;font-weight:700;line-height:1.7;overflow-wrap:anywhere}
+.coach-btns{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:12px}
+.coach-skip,.coach-go{min-height:44px;border-radius:999px;font-size:15px}
+.coach-skip{padding:0 16px;background:transparent;color:var(--muted);font-weight:700;box-shadow:inset 0 0 0 1px rgba(212,182,188,.5)}
+.coach-go{padding:0 24px;background:var(--grad-hot);color:#1a0505;font-weight:900;box-shadow:0 3px 0 #7a1a1a}
+.coach-skip:hover{color:var(--text)}
+
 .note{margin:0;min-height:1.5em;text-align:center;font-size:11px;line-height:1.5;color:var(--muted);text-shadow:0 1px 4px #000}
 
 @media (min-width:700px){
@@ -206,9 +238,10 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   .app{gap:8px}
   .title{font-size:28px}
   .lead{margin-top:2px;line-height:1.45}
-  .site{min-height:112px}
+  .site{min-height:172px}
+  .face{gap:4px;padding:8px 10px}
 }
-/* PC：プレイヤーの横に出土スペース */
+/* PC：プレイヤーの横に発掘スペース */
 @media (min-width:900px){
   .app{max-width:1060px}
   .tablet{width:auto;padding:16px 18px}
@@ -224,5 +257,6 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   .site.digging .soil{animation:fade var(--dig-ms,250ms) linear forwards}
   .site.burying .soil{animation:none;clip-path:inset(0)}
   .site .face > *{transition:none !important}
+  .coach-spot{animation:none;transition:none}
   @keyframes fade{to{opacity:0}}
 }

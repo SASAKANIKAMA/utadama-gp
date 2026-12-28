@@ -1,4 +1,4 @@
-/* 歌魂GP「発掘」ページ（R-027 / R-028）
+/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033）
  *
  * DATA_URL に、Apps Script（_project/gas/hakkutsu.gs）をウェブアプリとして公開した URL を入れる。
  * 空のあいだは「ただいま発掘の準備中です」と表示し、ボタンは押せない。
@@ -15,6 +15,14 @@ const X_RE    = /^https:\/\/x\.com\/([A-Za-z0-9_]{1,15})$/;
 const NICO_ORIGIN = "https://embed.nicovideo.jp";
 const NICO_WAIT_MS = 7000;          // この間にニコニコのプレイヤーから応答が無ければ「直接操作」に切り替える
 const YT_ERRORS = [2, 5, 100, 101, 150];
+const CHEER_TEXT = "#歌魂GP2027 で素敵な歌が発掘されました！";   // R-033-e（ユーザー原文）
+const TUT_KEY = "utadama-gp.hakkutsu.tutorial";                  // R-033-a: 初回チュートリアルを閉じたら "1"
+// R-033-b〜d：文言はユーザー原文から一字も変えない
+const TUT_STEPS = [
+  { target: "play", text: "応募作品の中からランダムに再生される" },
+  { target: "next", text: "「前の曲に戻る」ボタンはありません！いいなと思ったら、直接伝えに行ってあげよう" },
+  { target: "dig",  text: "「発掘」ボタンを押すと、投稿者名とXリンクが表示されます！" },
+];
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
@@ -30,6 +38,7 @@ const st = { idx: -1, seq: 0, playing: false, busy: false, dragging: false, dug:
 let yt = null;                  // { player, ready, want:{id,autoplay} }
 let nico = null;                // { iframe, pid, ok, fallback, ct, at, dur, timer, autoplay }
 let nicoSeq = 0;
+let coach = null;               // チュートリアル表示中は { root, close }
 
 /* ---------- 画面の文言 ---------- */
 function showMsg(m1, m2) {
@@ -285,6 +294,97 @@ window.addEventListener("message", e => {
   }
 });
 
+/* ---------- 初回チュートリアル（R-033-a〜d）----------
+ * 操作部のボタンを順に光らせ、吹き出しで説明する（全3ステップ）。
+ * 表示中はプレイヤー（iframe）を作らない。プレイヤーの上に物を重ねないため（D-046）。閉じてから初めて読み込む。 */
+function tutorialSeen() { try { return localStorage.getItem(TUT_KEY) === "1"; } catch (e) { return false; } }
+function markTutorialSeen() { try { localStorage.setItem(TUT_KEY, "1"); } catch (e) {} }
+function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function startTutorial() {
+  let resolveDone;
+  const done = new Promise(r => { resolveDone = r; });
+  const app = document.querySelector(".app");
+  const rootEl = mk("div", "coach"); rootEl.id = "coach";
+  const spot = mk("div", "coach-spot"); spot.setAttribute("aria-hidden", "true");
+  const tip = mk("div", "coach-tip");
+  tip.setAttribute("role", "dialog"); tip.setAttribute("aria-modal", "true");
+  tip.setAttribute("aria-label", "操作のチュートリアル"); tip.setAttribute("aria-describedby", "coachText");
+  const arrow = mk("span", "coach-arrow"); arrow.setAttribute("aria-hidden", "true");
+  const count = mk("p", "coach-count");
+  const text = mk("p", "coach-text"); text.id = "coachText"; text.setAttribute("aria-live", "polite");
+  const btns = mk("div", "coach-btns");
+  const skip = mk("button", "coach-skip", "スキップ"); skip.type = "button"; skip.id = "coachSkip";
+  const go = mk("button", "coach-go", "次へ"); go.type = "button"; go.id = "coachGo";
+  btns.append(skip, go);
+  tip.append(arrow, count, text, btns);
+  rootEl.append(spot, tip);
+
+  let step = 0, target = null;
+  const place = () => {
+    if (!target) return;
+    const r = target.getBoundingClientRect(), pad = 6, m = 12;
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const br = getComputedStyle(target).borderTopLeftRadius;
+    spot.style.left = (r.left - pad) + "px"; spot.style.top = (r.top - pad) + "px";
+    spot.style.width = (r.width + pad * 2) + "px"; spot.style.height = (r.height + pad * 2) + "px";
+    spot.style.borderRadius = br.endsWith("%") ? br : (parseFloat(br) || 0) + pad + "px";
+    const w = Math.min(340, vw - m * 2);
+    tip.style.width = w + "px";
+    const th = tip.offsetHeight, gap = pad + 14, cx = r.left + r.width / 2;
+    const left = Math.round(Math.min(Math.max(cx - w / 2, m), vw - m - w));
+    let top, side;
+    if (r.top - gap - th >= m) { top = r.top - gap - th; side = "above"; }
+    else { top = Math.max(m, Math.min(r.bottom + gap, vh - m - th)); side = "below"; }
+    tip.style.left = left + "px"; tip.style.top = Math.round(top) + "px";
+    tip.dataset.side = side;
+    arrow.style.left = Math.round(Math.min(Math.max(cx - left, 20), w - 20)) + "px";
+  };
+  const show = n => {
+    step = n;
+    if (target) target.classList.remove("coach-target");
+    target = $(TUT_STEPS[n].target);
+    target.classList.add("coach-target");
+    rootEl.dataset.step = String(n + 1);
+    count.textContent = (n + 1) + " / " + TUT_STEPS.length;
+    text.textContent = TUT_STEPS[n].text;
+    go.textContent = n === TUT_STEPS.length - 1 ? "はじめる" : "次へ";
+    target.scrollIntoView({ block: "nearest", inline: "nearest" });
+    place();
+    go.focus({ preventScroll: true });
+  };
+  const onKey = e => {
+    if (e.key === "Escape") { e.preventDefault(); close(true); }
+    else if (e.key === "Tab") {           // フォーカスは吹き出しのボタンの中だけを回る
+      const f = [skip, go], i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }
+  };
+  const close = seen => {
+    if (!coach) return;
+    document.removeEventListener("keydown", onKey, true);
+    window.removeEventListener("resize", place); window.removeEventListener("scroll", place, true);
+    if (target) target.classList.remove("coach-target");
+    rootEl.remove();
+    app.inert = false; app.removeAttribute("aria-hidden");
+    document.body.classList.remove("coaching");
+    coach = null;
+    if (seen) markTutorialSeen();
+    resolveDone();
+  };
+  go.addEventListener("click", () => { if (step < TUT_STEPS.length - 1) show(step + 1); else close(true); });
+  skip.addEventListener("click", () => close(true));
+  document.addEventListener("keydown", onKey, true);
+  window.addEventListener("resize", place); window.addEventListener("scroll", place, true);
+
+  app.inert = true; app.setAttribute("aria-hidden", "true");
+  document.body.classList.add("coaching");
+  document.body.append(rootEl);
+  coach = { root: rootEl, close };
+  show(0);
+  return { done, abort: () => close(false) };
+}
+
 /* ---------- 操作 ---------- */
 function togglePlay() {
   if (btnPlay.disabled) return;
@@ -355,10 +455,17 @@ let pulse = 0;
   requestAnimationFrame(glow);
 })();
 
-/* ---------- 発掘の演出（出土スペースの中だけ。プレイヤーには重ねない） ---------- */
+/* ---------- 応援コメント（R-033-e）：sanitize 済みの値（ハンドル・動画 ID）だけから本文を作る ---------- */
+function videoUrl(w) { return w.kind === "yt" ? "https://www.youtube.com/watch?v=" + w.id : "https://www.nicovideo.jp/watch/" + w.id; }
+function cheerHref(w) {
+  const body = CHEER_TEXT + (w.x ? " @" + w.x : "") + " " + videoUrl(w);
+  return "https://x.com/intent/post?text=" + encodeURIComponent(body);
+}
+
+/* ---------- 発掘の演出（発掘スペースの中だけ。プレイヤーには重ねない） ---------- */
 function fillFind() {
   const w = items[st.idx];
-  $("fNo").textContent = "出土品 No." + String(st.seq).padStart(2, "0");
+  $("fNo").textContent = "発掘No." + String(st.seq).padStart(2, "0");
   $("fName").textContent = w.name;
   const fx = $("fX"); fx.textContent = "";
   if (w.x) {
@@ -371,6 +478,15 @@ function fillFind() {
   } else {
     const sm = document.createElement("small"); sm.textContent = "（X の登録なし）"; fx.append(sm);
   }
+  // 応援コメントのボタンは、発掘したときにだけ DOM に入れる（発掘前は本文も入れない）
+  const fc = $("fCheer"); fc.textContent = "";
+  const ca = document.createElement("a");
+  ca.className = "cheer";
+  ca.href = cheerHref(w);
+  ca.target = "_blank"; ca.rel = "noopener";
+  ca.textContent = "応援コメントを送る";
+  ca.setAttribute("aria-label", "応援コメントを送る（X の投稿画面を新しいタブで開きます）");
+  fc.append(ca);
 }
 function dig() {
   if (btnDig.disabled || st.dug || st.digging || st.idx < 0) return;
@@ -386,7 +502,7 @@ function dig() {
     st.digging = false; st.dug = true;
     site.classList.remove("digging"); site.classList.add("dug");
     face.inert = false;
-    live.textContent = items[idx].name + " が出土しました";
+    live.textContent = items[idx].name + " を発掘しました";
   }, ms);
 }
 function spawnDebris(ms) {
@@ -405,7 +521,7 @@ function rebury() {
   site.classList.remove("dug", "digging"); debris.textContent = "";
   void site.offsetWidth;
   site.classList.add("burying");
-  const clear = () => { ["fNo", "fName", "fX"].forEach(id => { $(id).textContent = ""; }); };
+  const clear = () => { ["fNo", "fName", "fX", "fCheer"].forEach(id => { $(id).textContent = ""; }); };
   if (reduceMotion.matches) clear();
   setTimeout(() => { if (!st.dug && !st.digging) { site.classList.remove("burying"); clear(); } }, reduceMotion.matches ? 0 : 460);
 }
@@ -414,20 +530,30 @@ btnPlay.addEventListener("click", togglePlay);
 btnDig.addEventListener("click", dig);
 btnNext.addEventListener("click", nextSong);
 document.addEventListener("keydown", e => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (coach || e.altKey || e.ctrlKey || e.metaKey) return;     // チュートリアル中はページの操作キーを使わない
   const t = e.target;
   if (t && t.tagName === "A") return;
   if (e.code === "Space" || e.key === " ") { e.preventDefault(); if (!e.repeat) togglePlay(); }
   else if (e.key === "ArrowRight" && t !== seek) { e.preventDefault(); nextSong(); }
 });
-document.addEventListener("keyup", e => { if ((e.code === "Space" || e.key === " ") && !(e.target && e.target.tagName === "A")) e.preventDefault(); });
+document.addEventListener("keyup", e => { if (!coach && (e.code === "Space" || e.key === " ") && !(e.target && e.target.tagName === "A")) e.preventDefault(); });
 
 /* ---------- 開始 ---------- */
 (async () => {
   showMsg("発掘の準備をしています…");
-  items = await loadData();
+  const loading = loadData();               // データの取得はチュートリアルと並行して先に進める
+  const withTutorial = !!dataSource() && !tutorialSeen();
+  if (withTutorial) {
+    // 初回だけ：チュートリアルのあいだ、プレイヤー枠は待機画面（iframe はまだ作らない）
+    showMsg("説明のあとで、動画を読み込みます", "まずは、操作のしかたをご案内します");
+    const tut = startTutorial();
+    loading.then(list => { if (!list.length) tut.abort(); });   // 載せる作品が無いときは出さない（閉じた記録もしない）
+    await tut.done;
+  }
+  items = await loading;
   if (!items.length) { closed(); return; }
   select(draw(), false);      // 最初の1曲は、再生ボタンを押してから（自動再生しない）
+  if (withTutorial) (btnPlay.disabled ? btnDig : btnPlay).focus({ preventScroll: true });   // チュートリアルを閉じたあとのフォーカス先
 })();
 
 // 確認用（中身の名前は出さない）
@@ -435,5 +561,6 @@ window.__hakkutsu = {
   get count() { return items.length; }, get kind() { return st.idx >= 0 && items[st.idx] ? items[st.idx].kind : ""; },
   get st() { return { ...st }; }, get bag() { return bag.slice(); }, get lastIdx() { return lastIdx; },
   get yt() { return yt ? yt.player : null; }, get nico() { return nico ? { ok: nico.ok, fallback: nico.fallback } : null; },
+  get tutorial() { return !!coach; },
 };
 })();

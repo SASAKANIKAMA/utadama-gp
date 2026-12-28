@@ -258,6 +258,16 @@
 | R-032-a | 歌魂GPサイト（/hakkutsu/）への実データ版のアップロードは待つ。/hakkutsu/ は DATA_URL 空（準備中）のまま | 検証OK | hakkutsu/app.js:7 を空に戻した。検証(verify-r032): hakkutsu/app.js:7 が `""`、Playwright で PC1280/SP390 とも「ただいま発掘の準備中です」・ボタン無効・横スクロールなし・pageerror 0。スクショ _project/evidence/verify-r032/hakkutsu-{pc,sp}-junbi.png。run.mjs 757/757 PASS | D-050 |
 | R-032-b | リスト入りの状態をユーザーが自分の端末で実際に再生して確認できるプレビューを用意する（ユーザー選択：隠しURL） | 検証OK | hakkutsu-preview-589b51773b57/（noindex、どこからもリンクなし、DATA_URL 入り）。確認後に削除する。検証(verify-r032): diff -r hakkutsu/ プレビュー の差は app.js:7 の DATA_URL のみ。index.html:5 noindex。リンクは _project/（非公開）以外になし、sitemap なし。Playwright で PC1280/SP390 ともデータ読込→「発掘！」「次の曲へ」有効、「発掘！」で名前と x.com リンク表示、横スクロールなし、ページ由来 pageerror 0（YouTube 内部スクリプト由来のみ1回観測）。スクショ _project/evidence/verify-r032/preview-{pc,sp}-{loaded,dug}.png。注: 環境の都合で googlevideo/embed.nicovideo.jp に接続不可のため映像再生・ニコニコは未確認（実機確認はユーザー）。再生不可時の自動スキップ（skipBroken）で発掘結果が埋め戻る挙動を数回観測＝仕様どおり | D-050 |
 
+### R-033（2026-12-28 原文ログ #42・#43）発掘ページ：初回チュートリアル・応援コメントボタン
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-033-a | ページに最初に来たとき、操作画面のチュートリアルを出す | 検証OK | 初回のみ（端末に記録）。閉じたら次回から出さない。検証(verify-r033): Playwright PC1280/SP390 で初回に #coach（role=dialog）表示、「はじめる」/「スキップ」/Esc いずれでも localStorage=1 となり再読込で出ない。表示中 iframe 0、閉じた後 iframe 1（D-046）。?data=: の0件時は出ず記録も残らない。本番 /hakkutsu/（DATA_URL 空）は準備中のまま出ない。pageerror 0。実装 hakkutsu/app.js:300-386・544-556。スクショ _project/evidence/verify-r033/{pc,sp}-tutorial-step1.png。run.mjs 780/780 PASS（R33-a1〜a6） | D-052 |
+| R-033-b | チュートリアル①「応募作品の中からランダムに再生される」 | 検証OK | 文言はユーザー原文どおり。検証(verify-r033): #coachText が原文と完全一致（app.js:22）、光るのは #play、吹き出しは PC [135,475]×[536,668]・SP [12,352]×[582,714] で画面内、scrollWidth=clientWidth。スクショ _project/evidence/verify-r033/{pc,sp}-tutorial-step1.png。実際の再生は未確認（実機待ち） | D-052 |
+| R-033-c | チュートリアル②「「前の曲に戻る」ボタンはありません！いいなと思ったら、直接伝えに行ってあげよう」 | 検証OK | 文言はユーザー原文どおり。検証(verify-r033): 原文と完全一致（app.js:23）、光るのは #next（次の曲へ）、吹き出し PC [775,1115]・SP [38,378] で画面内、横スクロールなし。スクショ _project/evidence/verify-r033/{pc,sp}-tutorial-step2.png | D-052 |
+| R-033-d | チュートリアル③「「発掘」ボタンを押すと、投稿者名とXリンクが表示されます！」 | 検証OK | 文言はユーザー原文どおり。検証(verify-r033): 原文と完全一致（app.js:24）、光るのは #dig（発掘！）、ボタンは「はじめる」、吹き出し PC [440,780]・SP [12,352] で画面内、横スクロールなし。スクショ _project/evidence/verify-r033/{pc,sp}-tutorial-step3.png | D-052 |
+| R-033-e | 「応援コメントを送る」ボタン：押すと X の投稿画面に「#歌魂GP2027 で素敵な歌が発掘されました！ @投稿者 動画URL」を入れる（ユーザー選択） | 検証OK | 発掘後に発掘スペースに出す。X が空の作品は @ なし。R-027-a「操作は4つだけ」の例外（ユーザー指示）。検証(verify-r033): 発掘前は a.cheer 0件。発掘後 href を decode → X あり「#歌魂GP2027 で素敵な歌が発掘されました！ @hakkutsu_test2 https://www.youtube.com/watch?v=aqz-KE-bpKQ」、X なし「#歌魂GP2027 で素敵な歌が発掘されました！ https://www.youtube.com/watch?v=YE7VzlLtp-4」（sample.json）。rel=noopener・target=_blank。「次の曲へ」で消える。#screen との矩形重なりなし（PC/SP）。実装 app.js:459-489。スクショ _project/evidence/verify-r033/{pc,sp}-dug-{x,nox}.png。ニコニコ作品の URL 形は未確認（実機待ち／サンプルは YouTube のみ） | D-052 |
+| R-033-f | 「出土品 No.」の言い方をやめて「発掘No.」にする（ユーザーは エントリーNo. か 発掘No. を提示。エントリーNo. は4項目目のデータが要り R-028-c に反するため 発掘No. を採用） | 検証OK | 読み上げ文・aria-label の「出土」も「発掘」に。検証(verify-r033): 画面は「発掘No.01」「発掘No.03」。grep -rn 出土 hakkutsu/ hakkutsu-preview-589b51773b57/ は0件。index.html:64 aria-label="発掘スペース"、app.js:505「を発掘しました」。R33-f1 PASS | D-052 |
+
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
 - 2026-11-29 #2: 「1. YouTubeとXで過去内容は調べて / 今回の概要はこちら（スプレッドシートURL） 2. 調べてわかることは聞かないで 3. リポジトリとは? おすすめでいいけど 4. GitHub Pagesでいいよ」
@@ -318,3 +328,7 @@
 - 2026-12-28 #39: 「歌魂GPサイトへのアップロードはちょっと待って。リスト入れた状態のプレビュー画面を確認させて」
 - 2026-12-28 #40: 「こちらの環境からは、YouTubeの映像そのものは流せません。＞なんで？それが確認できないと意味ない」
 - 2026-12-28 #41: （選択）「隠しURLに置く」
+- 2026-12-28 #42: 「いい感じ。視聴ページに最初に降り立った時に、操作画面のチュートリアルやった方が良いね。あと、①応募作品の中からランダムに再生される ②「前の曲に戻る」ボタンはありません！いいなと思ったら、直接伝えに行ってあげよう ③「発掘」ボタンを押すと、投稿者名とXリンクが表示されます！ 「応援コメントを送る」ボタンを押すと #歌魂GP2027 で素敵な歌が発掘されました！」
+- 2026-12-28 #43: （選択）応援コメントの中身「本文＋@投稿者＋動画URL」
+- 2026-12-28 #44: 「出土品って言い方よくないな(笑)　エントリーNo. か、発掘No.のほうがいいな」
+- 2026-12-28 検証 verify-r033（検証担当、未コミット差分）: R-033-a〜f 検証OK。diff -r hakkutsu プレビュー の差は app.js:7 DATA_URL のみ、本番 DATA_URL は "" のまま。checks.json は R28-a6 の付け替え（旧 desc/fn を note に保存、判定はリンク検査が加わり強化）と R33-* 追加のみで削除なし。run.mjs 780/780 PASS。独自 Playwright（PC1280/SP390）で全項目確認、pageerror 0。証拠 _project/evidence/verify-r033/。実際の映像再生・ニコニコは未確認（実機待ち）

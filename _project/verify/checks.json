@@ -3162,8 +3162,9 @@
     "page": "/hakkutsu/?data=:",
     "type": "eval",
     "selector": "body",
-    "fn": "e => { const btn = [...document.querySelectorAll('body button')].map(b => b.id); const inp = [...document.querySelectorAll('body input, body select, body textarea')].map(b => b.id + ':' + b.type); const ok = btn.join(',') === 'play,dig,next' && inp.join(',') === 'seek:range' && !document.querySelector('header.site-header, footer, nav'); const timeText = /\\d+:\\d\\d/.test(document.querySelector('.ctrl').innerText); return { ok: ok && !timeText, detail: 'buttons=' + btn.join(',') + ' inputs=' + inp.join(',') + ' time表示=' + timeText }; }",
-    "desc": "R-027-a 操作は 再生・シークバー・発掘！・次の曲へ の4つだけ（時間表示なし、共通ヘッダー・フッターなし）（?data=: で DATA_URL 設定後も「データなし」状態で確認）"
+    "fn": "e => { const bad = []; const all = [...document.querySelectorAll('body button')]; const out = all.filter(b => !b.closest('#coach')).map(b => b.id); const inC = all.filter(b => b.closest('#coach')).map(b => b.id); if (out.join(',') !== 'play,dig,next') bad.push('操作部のボタン=' + out.join(',')); if (inC.some(id => !['coachSkip','coachGo'].includes(id))) bad.push('チュートリアルのボタン=' + inC.join(',')); const inp = [...document.querySelectorAll('body input, body select, body textarea')].map(b => b.id + ':' + b.type); if (inp.join(',') !== 'seek:range') bad.push('inputs=' + inp.join(',')); const links = [...document.querySelectorAll('body a')].filter(a => !a.closest('#face') || !(/^https:\\/\\/x\\.com\\/[A-Za-z0-9_]{1,15}$/.test(a.href) || (a.classList.contains('cheer') && a.href.startsWith('https://x.com/intent/post?text=')))); if (links.length) bad.push('想定外のリンク ' + links.map(a => a.href.slice(0, 40)).join(',')); if (document.querySelector('header.site-header, footer, nav')) bad.push('共通ヘッダー・フッターあり'); if (/\\d+:\\d\\d/.test(document.querySelector('.ctrl').innerText)) bad.push('時間表示あり'); return { ok: bad.length === 0, detail: bad.join(' | ') || ('buttons=' + out.join(',') + ' coach=' + inC.join(',')) }; }",
+    "desc": "R-027-a（R-033 で付け替え）操作は 再生・シークバー・発掘！・次の曲へ の4つ＋発掘後の応援コメントリンク＋チュートリアルのボタン（スキップ・次へ/はじめる）だけ。リンクは発掘スペース内の X と応援コメントだけ（時間表示なし、共通ヘッダー・フッターなし）（?data=: で DATA_URL 設定後も「データなし」状態で確認）",
+    "note": "R-033（D-052）で付け替え。旧 desc: 「R-027-a 操作は 再生・シークバー・発掘！・次の曲へ の4つだけ（時間表示なし、共通ヘッダー・フッターなし）（?data=: で DATA_URL 設定後も「データなし」状態で確認）」 旧 fn: e => { const btn = [...document.querySelectorAll('body button')].map(b => b.id); const inp = [...document.querySelectorAll('body input, body select, body textarea')].map(b => b.id + ':' + b.type); const ok = btn.join(',') === 'play,dig,next' && inp.join(',') === 'seek:range' && !document.querySelector('header.site-header, footer, nav'); const timeText = /\\d+:\\d\\d/.test(document.querySelector('.ctrl').innerText); return { ok: ok && !timeText, detail: 'buttons=' + btn.join(',') + ' inputs=' + inp.join(',') + ' time表示=' + timeText }; }"
   },
   {
     "id": "R28-a7",
@@ -3271,5 +3272,106 @@
     ],
     "fn": "async () => { const md = await (await fetch('/_project/gas/README.md')).text(); const src = await (await fetch('/_project/gas/hakkutsu.gs')).text(); const g = new Function(src + '\\n;return { HK_FORM_X_PATTERN, HK_FORM_X_HELP, HK_FORM_URL_PATTERN, HK_FORM_URL_HELP };')(); const blocks = [...md.matchAll(/```\\n([\\s\\S]*?)\\n```/g)].map(m => m[1]); const bad = []; for (const k of ['HK_FORM_URL_PATTERN','HK_FORM_URL_HELP','HK_FORM_X_PATTERN','HK_FORM_X_HELP']) if (!blocks.includes(g[k])) bad.push('README に ' + k + ' と同じ文字列が無い'); if (/掲載してよいかは運営の判断が必要/.test(md)) bad.push('古い同意の注意が残っている'); if (!/サイト（発掘ページ）への掲載も、I 列の同意[^\\n]*で可とします（運営判断済み、D-049）/.test(md)) bad.push('同意の注意（D-049）が無い'); if (!/「重複判定」シート/.test(md) || !/元どおり回答シートの X ID 列から/.test(md)) bad.push('重複判定シートの説明が無い'); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
     "desc": "R-029-a・b・c README の同意の注意が「サイト掲載もこの同意で可（運営判断済み、D-049）」に直り、重複判定シートの説明があり、手動設定の正規表現・エラーテキストが hakkutsu.gs と一字一句同じ"
+  },
+  {
+    "id": "R33-a1",
+    "page": "/hakkutsu/?data=../_project/gas/sample.json&c=a1",
+    "type": "eval",
+    "selector": "body",
+    "fn": "async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(50); } return !!f(); }; await sleep(1200); const c = document.getElementById('coach'); if (!c) return { ok: false, detail: '初回にチュートリアルが出ていない' }; const tip = c.querySelector('[role=dialog]'); const bad = []; if (!tip || tip.getAttribute('aria-modal') !== 'true' || !tip.getAttribute('aria-label') || tip.getAttribute('aria-describedby') !== 'coachText') bad.push('dialog の aria 不足'); if (document.getElementById('coachText').textContent !== \"応募作品の中からランダムに再生される\") bad.push('①の文言が違う'); if (!document.getElementById('play').classList.contains('coach-target')) bad.push('①で再生ボタンが光っていない'); if (document.activeElement.id !== 'coachGo') bad.push('フォーカスが「次へ」に無い: ' + document.activeElement.id); if (!document.querySelector('.app').inert) bad.push('背面の .app が inert でない'); const n = document.querySelectorAll('iframe').length; if (n || document.getElementById('player')) bad.push('チュートリアル中にプレイヤーがある iframe=' + n); const got = performance.getEntriesByType('resource').some(r => r.name.includes('/_project/gas/sample.json') && r.responseEnd > 0); if (!got) bad.push('チュートリアル中にデータの取得が済んでいない'); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "R-033-a 初回はチュートリアル（role=dialog・aria-modal）が出て①は再生ボタンを指し、フォーカスは「次へ」。データは取得済みでも、表示中はプレイヤーの iframe を作らない（D-046）"
+  },
+  {
+    "id": "R33-a2",
+    "page": "/hakkutsu/?data=../_project/gas/sample.json&c=a2",
+    "type": "eval",
+    "selector": "body",
+    "fn": "async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(50); } return !!f(); }; await until(() => document.getElementById('coach'), 3000); const S = [[\"play\", \"応募作品の中からランダムに再生される\", \"次へ\"], [\"next\", \"「前の曲に戻る」ボタンはありません！いいなと思ったら、直接伝えに行ってあげよう\", \"次へ\"], [\"dig\", \"「発掘」ボタンを押すと、投稿者名とXリンクが表示されます！\", \"はじめる\"]]; const bad = []; const vw = document.documentElement.clientWidth, vh = innerHeight; for (let i = 0; i < S.length; i++) { const [t, txt, lab] = S[i]; const go = document.getElementById('coachGo'); if (document.getElementById('coachText').textContent !== txt) bad.push((i+1) + ' の文言が原文と違う'); if (go.textContent !== lab) bad.push((i+1) + ' のボタン=' + go.textContent); const lit = [...document.querySelectorAll('.coach-target')].map(e => e.id).join(','); if (lit !== t) bad.push((i+1) + ' で光っている=' + lit); const r = document.querySelector('.coach-tip').getBoundingClientRect(); if (r.left < 0 || r.right > vw || r.top < 0 || r.bottom > vh) bad.push((i+1) + ' の吹き出しが画面外 ' + [r.left, r.right, r.top, r.bottom].map(Math.round)); if (document.documentElement.scrollWidth > vw) bad.push('横スクロール'); if (document.querySelector('iframe')) bad.push((i+1) + ' で iframe あり'); go.click(); await sleep(80); } if (document.getElementById('coach')) bad.push('「はじめる」で閉じない'); let ls = null; try { ls = localStorage.getItem('utadama-gp.hakkutsu.tutorial'); } catch (e) {} if (ls !== '1') bad.push('閉じた記録が無い ls=' + ls); if (document.querySelector('.app').inert) bad.push('閉じたのに .app が inert'); const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;left:0;top:0;width:390px;height:600px;opacity:0;pointer-events:none'; f.src = location.href; document.body.append(f); await until(() => f.contentWindow && f.contentWindow.__hakkutsu && f.contentWindow.__hakkutsu.count > 0, 6000); await sleep(300); const again = !!f.contentDocument.getElementById('coach'); const cnt = f.contentWindow.__hakkutsu ? f.contentWindow.__hakkutsu.count : -1; f.remove(); if (again) bad.push('2回目の来訪でも出た'); if (cnt !== 4) bad.push('2回目のページが読めていない count=' + cnt); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "R-033-a〜d ①〜③の文言がユーザー原文と一字一句同じで、再生→次の曲へ→発掘！の順に光り、「次へ」「次へ」「はじめる」で進む。吹き出しは画面内・横スクロールなし・各ステップで iframe なし。閉じると記録され、2回目の来訪（同じオリジンで読み直し）では出ない"
+  },
+  {
+    "id": "R33-a3",
+    "page": "/hakkutsu/?data=../_project/gas/sample.json&c=a3",
+    "type": "eval",
+    "selector": "body",
+    "fn": "async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(50); } return !!f(); }; await until(() => document.getElementById('coach'), 3000); const bad = []; const key = (k, sh) => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: k, shiftKey: !!sh, bubbles: true, cancelable: true })); key('Tab'); if (document.activeElement.id !== 'coachSkip') bad.push('Tab で「スキップ」へ行かない: ' + document.activeElement.id); key('Tab'); if (document.activeElement.id !== 'coachGo') bad.push('Tab が吹き出しの中を回らない: ' + document.activeElement.id); key('Tab', true); if (document.activeElement.id !== 'coachSkip') bad.push('Shift+Tab: ' + document.activeElement.id); const sp = new KeyboardEvent('keydown', { key: ' ', code: 'Space', bubbles: true, cancelable: true }); document.activeElement.dispatchEvent(sp); if (sp.defaultPrevented) bad.push('チュートリアル中にページの Space 操作が効いている'); key('Escape'); await sleep(50); if (document.getElementById('coach')) bad.push('Esc で閉じない'); let ls = null; try { ls = localStorage.getItem('utadama-gp.hakkutsu.tutorial'); } catch (e) {} if (ls !== '1') bad.push('Esc でも閉じた記録が残らない'); await sleep(300); const a = document.activeElement.id; if (!['play','dig'].includes(a)) bad.push('閉じたあとのフォーカス=' + a); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "R-033-a キーボード: Tab/Shift+Tab は吹き出しのボタンの中を回る、表示中はページの Space 操作を奪わない、Esc でスキップ（記録される）、閉じたら操作部へフォーカスが戻る"
+  },
+  {
+    "id": "R33-a4",
+    "page": "/hakkutsu/?data=../_project/gas/sample.json&c=a4",
+    "type": "eval",
+    "selector": ".coach-spot",
+    "reducedMotion": "reduce",
+    "fn": "e => { const s = getComputedStyle(e); return { ok: s.animationName === 'none' && s.transitionDuration.split(',').every(v => parseFloat(v) === 0), detail: 'animation=' + s.animationName + ' transition=' + s.transitionDuration }; }",
+    "desc": "R-033-a prefers-reduced-motion のときは、チュートリアルの光の点滅・移動アニメーションを止める"
+  },
+  {
+    "id": "R33-a5",
+    "page": "/hakkutsu/?data=:",
+    "type": "eval",
+    "selector": "body",
+    "fn": "async () => { await new Promise(r => setTimeout(r, 300)); let ls = null; try { ls = localStorage.getItem('utadama-gp.hakkutsu.tutorial'); } catch (e) {} return { ok: !document.getElementById('coach') && ls === null, detail: 'coach=' + !!document.getElementById('coach') + ' ls=' + ls }; }",
+    "desc": "R-033-a 載せる作品が無い（準備中）ときはチュートリアルを出さず、閉じた記録も残さない（公開後の初回に出るように）"
+  },
+  {
+    "id": "R33-a6",
+    "page": "/hakkutsu/?data=../_project/gas/sample.json&c=a6",
+    "type": "eval",
+    "selector": "#screen",
+    "fn": "async e => { const sleep = ms => new Promise(r => setTimeout(r, ms)); const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(50); } return !!f(); }; await until(() => document.getElementById('coachGo'), 3000); document.getElementById('coachSkip').click(); await sleep(1500); if (document.getElementById('coach')) return { ok: false, detail: 'チュートリアルが残っている' }; const r = e.getBoundingClientRect(); const bad = []; if (r.width < 200 || r.height < 200) bad.push('小さい'); let a = e; while (a && a.nodeType === 1) { const s = getComputedStyle(a); if (s.filter !== 'none' || s.clipPath !== 'none' || (s.maskImage && s.maskImage !== 'none') || s.transform !== 'none' || s.opacity !== '1' || s.mixBlendMode !== 'normal') bad.push(a.tagName + '.' + a.className + ' に加工'); a = a.parentElement; } const hits = []; for (const el of document.querySelectorAll('body *')) { if (el === e || el.contains(e) || e.contains(el) || el.closest('.scene')) continue; const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden') continue; const q = el.getBoundingClientRect(); if (!q.width || !q.height) continue; if (q.left < r.right - .5 && q.right > r.left + .5 && q.top < r.bottom - .5 && q.bottom > r.top + .5) hits.push(el.tagName + '.' + el.className); } if (hits.length) bad.push('重なり ' + hits.join(',')); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "D-046・R-033 チュートリアルを閉じたあとは、その要素が DOM から消え、プレイヤー枠に何も重ならない（R28-a7 と同じ判定をサンプルデータで）"
+  },
+  {
+    "id": "R33-e1",
+    "page": "/hakkutsu/?data=../_project/gas/sample.json&c=e1",
+    "type": "eval",
+    "selector": "body",
+    "fn": "async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(50); } return !!f(); }; const bad = []; const chk = w => { if (document.querySelector('a.cheer, a[href*=\"intent/post\"]')) bad.push(w + ': 応援リンクが DOM にある'); const h = document.documentElement.outerHTML; if (h.includes('応援コメントを送る') || h.includes('素敵な歌が発掘')) bad.push(w + ': 応援の文言が DOM にある'); }; chk('チュートリアル中'); await until(() => document.getElementById('coachGo'), 3000); document.getElementById('coachSkip').click(); await sleep(800); chk('発掘前'); return { ok: bad.length === 0, detail: bad.join(' | ') }; }",
+    "desc": "R-033-e 発掘する前（チュートリアル中・閉じたあと）は、応援コメントのボタンも本文も DOM に無い"
+  },
+  {
+    "id": "R33-e2",
+    "page": "/hakkutsu/?data=../_project/gas/sample.json&c=e2",
+    "type": "eval",
+    "selector": "body",
+    "reducedMotion": "reduce",
+    "fn": "async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(50); } return !!f(); }; const src = await (await fetch('/_project/gas/sample.json')).json(); const map = {}; for (const it of src.items) { const x = (it.x.match(/^https:\\/\\/x\\.com\\/([A-Za-z0-9_]{1,15})$/) || [])[1] || ''; map[it.name] = '#歌魂GP2027 で素敵な歌が発掘されました！' + (x ? ' @' + x : '') + ' ' + it.url; } await until(() => document.getElementById('coachGo'), 3000); document.getElementById('coachSkip').click(); const seen = { x: 0, nox: 0 }; const bad = []; for (let i = 0; i < 30 && !(seen.x && seen.nox); i++) { await until(() => !document.getElementById('dig').disabled, 3000); document.getElementById('dig').click(); await until(() => window.__hakkutsu.st.dug, 2000); const name = document.getElementById('fName').textContent, a = document.querySelector('#fCheer a.cheer'); if (name && a && map[name]) { const want = 'https://x.com/intent/post?text=' + encodeURIComponent(map[name]); if (a.getAttribute('href') !== want) bad.push(name + ': href=' + a.getAttribute('href')); if (a.rel !== 'noopener' || a.target !== '_blank') bad.push('rel/target=' + a.rel + '/' + a.target); if (!a.closest('#face') || a.closest('#screen')) bad.push('発掘スペースの外にある'); if (a.textContent !== '応援コメントを送る') bad.push('ラベル=' + a.textContent); if (map[name].includes(' @')) seen.x++; else seen.nox++; } document.getElementById('next').click(); await sleep(200); } if (!seen.x || !seen.nox) bad.push('X あり/なしの両方を確認できなかった ' + JSON.stringify(seen)); return { ok: bad.length === 0, detail: bad.join(' | ') || JSON.stringify(seen) }; }",
+    "desc": "R-033-e 発掘後の「応援コメントを送る」の href が https://x.com/intent/post?text= ＋ encodeURIComponent(「#歌魂GP2027 で素敵な歌が発掘されました！ @ハンドル 動画URL」)（X が空の作品は @ なし）で、rel=noopener・target=_blank、発掘スペースの中にある"
+  },
+  {
+    "id": "R33-e3",
+    "page": "/hakkutsu/?data=../_project/gas/sample.json&c=e3",
+    "type": "eval",
+    "selector": "body",
+    "fn": "async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(50); } return !!f(); }; await until(() => document.getElementById('coachGo'), 3000); document.getElementById('coachSkip').click(); await until(() => !document.getElementById('dig').disabled, 3000); document.getElementById('dig').click(); await until(() => window.__hakkutsu.st.dug, 3000); const before = !!document.querySelector('a.cheer'); document.getElementById('next').click(); await sleep(700); const after = !!document.querySelector('a.cheer') || document.documentElement.outerHTML.includes('素敵な歌が発掘'); const nm = document.getElementById('fName').textContent; return { ok: before && !after && !nm, detail: 'dig後=' + before + ' next後=' + after + ' name=' + nm }; }",
+    "desc": "R-033-e 「次の曲へ」を押すと、応援コメントのボタンも名前・X と一緒に消える"
+  },
+  {
+    "id": "R33-f1",
+    "page": "/hakkutsu/?data=../_project/gas/sample.json&c=f1",
+    "type": "eval",
+    "selector": "body",
+    "fn": "async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(50); } return !!f(); }; const bad = []; for (const dir of ['/hakkutsu/','/hakkutsu-preview-589b51773b57/']) for (const f of ['index.html','style.css','app.js']) { const t = await (await fetch(dir + f)).text(); if (t.includes('出土品')) bad.push(dir + f + ' のソースに「出土品」'); } await until(() => document.getElementById('coachGo'), 3000); document.getElementById('coachSkip').click(); await until(() => !document.getElementById('dig').disabled, 3000); document.getElementById('dig').click(); await until(() => window.__hakkutsu.st.dug, 3000); const no = document.getElementById('fNo').textContent, lv = document.getElementById('live').textContent, h = document.documentElement.outerHTML; if (h.includes('出土品') || document.body.innerText.includes('出土品')) bad.push('画面に「出土品」'); if (!/^発掘No\\.\\d{2,}$/.test(no)) bad.push('番号の表示=' + no); if (!lv.endsWith(' を発掘しました')) bad.push('読み上げ=' + lv); if (document.getElementById('site').getAttribute('aria-label') !== '発掘スペース') bad.push('aria-label=' + document.getElementById('site').getAttribute('aria-label')); return { ok: bad.length === 0, detail: bad.join(' | ') || no }; }",
+    "desc": "R-033-f 「出土品」という言い方を画面にもソース（本番・プレビュー）にも出さない。番号は「発掘No.NN」、読み上げは「〇〇 を発掘しました」、区画の aria-label は「発掘スペース」"
+  },
+  {
+    "id": "R33-h1",
+    "page": "/hakkutsu/?data=../_project/gas/sample.json&c=h1",
+    "type": "eval",
+    "selector": "body",
+    "fn": "async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (f()) return true; await sleep(50); } return !!f(); }; const f = e => { const bad = []; const all = [...document.querySelectorAll('body button')]; const out = all.filter(b => !b.closest('#coach')).map(b => b.id); const inC = all.filter(b => b.closest('#coach')).map(b => b.id); if (out.join(',') !== 'play,dig,next') bad.push('操作部のボタン=' + out.join(',')); if (inC.some(id => !['coachSkip','coachGo'].includes(id))) bad.push('チュートリアルのボタン=' + inC.join(',')); const inp = [...document.querySelectorAll('body input, body select, body textarea')].map(b => b.id + ':' + b.type); if (inp.join(',') !== 'seek:range') bad.push('inputs=' + inp.join(',')); const links = [...document.querySelectorAll('body a')].filter(a => !a.closest('#face') || !(/^https:\\/\\/x\\.com\\/[A-Za-z0-9_]{1,15}$/.test(a.href) || (a.classList.contains('cheer') && a.href.startsWith('https://x.com/intent/post?text=')))); if (links.length) bad.push('想定外のリンク ' + links.map(a => a.href.slice(0, 40)).join(',')); if (document.querySelector('header.site-header, footer, nav')) bad.push('共通ヘッダー・フッターあり'); if (/\\d+:\\d\\d/.test(document.querySelector('.ctrl').innerText)) bad.push('時間表示あり'); return { ok: bad.length === 0, detail: bad.join(' | ') || ('buttons=' + out.join(',') + ' coach=' + inC.join(',')) }; }; await until(() => document.getElementById('coachGo'), 3000); const r1 = f(); document.getElementById('coachSkip').click(); await until(() => !document.getElementById('dig').disabled, 3000); document.getElementById('dig').click(); await until(() => window.__hakkutsu.st.dug, 3000); const r2 = f(); const hasCheer = !!document.querySelector('a.cheer'); return { ok: r1.ok && r2.ok && hasCheer, detail: 'チュートリアル中: ' + r1.detail + ' / 発掘後: ' + r2.detail + ' cheer=' + hasCheer }; }",
+    "desc": "R-027-a・R-033 サンプルデータでも、チュートリアル中・発掘後とも、操作は4つ＋チュートリアルのボタン＋発掘スペース内の X・応援コメントリンクだけ（R28-a6 と同じ判定）"
+  },
+  {
+    "id": "R33-g1",
+    "page": "/",
+    "type": "eval",
+    "selector": "body",
+    "viewports": [
+      "pc"
+    ],
+    "fn": "async () => { const bad = []; let skipped = 0; for (const f of ['index.html','style.css','app.js']) { const rb = await fetch('/hakkutsu-preview-589b51773b57/' + f); if (rb.status === 404) { skipped++; continue; } const a = await (await fetch('/hakkutsu/' + f)).text(), b = await rb.text(); const la = a.split('\\n'), lb = b.split('\\n'); if (la.length !== lb.length) { bad.push(f + ' 行数が違う ' + la.length + '/' + lb.length); continue; } la.forEach((l, i) => { if (l !== lb[i] && !(f === 'app.js' && i === 6 && /^const DATA_URL = /.test(l) && /^const DATA_URL = /.test(lb[i]))) bad.push(f + ':' + (i + 1)); }); } return { ok: bad.length === 0 && (skipped === 0 || skipped === 3), detail: bad.slice(0, 10).join(', ') + (skipped ? ' プレビューなし=' + skipped : '') }; }",
+    "desc": "D-051・R-033 本番 hakkutsu/ とプレビュー hakkutsu-preview-589b51773b57/ の違いは app.js 7行目の DATA_URL だけ（D-051 でプレビューを丸ごと削除したあとは、3ファイルとも無ければ PASS）"
   }
 ]
