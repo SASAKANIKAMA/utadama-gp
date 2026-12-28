@@ -1,0 +1,228 @@
+/* 歌魂GP「発掘」ページ（R-027 / R-028）。デモ v2（_project/design/hakkutsu-demo/）の見た目を引き継ぐ。
+   規約（D-046）: プレイヤー（#player とその祖先）には clip-path / filter / opacity / transform / mask を掛けない。
+   プレイヤーの上には何も重ねない。プレイヤーは 200×200px 以上。 */
+:root{
+  color-scheme: dark;
+  --bg:#0b0507; --text:#fbeff1; --muted:#d4b6bc;
+  --neon:#f8b3bb; --neon-core:#ffe4e8; --neon-glow:#ff3b5c; --accent:#febc5c;
+  --grad-hot:linear-gradient(90deg,#ff3b5c 0%,#ff6a5c 50%,#febc5c 100%);
+  --font-ja:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;
+  --font-logo:"Dela Gothic One","Noto Sans JP",system-ui,sans-serif;
+  --font-en:"Poppins","Noto Sans JP",system-ui,sans-serif;
+  --pulse:0;      /* 0〜1：再生中に灯る光（JS が更新） */
+  --p:0%;         /* シークバーの進み */
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{
+  font-family:var(--font-ja);
+  min-height:100vh;min-height:100svh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ===== 背景：夜の発掘現場 ===== */
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.scene .sky{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% -10%,#3a0612 0%,#16050a 45%,#0b0507 70%)}
+.scene .strata{position:absolute;left:0;right:0;bottom:0;top:16%;width:100%;height:84%}
+.scene .grid{position:absolute;left:0;right:0;top:22%;bottom:0;opacity:.13;
+  background:
+   repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#f3d3a0 calc(12.5% - 1px) 12.5%),
+   repeating-linear-gradient(180deg,transparent 0 79px,#f3d3a0 79px 80px);
+  -webkit-mask:linear-gradient(transparent,#000 15%,#000 70%,transparent);
+          mask:linear-gradient(transparent,#000 15%,#000 70%,transparent)}
+.scene .light{position:absolute;inset:0;mix-blend-mode:screen;
+  background:
+   radial-gradient(42% 38% at 6% 20%,rgba(255,140,60,.38),transparent 70%),
+   radial-gradient(42% 38% at 94% 20%,rgba(255,110,60,.32),transparent 70%),
+   radial-gradient(55% 40% at 50% 62%,rgba(255,59,92,calc(.06 + .22*var(--pulse))),transparent 70%);
+  animation:flicker 3.2s infinite steps(1,end)}
+@keyframes flicker{0%{opacity:1}12%{opacity:.86}20%{opacity:.97}37%{opacity:.82}48%{opacity:1}63%{opacity:.9}78%{opacity:.98}90%{opacity:.85}}
+.torch{position:absolute;top:calc(13% - 6px);width:18px;height:80px}
+.torch.l{left:max(10px,3%)} .torch.r{right:max(10px,3%)}
+.torch .pole{position:absolute;left:7px;top:26px;width:4px;height:70px;border-radius:2px;background:linear-gradient(#6b3a1c,#2a1308)}
+.torch .cup{position:absolute;left:3px;top:22px;width:12px;height:9px;border-radius:2px 2px 6px 6px;background:#3b2010}
+.torch .fire{position:absolute;left:-3px;top:-6px;width:24px;height:34px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;
+  background:radial-gradient(60% 55% at 50% 70%,#fff3c4 0%,#febc5c 35%,#ff5a3c 70%,rgba(255,59,92,0) 100%);
+  filter:blur(.6px);transform-origin:50% 90%;animation:fire 1.1s ease-in-out infinite alternate;
+  box-shadow:0 0 30px 10px rgba(255,120,50,.35)}
+.torch.r .fire{animation-delay:-.5s;animation-duration:1.3s}
+@keyframes fire{0%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(.92,1.12) rotate(2deg)}100%{transform:scale(1.05,.95) rotate(-1deg)}}
+
+/* ===== レイアウト ===== */
+.app{position:relative;z-index:1;min-height:100vh;min-height:100svh;
+  display:grid;grid-template-rows:auto 1fr auto auto;
+  padding:max(12px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom));
+  max-width:760px;margin:0 auto;gap:10px}
+.hd{text-align:center;padding:2px 34px 0}
+.title{margin:0;font-family:var(--font-logo);font-weight:400;font-size:clamp(32px,8vw,50px);line-height:1.1;letter-spacing:.12em;
+  color:var(--neon-core);
+  text-shadow:0 0 1px #fff,0 0 6px rgba(255,59,92,.95),0 0 16px var(--neon-glow),0 0 34px rgba(255,59,92,.7)}
+.lead{margin:6px 0 0;font-size:clamp(12px,3.3vw,15px);font-weight:700;line-height:1.6;color:#f6d9b0;
+  text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9)}
+.lead span{display:inline-block}
+
+/* ===== 発掘区画（石板）=====
+   石板の質感・欠け・光は ::before（プレイヤーの祖先ではない別の箱）に描く。 */
+.pit{display:flex;align-items:center;justify-content:center;min-height:0;padding:4px 0}
+.tablet{position:relative;width:100%;padding:10px}
+.tablet::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .42  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(160deg,#4f4340 0%,#2f2624 55%,#1c1514 100%);
+  clip-path:polygon(2% 0,30% .6%,62% 0,97% 1%,100% 4%,99.6% 40%,100% 78%,99% 100%,60% 99.4%,24% 100%,1% 99%,0 70%,.4% 30%,0 3%);
+  filter:drop-shadow(0 0 calc(4px + 22px*var(--pulse)) rgba(255,59,92,calc(.25 + .6*var(--pulse))))}
+.stage{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:center}
+
+/* ===== プレイヤー枠（YouTube / ニコニコの iframe が入る。上には何も重ねない） ===== */
+.screen-frame{width:min(100%,640px);padding:3px;border-radius:10px;
+  background:linear-gradient(180deg,#1a1210,#0c0807);
+  box-shadow:0 0 0 1px rgba(248,179,187,.28),0 0 calc(6px + 20px*var(--pulse)) rgba(255,59,92,calc(.25 + .5*var(--pulse)))}
+.screen{position:relative;width:100%;aspect-ratio:16/9;min-width:200px;min-height:200px;background:#000}
+.screen > #player, .screen > #player iframe, .screen iframe{display:block;width:100%;height:100%;border:0;background:#000}
+.screen > #player{position:absolute;inset:0}
+/* 準備中・読み込み中の表示（プレイヤーが無いときだけ出す。プレイヤーがあるときは DOM から外す） */
+.screen .msg{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;padding:16px;text-align:center;
+  background:radial-gradient(70% 70% at 50% 50%,#2a1410 0%,#0c0605 80%)}
+.screen .msg p{margin:0}
+.screen .msg .m1{font-family:var(--font-logo);font-weight:400;font-size:clamp(17px,4.6vw,24px);line-height:1.4;color:var(--neon-core);
+  text-shadow:0 0 8px rgba(255,59,92,.8)}
+.screen .msg .m2{font-size:12px;line-height:1.6;color:var(--muted)}
+
+/* ===== 出土スペース（プレイヤーの外。土はこの中だけ） ===== */
+.site{position:relative;width:min(100%,640px);min-height:140px;border-radius:10px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.5));
+  box-shadow:inset 0 0 0 1px rgba(254,188,92,.16)}
+.face{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;padding:12px 10px}
+.face::before{content:"魂";position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  font-family:var(--font-logo);font-size:clamp(90px,26vw,180px);line-height:1;color:rgba(255,59,92,.07)}
+.find-no{margin:0;font-family:var(--font-en);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--accent)}
+.find-name{margin:0;max-width:100%;font-family:var(--font-logo);font-weight:400;font-size:clamp(20px,5.4vw,28px);line-height:1.25;
+  color:var(--neon-core);text-shadow:0 0 8px rgba(255,59,92,.8),0 0 20px rgba(255,59,92,.5);overflow-wrap:anywhere}
+.find-x{margin:0;display:flex;align-items:center;gap:8px;font-family:var(--font-en);font-weight:600;font-size:13px;color:var(--text);flex-wrap:wrap;justify-content:center;max-width:100%}
+.find-x .xlogo{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#000;border:1px solid rgba(255,255,255,.3);font-size:13px;font-family:system-ui,sans-serif}
+.find-x a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(254,188,92,.7);
+  display:inline-block;min-height:44px;line-height:44px;padding:0 4px;overflow-wrap:anywhere;position:relative;z-index:1}
+.find-x a:focus-visible{outline:3px solid var(--neon-core);outline-offset:2px;border-radius:6px}
+.find-x small{font-family:var(--font-ja);font-weight:400;font-size:11px;color:var(--muted)}
+.face > *{opacity:0}
+.site.dug .face > *,.site.digging .face > *{opacity:1;transition:opacity .5s}
+
+.soil{position:absolute;inset:0;border-radius:10px;overflow:hidden;
+  background:
+   radial-gradient(4px 3px at 18% 22%,#7a5640 60%,transparent 70%),
+   radial-gradient(6px 4px at 72% 30%,#6b4a36 60%,transparent 70%),
+   radial-gradient(3px 3px at 40% 70%,#8a6248 60%,transparent 70%),
+   radial-gradient(7px 5px at 85% 78%,#5d3f2d 60%,transparent 70%),
+   radial-gradient(5px 4px at 10% 85%,#7a5640 60%,transparent 70%),
+   radial-gradient(3px 2px at 58% 12%,#8a6248 60%,transparent 70%),
+   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .05  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+   linear-gradient(180deg,#5a3320 0%,#4a2716 22%,#3c1e11 23%,#43230f 48%,#331a0d 49%,#3a1e10 75%,#2a150b 76%,#24110a 100%);
+  clip-path:inset(0 0 0 0)}
+.soil .seep{position:absolute;inset:0;display:grid;place-items:center}
+.soil .seep b{font-family:var(--font-logo);font-weight:400;font-size:clamp(70px,22vw,150px);line-height:1;
+  color:rgba(255,59,92,calc(.10 + .45*var(--pulse)));
+  text-shadow:0 0 calc(6px + 26px*var(--pulse)) rgba(255,59,92,calc(.2 + .7*var(--pulse)));
+  filter:blur(1.2px)}
+.soil svg.cracks{position:absolute;inset:0;width:100%;height:100%;opacity:calc(.25 + .75*var(--pulse))}
+.site.digging .soil{animation:sweep var(--dig-ms,1200ms) cubic-bezier(.4,.1,.5,1) forwards}
+.site.dug .soil{clip-path:inset(0 0 0 100%);visibility:hidden}
+.site.burying .soil{visibility:visible;animation:bury .45s ease-in forwards}
+@keyframes sweep{
+  0%{clip-path:inset(0 0 0 0)} 18%{clip-path:inset(0 0 0 6%)} 40%{clip-path:inset(0 0 0 32%)}
+  62%{clip-path:inset(0 0 0 55%)} 82%{clip-path:inset(0 0 0 82%)} 100%{clip-path:inset(0 0 0 100%)}}
+@keyframes bury{0%{clip-path:inset(0 0 0 100%)}100%{clip-path:inset(0 0 0 0)}}
+
+.brush{position:absolute;top:0;left:0;height:min(110px,78%);aspect-ratio:70/110;opacity:0;pointer-events:none;z-index:3;transform-origin:50% 100%}
+.brush svg{width:100%;height:100%;display:block}
+.site.digging .brush{animation:brush var(--dig-ms,1200ms) ease-in-out forwards}
+@keyframes brush{
+  0%{opacity:0;left:-6%;top:-6%;transform:rotate(-28deg)}
+  8%{opacity:1}
+  20%{left:12%;top:24%;transform:rotate(18deg)}
+  36%{left:26%;top:-2%;transform:rotate(-24deg)}
+  52%{left:44%;top:26%;transform:rotate(20deg)}
+  68%{left:60%;top:0%;transform:rotate(-20deg)}
+  84%{left:78%;top:22%;transform:rotate(16deg);opacity:1}
+  100%{left:92%;top:-4%;transform:rotate(-30deg);opacity:0}}
+.debris{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.debris i{position:absolute;width:var(--s);height:var(--s);border-radius:40% 60% 50% 45%;background:var(--c);opacity:0;
+  animation:fall .9s cubic-bezier(.3,.1,.7,1) var(--d) forwards}
+@keyframes fall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+
+/* ===== 操作 ===== */
+.ctrl{width:100%;display:grid;gap:8px;padding:10px 12px 12px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(30,12,8,.78),rgba(16,6,6,.88));
+  border:1px solid rgba(254,188,92,.18);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.seek{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:none}
+.seek::-webkit-slider-runnable-track{height:12px;border-radius:6px;
+  background:linear-gradient(90deg,#ff3b5c,#ff6a5c 60%,#febc5c) 0/var(--p) 100% no-repeat,
+             repeating-linear-gradient(90deg,#3a1d10 0 6px,#2c150b 6px 12px);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.7),0 0 0 1px rgba(254,188,92,.25)}
+.seek::-moz-range-track{height:12px;border-radius:6px;background:repeating-linear-gradient(90deg,#3a1d10 0 6px,#2c150b 6px 12px);box-shadow:inset 0 2px 3px rgba(0,0,0,.7),0 0 0 1px rgba(254,188,92,.25)}
+.seek::-moz-range-progress{height:12px;border-radius:6px;background:linear-gradient(90deg,#ff3b5c,#febc5c)}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-8px;border-radius:46% 54% 48% 52%;
+  background:radial-gradient(circle at 40% 35%,#fff3c4,#febc5c 45%,#c4502a 100%);border:2px solid #2a1006;
+  box-shadow:0 0 calc(6px + 14px*var(--pulse)) rgba(255,120,60,.9)}
+.seek::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3c4,#febc5c 45%,#c4502a 100%);border:2px solid #2a1006}
+.seek:disabled{cursor:default;opacity:.4}
+.btns{display:flex;gap:10px;align-items:center}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,.seek:focus-visible{outline:3px solid var(--neon-core);outline-offset:3px;border-radius:12px}
+button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
+.btn-play{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 40% 30%,#4f4340,#231b1a 70%);
+  box-shadow:0 0 0 2px var(--neon),0 0 calc(10px + 18px*var(--pulse)) rgba(255,59,92,.8),inset 0 -4px 8px rgba(0,0,0,.6)}
+.btn-play svg{width:26px;height:26px;fill:var(--neon-core);filter:drop-shadow(0 0 4px rgba(255,59,92,.9))}
+.btn-play .i-pause{display:none}
+.btn-play[data-state="playing"] .i-play{display:none}
+.btn-play[data-state="playing"] .i-pause{display:block}
+.btn-play[aria-busy="true"]{animation:busy 1s linear infinite}
+@keyframes busy{50%{box-shadow:0 0 0 2px var(--accent),0 0 22px rgba(254,188,92,.8)}}
+.btn-dig{flex:1 1 auto;min-width:0;min-height:56px;border-radius:12px;padding:0 14px;
+  font-family:var(--font-logo);font-weight:400;font-size:clamp(19px,5vw,24px);letter-spacing:.08em;color:#1a0505;
+  background:var(--grad-hot);box-shadow:0 4px 0 #7a1a1a,0 0 22px rgba(255,59,92,.55);
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s,filter .2s}
+.btn-dig svg{width:24px;height:24px;flex:0 0 auto}
+.btn-dig:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 #7a1a1a,0 0 18px rgba(255,59,92,.5)}
+.btn-dig[aria-disabled="true"]{filter:grayscale(.7) brightness(.6);cursor:default;transform:none}
+.btn-next{flex:0 0 auto;min-height:56px;min-width:44px;border-radius:12px;padding:0 14px;font-weight:700;font-size:15px;
+  background:linear-gradient(180deg,#3f3230,#241b1a);color:var(--text);
+  box-shadow:0 0 0 1px rgba(248,179,187,.4),0 4px 0 #120a09;display:flex;align-items:center;gap:6px}
+.btn-next svg{width:18px;height:18px;fill:currentColor}
+.btn-next:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 1px rgba(248,179,187,.4),0 1px 0 #120a09}
+.note{margin:0;min-height:1.5em;text-align:center;font-size:11px;line-height:1.5;color:var(--muted);text-shadow:0 1px 4px #000}
+
+@media (min-width:700px){
+  .app{gap:12px}
+  .btn-next{padding:0 20px}
+}
+@media (max-width:380px){
+  .app{padding-left:10px;padding-right:10px}
+  .tablet{padding:6px}
+}
+@media (max-width:899px) and (max-height:700px){
+  .app{gap:8px}
+  .title{font-size:28px}
+  .lead{margin-top:2px;line-height:1.45}
+  .site{min-height:112px}
+}
+/* PC：プレイヤーの横に出土スペース */
+@media (min-width:900px){
+  .app{max-width:1060px}
+  .tablet{width:auto;padding:16px 18px}
+  .stage{grid-template-columns:auto 280px;align-items:stretch;gap:16px}
+  .screen-frame{width:clamp(360px,min(calc((100svh - 410px)*1.7778),calc(100vw - 420px)),680px)}
+  .site{width:280px;min-height:0}
+  .find-name{font-size:30px}
+  .ctrl{width:min(100%,760px);justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .scene .light,.torch .fire,.btn-play[aria-busy="true"]{animation:none}
+  .brush,.debris{display:none}
+  .site.digging .soil{animation:fade var(--dig-ms,250ms) linear forwards}
+  .site.burying .soil{animation:none;clip-path:inset(0)}
+  .site .face > *{transition:none !important}
+  @keyframes fade{to{opacity:0}}
+}

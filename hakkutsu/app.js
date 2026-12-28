@@ -4,7 +4,7 @@
  * 空のあいだは「ただいま発掘の準備中です」と表示し、ボタンは押せない。
  * 受け取るのは {"items":[{"url","name","x"}]} の3項目だけ。シートには一切アクセスしない。
  */
-const DATA_URL = "https://script.google.com/macros/s/AKfycbw-DaF16ii_hkXSdsDd_dozQbM4v2bLXggZd1yiEZoBMwBkTAeC33MMJvS2-1KsPiJq/exec";
+const DATA_URL = "";
 
 (() => {
 "use strict";

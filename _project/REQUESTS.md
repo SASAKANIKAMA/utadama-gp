@@ -250,7 +250,13 @@
 | ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
 |---|---|---|---|---|
 | R-031-a | 受け取ったウェブアプリ URL を発掘ページの DATA_URL に入れて、実データで動くようにする | 検証OK | 検証担当: hakkutsu/app.js:7 に GAS /exec を設定。**GAS 出力**: トップのキーは updated/items のみ、items 210件・全件キー url/name/x のみ、YouTube 194件・ニコニコ 16件・その他 0件、url 重複 0件、url は全件 `youtube.com/watch?v=11文字` か `nicovideo.jp/watch/(sm|so|nm)数字`、x は空 1件・他は全件 `https://x.com/[A-Za-z0-9_]{1,15}`、name 空 0件。**CORS**: Origin 付き GET の 302・200 とも `access-control-allow-origin: *`、content-type application/json。**実ブラウザ**（Chromium・?data= なし、PC 1280／SP 390）: fetch 成功・「準備中」消滅、約3〜4秒で再生・シーク・発掘！・次の曲へ の4つが押せる（YouTube 曲時。ニコニコ曲時は設計どおり再生・シークは無効）。YouTube iframe／embed.nicovideo.jp iframe が #screen に入る。発掘前は名前・X が DOM に無く（#fName/#fX 空・face inert）、発掘！で名前と x.com リンクが出る。次の曲へ×10 を PC・SP とも実施、発掘結果は10件すべて異なり連続同曲 0。プレイヤー矩形（PC 674×379／SP 332×200）は出土スペース・ボタン・シーク・注記と重ならず、中心の要素は iframe、横スクロールなし。ページ由来の pageerror 0件（SP の1回で `solveSimpleChallenge is not defined` が出たが、hakkutsu/ にも本ページが読む YouTube の iframe_api・widgetapi にもこの名前は無く、サンドボックスで www.google.com/js/th が遮断された YouTube 埋め込み内部のもの。再試行4回では再現せず）。ニコニコ曲では embed.nicovideo.jp が遮断され、7秒後に「この動画は、動画の画面の中の再生ボタンで再生してください」が出て、発掘！・次の曲へは押せる（PC・SP とも確認）。**テスト**: run.mjs 757/757 PASS（R28-a8 が DATA_URL＝GAS /exec を許可、R28-a9 PASS。※ブラウザ検証と同時に走らせた1回は R28-a1 が goto タイムアウトで FAIL、単独再実行で全件 PASS）、test-normalize.mjs 225/225 PASS。**漏れ**: hakkutsu/ にシート ID・フォーム ID 0件、GAS 出力の動画 ID・X ID との一致 0件。スクショは scratchpad のみ（commit しない）。**未確認**: ニコニコの実際の再生（実機待ち）。YouTube の実再生もサンドボックスでは googlevideo.com が遮断のため未確認（実機待ち） | D-048 |
-| R-031-b | 「フォームに入力していても変化を感じない。回答の検証をつけるとは？」に答える（フォームに検証が実際に付いたかの確認方法も） | 対応中 | 検証は送信時（または欄を離れた時）にだけ赤字が出る。正しい URL を入れている限り何も変わらないのが正常 | D-048 |
+| R-031-b | 「フォームに入力していても変化を感じない。回答の検証をつけるとは？」に答える（フォームに検証が実際に付いたかの確認方法も） | 検証OK | 検証は送信時（または欄を離れた時）にだけ赤字が出る。正しい URL を入れている限り何も変わらないのが正常 | D-048 |
+
+### R-032（2026-12-28 原文ログ #39〜#41）実データ版のプレビュー（サイト本番への反映は保留）
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-032-a | 歌魂GPサイト（/hakkutsu/）への実データ版のアップロードは待つ。/hakkutsu/ は DATA_URL 空（準備中）のまま | 検証OK | hakkutsu/app.js:7 を空に戻した。検証(verify-r032): hakkutsu/app.js:7 が `""`、Playwright で PC1280/SP390 とも「ただいま発掘の準備中です」・ボタン無効・横スクロールなし・pageerror 0。スクショ _project/evidence/verify-r032/hakkutsu-{pc,sp}-junbi.png。run.mjs 757/757 PASS | D-050 |
+| R-032-b | リスト入りの状態をユーザーが自分の端末で実際に再生して確認できるプレビューを用意する（ユーザー選択：隠しURL） | 検証OK | hakkutsu-preview-589b51773b57/（noindex、どこからもリンクなし、DATA_URL 入り）。確認後に削除する。検証(verify-r032): diff -r hakkutsu/ プレビュー の差は app.js:7 の DATA_URL のみ。index.html:5 noindex。リンクは _project/（非公開）以外になし、sitemap なし。Playwright で PC1280/SP390 ともデータ読込→「発掘！」「次の曲へ」有効、「発掘！」で名前と x.com リンク表示、横スクロールなし、ページ由来 pageerror 0（YouTube 内部スクリプト由来のみ1回観測）。スクショ _project/evidence/verify-r032/preview-{pc,sp}-{loaded,dug}.png。注: 環境の都合で googlevideo/embed.nicovideo.jp に接続不可のため映像再生・ニコニコは未確認（実機確認はユーザー）。再生不可時の自動スキップ（skipBroken）で発掘結果が埋め戻る挙動を数回観測＝仕様どおり | D-050 |
 
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
@@ -309,3 +315,6 @@
 - 2026-12-28 #36: 「1. このまま載せてよい 2. 重複判定シートに、@を除いたX IDが入っていますのでそっちを使うのはどうだろうか」
 - 2026-12-28 #37: （スクショ：Google ドライブ「現在、ファイルを開くことができません。」）「（シートURL）これのApps Scriptを開くとこのページになってしまう」
 - 2026-12-28 #38: 「ウェブアプリのURL：（/exec URL）　アンケートは、特に入力しているときは変わりを感じないが、回答の検証をつけるとは？」
+- 2026-12-28 #39: 「歌魂GPサイトへのアップロードはちょっと待って。リスト入れた状態のプレビュー画面を確認させて」
+- 2026-12-28 #40: 「こちらの環境からは、YouTubeの映像そのものは流せません。＞なんで？それが確認できないと意味ない」
+- 2026-12-28 #41: （選択）「隠しURLに置く」
