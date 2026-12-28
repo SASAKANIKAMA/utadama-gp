@@ -1,10 +1,11 @@
-/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-036）
+/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-036 / R-039）
  *
  * DATA_URL に、Apps Script（_project/gas/hakkutsu.gs）をウェブアプリとして公開した URL を入れる。
- * 空のあいだは「ただいま発掘の準備中です」と表示し、ボタンは押せない。
- * 受け取るのは {"items":[{"url","name","x"}]} の3項目だけ。シートには一切アクセスしない。
+ * 空のあいだは「ただいま発掘の準備中です」と表示し、ボタンは押せない。受け取るのは {"items":[{"url","name","x"}]} の3項目だけ（シートには触らない）。
+ * STATS_URL（R-039）には集計用 Apps Script（_project/gas/hakkutsu-stats.gs）の URL を入れる。空なら集計の送信も取得もしない。
  */
 const DATA_URL = "";
+const STATS_URL = "";
 
 (() => {
 "use strict";
@@ -17,6 +18,9 @@ const NICO_WAIT_MS = 7000;          // この間にニコニコのプレイヤ�
 const YT_ERRORS = [2, 5, 100, 101, 150];
 const CHEER_TEXT = "#歌魂GP2027 で素敵な歌を発掘しました！";     // R-034-a（ユーザー原文「発掘しました！」。R-033-e の文言から変更）
 const TUT_KEY = "utadama-gp.hakkutsu.tutorial";                  // R-033-a: 初回チュートリアルを閉じたら "1"
+const LIKE_KEY = "utadama-gp.hakkutsu.likes";                    // R-039-b: 「これ好き！」を押した作品（"yt:ID" / "nico:ID" の配列）
+const BAG_KEY = "utadama-gp.hakkutsu.bag";                       // R-039-g A: シャッフルバッグの残り（ページを開き直しても続きから）
+const DEVICE_KEY = "utadama-gp.hakkutsu.device";                 // R-039-f: 端末ID（匿名の乱数。STATS_URL があるときだけ作る）
 // R-033-b〜d：文言はユーザー原文から一字も変えない
 const TUT_STEPS = [
   { target: "play", text: "応募作品の中からランダムに再生される" },
@@ -28,13 +32,13 @@ const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const screen = $("screen"), site = $("site"), face = $("face"), seek = $("seek");
-const btnPlay = $("play"), btnDig = $("dig"), btnNext = $("next");
+const btnPlay = $("play"), btnDig = $("dig"), btnNext = $("next"), btnLike = $("like");
 const live = $("live"), note = $("note"), debris = $("debris");
 
 /* ---------- 状態 ---------- */
 let items = [];                 // {kind:"yt"|"nico", id, name, x}
-let bag = [], lastIdx = -1;
-const st = { idx: -1, seq: 0, playing: false, busy: false, dragging: false, dug: false, digging: false, fails: 0, cur: 0, dur: 0 };
+let lastIdx = -1;
+const st = { idx: -1, seq: 0, playing: false, busy: false, dragging: false, dug: false, digging: false, fails: 0, cur: 0, dur: 0, viewed: false };
 let yt = null;                  // { player, ready, want:{id,autoplay} }
 let nico = null;                // { iframe, pid, ok, fallback, ct, at, dur, timer, autoplay }
 let nicoSeq = 0;
@@ -56,6 +60,7 @@ function showMsg(m1, m2) {
 function setNote(t) { note.textContent = t || ""; }
 function setControls({ play, seekOn, dig, next }) {
   btnPlay.disabled = !play; seek.disabled = !seekOn; btnDig.disabled = !dig; btnNext.disabled = !next;
+  updateLike(!!dig);
 }
 function closed(m2) {
   destroyPlayers();
@@ -64,8 +69,8 @@ function closed(m2) {
 }
 
 /* ---------- データ ---------- */
-function dataSource() {
-  const q = new URLSearchParams(location.search).get("data");
+function devSource(name, fallback) {
+  const q = new URLSearchParams(location.search).get(name);
   if (q != null) {
     // 開発用：同じオリジンの相対パスだけ（例 ?data=../_project/gas/sample.json）
     if (!/^[A-Za-z0-9._~-][A-Za-z0-9._~\/-]*$/.test(q) || q.includes("//")) return null;
@@ -74,7 +79,16 @@ function dataSource() {
       return u.origin === location.origin ? u.href : null;
     } catch (e) { return null; }
   }
-  return DATA_URL || null;
+  return fallback || null;
+}
+function dataSource() { return devSource("data", DATA_URL); }
+function statsSource() { return devSource("stats", STATS_URL); }   // R-039-f（?stats= は確認用。DATA と同じく同じオリジンの相対パスだけ）
+function sanitizeUrl(u) {
+  const url = typeof u === "string" ? u.trim() : "";
+  let m;
+  if ((m = YT_RE.exec(url))) return "yt:" + m[1];
+  if ((m = NICO_RE.exec(url))) return "nico:" + m[1];
+  return "";
 }
 function sanitize(list) {
   const out = [], seen = new Set();
@@ -111,14 +125,131 @@ async function loadData() {
   } finally { clearTimeout(timer); }
 }
 
-/* ---------- シャッフルバッグ（同じ曲が続かない） ---------- */
-function refill() {
-  const a = items.map((_, i) => i);
+/* ---------- シャッフルバッグ（R-039-g：A＋B） ----------
+ * A: 作品を1周ずつシャッフルして出す（同じ曲が続かない）。残りを localStorage に保存し、ページを開き直しても続きから出す。
+ *    リストが変わったら、増えた作品は残りのランダムな位置に足し、無くなった作品は外す。空になったら作り直す（直前の曲は先頭にしない）。
+ * B: 集計の doGet が返す「表示回数が少ない作品」（件数は返さない）を、作り直すときに前の方へ寄せる（寄せた中でもシャッフル）。
+ *    STATS_URL が空・取得に失敗したときは A だけ。 */
+const keyOf = w => w.kind + ":" + w.id;
+let bag = [], bagDone = [], bagLast = "", bagB = false, lowKeys = null, keyIdx = new Map();
+function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  if (a.length > 1 && a[a.length - 1] === lastIdx) { const j = Math.floor(Math.random() * (a.length - 1)); [a[a.length - 1], a[j]] = [a[j], a[a.length - 1]]; }
-  bag = a;
+  return a;
 }
-function draw() { if (!bag.length) refill(); lastIdx = bag.pop(); return lastIdx; }
+function lowFirst(keys) {
+  if (!lowKeys) return shuffle(keys.slice());
+  const lo = [], hi = [];
+  for (const k of keys) (lowKeys.has(k) ? lo : hi).push(k);
+  return shuffle(lo).concat(shuffle(hi));
+}
+function notLastFirst(a) { if (a.length > 1 && a[0] === bagLast) [a[0], a[1]] = [a[1], a[0]]; return a; }
+function saveBag() {
+  try { localStorage.setItem(BAG_KEY, JSON.stringify({ v: 1, rest: bag, done: bagDone, last: bagLast, b: bagB })); } catch (e) {}
+}
+function restoreBag() {
+  keyIdx = new Map(items.map((w, i) => [keyOf(w), i]));
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(BAG_KEY) || "null"); } catch (e) {}
+  const pick = (a, used) => (Array.isArray(a) ? a : []).filter(k => typeof k === "string" && keyIdx.has(k) && !used.has(k) && used.add(k));
+  const used = new Set();
+  bag = o && o.v === 1 ? pick(o.rest, used) : [];
+  bagDone = o && o.v === 1 ? pick(o.done, used) : [];
+  bagLast = o && typeof o.last === "string" && keyIdx.has(o.last) ? o.last : "";
+  bagB = !!(o && o.b);
+  if (bag.length) {
+    // リストに増えた作品（この周でまだ出ていない）を、残りのランダムな位置に足す
+    for (const k of keyIdx.keys()) if (!used.has(k)) bag.splice(Math.floor(Math.random() * (bag.length + 1)), 0, k);
+    notLastFirst(bag);
+  } else bagDone = [];
+  saveBag();
+}
+function refill() {
+  bag = notLastFirst(lowFirst([...keyIdx.keys()]));
+  bagDone = []; bagB = !!lowKeys;
+  saveBag();
+}
+function applyLow(list) {
+  // B の一覧が届いた。まだ B を使わずに作った周なら、残りを「少ない作品が前」に並べ直す
+  const set = new Set();
+  for (const u of Array.isArray(list) ? list : []) {
+    const w = sanitizeUrl(u);
+    if (w) set.add(w);
+  }
+  if (!set.size) return;
+  lowKeys = set;
+  if (!bagB && bag.length) { bag = notLastFirst(lowFirst(bag)); bagB = true; saveBag(); }
+}
+function draw() {
+  if (!bag.length) refill();
+  const k = bag.shift();
+  bagDone.push(k); bagLast = k;
+  saveBag();
+  return (lastIdx = keyIdx.get(k));
+}
+
+/* ---------- 集計（R-039-f）：送るのは {t, u, d} だけ。失敗しても何もしない ---------- */
+function deviceId() {
+  try {
+    let d = localStorage.getItem(DEVICE_KEY);
+    if (!d || !/^[A-Za-z0-9-]{16,64}$/.test(d)) {
+      if (crypto.randomUUID) d = crypto.randomUUID();
+      else { const b = crypto.getRandomValues(new Uint8Array(16)); d = [...b].map(x => x.toString(16).padStart(2, "0")).join(""); }
+      localStorage.setItem(DEVICE_KEY, d);
+    }
+    return d;
+  } catch (e) { return ""; }
+}
+function sendStat(t, w) {
+  const url = statsSource();
+  if (!url || !w) return;
+  const d = deviceId();
+  if (!d) return;
+  const body = JSON.stringify({ t, u: videoUrl(w), d });
+  try {
+    fetch(url, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, headers: { "Content-Type": "text/plain" }, body }).catch(() => {});
+  } catch (e) {}
+}
+async function loadLow() {
+  const url = statsSource();
+  if (!url) return null;
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), 8000);
+  try {
+    const res = await fetch(url, { cache: "no-store", credentials: "omit", signal: ac.signal });
+    if (!res.ok) return null;
+    const j = await res.json();
+    return j && Array.isArray(j.low) ? j.low.slice(0, 3000) : null;
+  } catch (e) { return null; } finally { clearTimeout(timer); }
+}
+/* 表示回数：その作品の再生が実際に始まったとき、1回の読み込みにつき1回だけ */
+function markViewed() {
+  if (st.viewed || st.idx < 0) return;
+  st.viewed = true;
+  sendStat("view", items[st.idx]);
+}
+
+/* ---------- 「これ好き！」（R-039-b）：1端末から1作品1回まで ---------- */
+function likedSet() {
+  try { const a = JSON.parse(localStorage.getItem(LIKE_KEY) || "[]"); return new Set(Array.isArray(a) ? a.filter(k => typeof k === "string") : []); } catch (e) { return new Set(); }
+}
+function updateLike(usable) {
+  const w = st.idx >= 0 ? items[st.idx] : null;
+  const done = !!w && likedSet().has(keyOf(w));
+  btnLike.setAttribute("aria-pressed", done ? "true" : "false");
+  btnLike.dataset.state = done ? "done" : "ready";
+  btnLike.querySelector(".like-label").textContent = done ? "好き！済み" : "これ好き！";
+  btnLike.disabled = done || !w || usable === false || (usable == null && btnDig.disabled);
+}
+function like() {
+  if (btnLike.disabled || st.idx < 0) return;
+  const w = items[st.idx], k = keyOf(w), set = likedSet();
+  if (set.has(k)) { updateLike(); return; }
+  set.add(k);
+  try { localStorage.setItem(LIKE_KEY, JSON.stringify([...set].slice(-5000))); } catch (e) {}
+  updateLike();
+  live.textContent = "「これ好き！」を送りました";
+  sendStat("like", w);
+}
 
 /* ---------- 再生状態の表示 ---------- */
 function setPlaying(v) {
@@ -199,7 +330,7 @@ async function playYt(id, autoplay) {
       onStateChange: e => {
         if (yt !== me) return;
         const S = YTns.PlayerState;
-        if (e.data === S.PLAYING) { setPlaying(true); setBusy(false); st.fails = 0; hideCaptions(me.player); }
+        if (e.data === S.PLAYING) { setPlaying(true); setBusy(false); st.fails = 0; hideCaptions(me.player); if (me.loaded === (items[st.idx] || {}).id) markViewed(); }
         else if (e.data === S.BUFFERING) { setBusy(true); }
         else if (e.data === S.PAUSED) { setPlaying(false); setBusy(false); }
         else if (e.data === S.ENDED) { setPlaying(false); setBusy(false); setProgress(st.dur || 1, st.dur || 1); }
@@ -296,7 +427,7 @@ window.addEventListener("message", e => {
     case "statusChange": {
       nicoReady();
       const s = Number(data.playerStatus);
-      if (s === 2) { setPlaying(true); setBusy(false); st.fails = 0; }
+      if (s === 2) { setPlaying(true); setBusy(false); st.fails = 0; markViewed(); }
       else if (s === 3) { setPlaying(false); setBusy(false); }
       else if (s === 4) { setPlaying(false); setBusy(false); nico.ct = nico.dur; }
       break;
@@ -374,6 +505,7 @@ function startTutorial() {
     if (!coach) return;
     document.removeEventListener("keydown", onKey, true);
     window.removeEventListener("resize", place); window.removeEventListener("scroll", place, true);
+    if (ro) ro.disconnect();
     if (target) target.classList.remove("coach-target");
     rootEl.remove();
     app.inert = false; app.removeAttribute("aria-hidden");
@@ -386,6 +518,9 @@ function startTutorial() {
   skip.addEventListener("click", () => close(true));
   document.addEventListener("keydown", onKey, true);
   window.addEventListener("resize", place); window.addEventListener("scroll", place, true);
+  // R-039-c: X の埋め込みが後から読み込まれて高さが変わっても、吹き出しと光の位置を合わせ直す
+  const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => place()) : null;
+  if (ro) ro.observe(app);
 
   app.inert = true; app.setAttribute("aria-hidden", "true");
   document.body.classList.add("coaching");
@@ -406,8 +541,9 @@ function togglePlay() {
   }
 }
 function select(idx, autoplay) {
-  st.idx = idx; st.seq++;
+  st.idx = idx; st.seq++; st.viewed = false;
   if (st.dug || st.digging) rebury();
+  updateLike();
   setProgress(0, 0);
   const it = items[idx];
   if (it.kind === "yt") {
@@ -539,6 +675,7 @@ function rebury() {
 btnPlay.addEventListener("click", togglePlay);
 btnDig.addEventListener("click", dig);
 btnNext.addEventListener("click", nextSong);
+btnLike.addEventListener("click", like);
 document.addEventListener("keydown", e => {
   if (coach || e.altKey || e.ctrlKey || e.metaKey) return;     // チュートリアル中はページの操作キーを使わない
   const t = e.target;
@@ -552,6 +689,7 @@ document.addEventListener("keyup", e => { if (!coach && (e.code === "Space" || e
 (async () => {
   showMsg("発掘の準備をしています…");
   const loading = loadData();               // データの取得はチュートリアルと並行して先に進める
+  const lowing = loadLow();                 // R-039-g B：表示回数が少ない作品の一覧（STATS_URL が空なら取得しない）
   const withTutorial = !!dataSource() && !tutorialSeen();
   if (withTutorial) {
     // 初回だけ：チュートリアルのあいだ、プレイヤー枠は待機画面（iframe はまだ作らない）
@@ -562,6 +700,10 @@ document.addEventListener("keyup", e => { if (!coach && (e.code === "Space" || e
   }
   items = await loading;
   if (!items.length) { closed(); return; }
+  restoreBag();
+  // B の一覧は少しだけ待つ（間に合わなければ A だけで始め、届いたら残りを並べ直す）
+  const low = await Promise.race([lowing, new Promise(r => setTimeout(() => r(undefined), 2500))]);
+  if (low) applyLow(low); else if (low === undefined) lowing.then(l => { if (l) applyLow(l); });
   select(draw(), false);      // 最初の1曲は、再生ボタンを押してから（自動再生しない）
   if (withTutorial) (btnPlay.disabled ? btnDig : btnPlay).focus({ preventScroll: true });   // チュートリアルを閉じたあとのフォーカス先
 })();
@@ -570,6 +712,7 @@ document.addEventListener("keyup", e => { if (!coach && (e.code === "Space" || e
 window.__hakkutsu = {
   get count() { return items.length; }, get kind() { return st.idx >= 0 && items[st.idx] ? items[st.idx].kind : ""; },
   get st() { return { ...st }; }, get bag() { return bag.slice(); }, get lastIdx() { return lastIdx; },
+  get key() { return st.idx >= 0 && items[st.idx] ? keyOf(items[st.idx]) : ""; },
   get yt() { return yt ? yt.player : null; }, get nico() { return nico ? { ok: nico.ok, fallback: nico.fallback } : null; },
   get tutorial() { return !!coach; },
 };

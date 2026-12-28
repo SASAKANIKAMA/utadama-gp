@@ -1,4 +1,4 @@
-/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034）。デモ v2（_project/design/hakkutsu-demo/）の見た目を引き継ぐ。
+/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-039）。デモ v2（_project/design/hakkutsu-demo/）の見た目を引き継ぐ。
    規約（D-046）: プレイヤー（#player とその祖先）には clip-path / filter / opacity / transform / mask を掛けない。
    プレイヤーの上には何も重ねない。プレイヤーは 200×200px 以上。 */
 :root{
@@ -164,7 +164,8 @@ body{
 .ctrl{width:100%;display:grid;gap:8px;padding:10px 12px 12px;border-radius:14px;
   background:linear-gradient(180deg,rgba(30,12,8,.78),rgba(16,6,6,.88));
   border:1px solid rgba(254,188,92,.18);box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.seek{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:none}
+.seekrow{display:flex;align-items:center;gap:10px;min-width:0}
+.seek{-webkit-appearance:none;appearance:none;flex:1 1 auto;min-width:0;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:none}
 .seek::-webkit-slider-runnable-track{height:12px;border-radius:6px;
   background:linear-gradient(90deg,#ff3b5c,#ff6a5c 60%,#febc5c) 0/var(--p) 100% no-repeat,
              repeating-linear-gradient(90deg,#3a1d10 0 6px,#2c150b 6px 12px);
@@ -201,6 +202,15 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   box-shadow:0 0 0 1px rgba(248,179,187,.4),0 4px 0 #120a09;display:flex;align-items:center;gap:6px}
 .btn-next svg{width:18px;height:18px;fill:currentColor}
 .btn-next:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 1px rgba(248,179,187,.4),0 1px 0 #120a09}
+/* 「これ好き！」（R-039-b）：シークバーの右。押したら「好き！済み」（塗りのハート・押せない） */
+.btn-like{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 12px;border-radius:999px;
+  font-weight:900;font-size:14px;line-height:1;white-space:nowrap;color:var(--neon-core);
+  background:rgba(10,4,4,.55);box-shadow:inset 0 0 0 1.5px var(--neon),0 0 12px rgba(255,59,92,.3);transition:background-color .2s,box-shadow .2s}
+.btn-like svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.btn-like:not(:disabled):hover{background:rgba(255,59,92,.18)}
+.btn-like:not(:disabled):active{transform:translateY(2px)}
+.btn-like[data-state="done"]{filter:none;cursor:default;color:#1a0505;background:var(--neon);box-shadow:0 0 14px rgba(255,59,92,.55)}
+.btn-like[data-state="done"] svg{fill:#ff3b5c;stroke:#ff3b5c}
 /* ===== 初回チュートリアル（R-033）：操作部のボタンを光らせ、吹き出しで説明する =====
    表示中はプレイヤー（iframe）がまだ無い（app.js が閉じてから読み込む）。 */
 .coach{position:fixed;inset:0;z-index:50}
@@ -224,17 +234,21 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
 .coach-go{padding:0 24px;background:var(--grad-hot);color:#1a0505;font-weight:900;box-shadow:0 3px 0 #7a1a1a}
 .coach-skip:hover{color:var(--text)}
 
-/* ===== エントリー告知カード（R-034-b）：カード全体が X の告知ポストへのリンク =====
-   狭い画面では操作部の下に横長で、PC（1100px 以上）はプレイヤー＆発掘スペース（石板）の右に縦長で置く。プレイヤーには重ねない。 */
-.entry-card{position:relative;display:flex;align-items:center;gap:14px;width:min(100%,760px);justify-self:center;
+/* ===== エントリー告知（R-034-b → R-039-c）：X 公式の埋め込み（widgets.js） =====
+   読み込めないとき・遅いときは blockquote の中身（.ec-link＝告知ポストへのリンクのカード）がそのまま見える。
+   埋め込みは幅 250〜550px。狭い画面では操作部の下、PC（1200px 以上）はプレイヤー＆発掘スペース（石板）の右。プレイヤーには重ねない。 */
+.entry-card{position:relative;display:block;width:min(100%,550px);min-width:0;justify-self:center}
+.entry-card .twitter-tweet{margin:0 auto;padding:0;border:0;max-width:100%}
+.entry-card iframe{max-width:100%}
+.ec-link{position:relative;display:flex;align-items:center;gap:14px;width:100%;
   padding:14px 16px;border-radius:14px;text-decoration:none;color:var(--text);
   background:
     radial-gradient(120% 90% at 0% 0%,rgba(255,59,92,.22),transparent 60%),
     linear-gradient(160deg,#3d302d 0%,#241b1a 60%,#160f0e 100%);
   box-shadow:inset 0 0 0 1.5px var(--neon),0 0 18px rgba(255,59,92,.4),0 10px 26px rgba(0,0,0,.55);
   transition:box-shadow .2s,background-color .2s}
-.entry-card:hover{box-shadow:inset 0 0 0 1.5px var(--neon-core),0 0 28px rgba(255,59,92,.7),0 10px 26px rgba(0,0,0,.55)}
-.entry-card:focus-visible{outline:3px solid var(--neon-core);outline-offset:3px}
+.ec-link:hover{box-shadow:inset 0 0 0 1.5px var(--neon-core),0 0 28px rgba(255,59,92,.7),0 10px 26px rgba(0,0,0,.55)}
+.ec-link:focus-visible{outline:3px solid var(--neon-core);outline-offset:3px}
 .ec-mark{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#000;
   box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 12px rgba(255,59,92,.35)}
 .ec-mark svg{width:22px;height:22px;fill:#fff}
@@ -244,7 +258,7 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
 .ec-date{font-weight:900;font-size:15px;line-height:1.35;color:var(--accent);text-shadow:0 0 8px rgba(254,188,92,.35)}
 .ec-sub{font-size:11px;font-weight:700;line-height:1.4;color:var(--muted)}
 .ec-arrow{display:inline-block;margin-left:4px;transition:transform .2s}
-.entry-card:hover .ec-arrow{transform:translateX(3px)}
+.ec-link:hover .ec-arrow{transform:translateX(3px)}
 
 .note{margin:0;min-height:1.5em;text-align:center;font-size:11px;line-height:1.5;color:var(--muted);text-shadow:0 1px 4px #000}
 
@@ -273,16 +287,23 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   .find-name{font-size:30px}
   .ctrl{width:min(100%,760px);justify-self:center}
 }
-/* PC（広い）：エントリー告知カードを石板の右に置く（R-034-b）。プレイヤーの幅は 1100px で 480px 以上を保つ */
-@media (min-width:1100px){
-  .app{max-width:1280px;grid-template-columns:minmax(0,1fr) 220px;column-gap:20px;
-    grid-template-areas:"hd hd" "pit card" "ctrl ." "note .";grid-template-rows:auto 1fr auto auto}
+/* PC（広い）：エントリー告知（X の埋め込み）を石板の右に置く（R-034-b → R-039-c）。
+   右の列は埋め込みの最小幅 250px 以上（1200px〜：300px、1400px〜：340px）。プレイヤー（#screen）の幅は 1200px で 480px 以上を保つ
+   （縦スクロールバーが出ても横にはみ出さないよう、16px ほど余らせる）。埋め込みは縦に長いので、縦スクロールは出てよい。 */
+@media (min-width:1200px){
+  .app{max-width:1440px;grid-template-columns:minmax(0,1fr) 300px;column-gap:20px;
+    grid-template-areas:"hd hd" "pit card" "ctrl card" "note card";grid-template-rows:auto 1fr auto auto}
   .hd{grid-area:hd} .pit{grid-area:pit} .ctrl{grid-area:ctrl} .note{grid-area:note}
-  .screen-frame{width:clamp(360px,min(calc((100svh - 410px)*1.7778),calc(100vw - 604px)),680px)}
-  .entry-card{grid-area:card;align-self:center;width:220px;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px 16px}
+  .screen-frame{width:clamp(360px,min(calc((100svh - 410px)*1.7778),calc(100vw - 714px)),680px)}
+  .entry-card{grid-area:card;align-self:center;width:100%}
+  .ec-link{flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px 16px}
   .ec-body{gap:6px}
   .ec-main{font-size:22px}
   .ec-date{font-size:15px}
+}
+@media (min-width:1400px){
+  .app{grid-template-columns:minmax(0,1fr) 340px}
+  .screen-frame{width:clamp(360px,min(calc((100svh - 410px)*1.7778),calc(100vw - 754px)),680px)}
 }
 @media (prefers-reduced-motion:reduce){
   .scene .light,.torch .fire,.btn-play[aria-busy="true"]{animation:none}
@@ -291,6 +312,6 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   .site.burying .soil{animation:none;clip-path:inset(0)}
   .site .face > *{transition:none !important}
   .coach-spot{animation:none;transition:none}
-  .entry-card,.ec-arrow{transition:none}
+  .ec-link,.ec-arrow,.btn-like{transition:none}
   @keyframes fade{to{opacity:0}}
 }

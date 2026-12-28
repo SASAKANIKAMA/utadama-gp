@@ -97,7 +97,14 @@
   </main>
 
   <section class="ctrl" aria-label="操作">
-    <input type="range" id="seek" class="seek" min="0" max="1000" step="1" value="0" aria-label="再生位置" disabled>
+    <div class="seekrow">
+      <input type="range" id="seek" class="seek" min="0" max="1000" step="1" value="0" aria-label="再生位置" disabled>
+      <!-- R-039-b「これ好き！」：1端末から1作品1回まで。押したら「好き！済み」で押せなくなる -->
+      <button type="button" id="like" class="btn-like" aria-pressed="false" data-state="ready" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6l-1.3-1.2C5.6 14.8 2.5 12 2.5 8.4 2.5 5.6 4.7 3.4 7.5 3.4c1.6 0 3.2.8 4.5 2 1.3-1.2 2.9-2 4.5-2 2.8 0 5 2.2 5 5 0 3.6-3.1 6.4-8.2 11z"/></svg>
+        <span class="like-label">これ好き！</span>
+      </button>
+    </div>
     <div class="btns">
       <button type="button" id="play" class="btn-play" aria-label="再生" data-state="paused" disabled>
         <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
@@ -114,19 +121,25 @@
     </div>
   </section>
   <p class="note" id="note"></p>
-  <!-- エントリー告知カード（R-034-b／D-053）。PC はプレイヤー＆発掘スペースの右、狭い画面では操作部の下。外部の画像・埋め込みは使わない -->
-  <a class="entry-card" id="entryCard" href="https://x.com/utaite_damashii/status/2136658502181679443" target="_blank" rel="noopener"
-     aria-label="エントリーはこちら！2027/1/1(金) 23:59まで（公式Xの告知ポストを新しいタブで開きます）">
-    <span class="ec-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-    <span class="ec-body">
-      <span class="ec-main">エントリーは<wbr>こちら！</span>
-      <span class="ec-date">2027/1/1(金) 23:59まで</span>
-      <span class="ec-sub">公式Xの告知ポストへ<span class="ec-arrow" aria-hidden="true">→</span></span>
-    </span>
-  </a>
+  <!-- エントリー告知（R-034-b／D-053 → R-039-c）：X 公式の埋め込み。PC はプレイヤー＆発掘スペースの右、狭い画面では操作部の下。
+       widgets.js が読み込めないとき・遅いときは、blockquote の中身（告知ポストへのリンクのカード）がそのまま見える -->
+  <aside class="entry-card" id="entryCard" aria-label="エントリーの告知">
+    <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-lang="ja" data-align="center">
+      <a class="ec-link" href="https://x.com/utaite_damashii/status/2136658502181679443" target="_blank" rel="noopener"
+         aria-label="エントリーはこちら！2027/1/1(金) 23:59まで（公式Xの告知ポストを新しいタブで開きます）">
+        <span class="ec-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+        <span class="ec-body">
+          <span class="ec-main">エントリーは<wbr>こちら！</span>
+          <span class="ec-date">2027/1/1(金) 23:59まで</span>
+          <span class="ec-sub">公式Xの告知ポストへ<span class="ec-arrow" aria-hidden="true">→</span></span>
+        </span>
+      </a>
+    </blockquote>
+  </aside>
   <p class="sr-only" id="live" aria-live="polite"></p>
 </div>
 
 <script src="app.js"></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>

@@ -40,7 +40,15 @@ async function open(path, vp, reducedMotion) {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  // R-039-c 追加: X 公式の埋め込み（platform.twitter.com/widgets.js）は「読めなければ blockquote の中身を見せる」設計で、
+  // この検証環境からは接続できない。その「読み込み失敗」の1行だけはエラーに数えない（ページ自身の JS エラー・404 は今までどおり数える）。
+  const OPTIONAL_EXTERNAL = ['https://platform.twitter.com/'];
+  page.on('console', m => {
+    if (m.type() !== 'error') return;
+    const at = (m.location() && m.location().url) || '';
+    if (/^Failed to load resource/.test(m.text()) && OPTIONAL_EXTERNAL.some(p => at.startsWith(p))) return;
+    errors.push(m.text());
+  });
   const failed = [];
   page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE)) failed.push(`${r.status()} ${r.url()}`); });
   await page.goto(BASE + path, { waitUntil: 'networkidle' });
