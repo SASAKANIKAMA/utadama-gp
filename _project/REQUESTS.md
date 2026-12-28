@@ -268,6 +268,22 @@
 | R-033-e | 「応援コメントを送る」ボタン：押すと X の投稿画面に「#歌魂GP2027 で素敵な歌が発掘されました！ @投稿者 動画URL」を入れる（ユーザー選択） | 検証OK | 発掘後に発掘スペースに出す。X が空の作品は @ なし。R-027-a「操作は4つだけ」の例外（ユーザー指示）。検証(verify-r033): 発掘前は a.cheer 0件。発掘後 href を decode → X あり「#歌魂GP2027 で素敵な歌が発掘されました！ @hakkutsu_test2 https://www.youtube.com/watch?v=aqz-KE-bpKQ」、X なし「#歌魂GP2027 で素敵な歌が発掘されました！ https://www.youtube.com/watch?v=YE7VzlLtp-4」（sample.json）。rel=noopener・target=_blank。「次の曲へ」で消える。#screen との矩形重なりなし（PC/SP）。実装 app.js:459-489。スクショ _project/evidence/verify-r033/{pc,sp}-dug-{x,nox}.png。ニコニコ作品の URL 形は未確認（実機待ち／サンプルは YouTube のみ） | D-052 |
 | R-033-f | 「出土品 No.」の言い方をやめて「発掘No.」にする（ユーザーは エントリーNo. か 発掘No. を提示。エントリーNo. は4項目目のデータが要り R-028-c に反するため 発掘No. を採用） | 検証OK | 読み上げ文・aria-label の「出土」も「発掘」に。検証(verify-r033): 画面は「発掘No.01」「発掘No.03」。grep -rn 出土 hakkutsu/ hakkutsu-preview-589b51773b57/ は0件。index.html:64 aria-label="発掘スペース"、app.js:505「を発掘しました」。R33-f1 PASS | D-052 |
 
+### R-034（2026-12-28 原文ログ #45）発掘ページ：応援コメントの文言・エントリー告知カード
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-034-a | 応援コメント本文の「発掘されました！」を「発掘しました！」にする（助詞も合わせ「#歌魂GP2027 で素敵な歌を発掘しました！」） | 検証OK | 「歌が発掘しました」は文として不自然なため「が→を」も変える（指揮役判断、報告で明示）。検証(verify-r034-036): 自作 Playwright（?data=../_project/gas/sample.json、本番・プレビュー両フォルダ、PC1280/SP390）で発掘後の a.cheer の href を decode → X あり「#歌魂GP2027 で素敵な歌を発掘しました！ @<ハンドル> https://www.youtube.com/watch?v=<id>」、X なし「#歌魂GP2027 で素敵な歌を発掘しました！ https://www.youtube.com/watch?v=<id>」に完全一致、発掘前 0件・target=_blank・rel=noopener。grep -rn 発掘されました hakkutsu/ hakkutsu-preview-589b51773b57/ は0件。実装 app.js:18・470-473。スクショ _project/evidence/verify-r034-036/hakkutsu-{pc1280,sp390}-dug-{x,nox}.png | D-053 |
+| R-034-b | 動画プレーヤー＆発掘スペースの右側に、カード「エントリーはこちら！2027/1/1(金) 23:59まで」を置き、エントリー告知ポスト https://x.com/utaite_damashii/status/2136658502181679443 へリンクする | 検証OK | 文言はユーザー原文どおり（サイト本体の締切表記は 2027.1.1(金) 23:59:59＝D-043。差は報告で確認）。スマホでは操作部の下。プレイヤーには重ねない。検証(verify-r034-036): .ec-main「エントリーはこちら！」・.ec-date「2027/1/1(金) 23:59まで」（index.html:122-123）、href はちょうど https://x.com/utaite_damashii/status/2136658502181679443・target=_blank・rel=noopener。1440/1280/1100/1024/390/360 で横スクロールなし、プレイヤー iframe ≥200×200（最小 1100px で 490×276、390 で 332×200、360 で 322×200）、カードは #screen・#tablet・.ctrl と矩形重なりなし。1100 以上は石板の右（1280: card.x=1044 ≥ tablet右端 1024）、1024 以下は操作部の下。1280×800 で scrollHeight=clientHeight=800。チュートリアル①〜③の吹き出しは全6幅でカードと重ならず画面内（両フォルダ）。スクショ _project/evidence/verify-r034-036/hakkutsu-tutorial-{1280,390}.png・hakkutsu-{pc1280,sp390}-dug-x.png を目視、崩れなし | D-053 |
+
+### R-035（2026-12-28 原文ログ #46）サイト本体にエントリー告知ポストの URL を入れる
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-035-a | サイト本体（entry.html・faq.html）の「エントリー告知ポスト」に、https://x.com/utaite_damashii/status/2136658502181679443 へのリンクを入れる。Q-006 の未定注記から「エントリー告知ポスト」を外す（応募フォームの URL は引き続き未定） | 検証OK | entry.html:125・128、faq.html:130・131。出典＝ユーザー提示（#45・#46）。検証(verify-r034-036): entry.html:125・faq.html:130 の「エントリー告知ポスト」が https://x.com/utaite_damashii/status/2136658502181679443 へのリンク（target=_blank・rel=noopener、class=nowrap）。entry の注記は「※応募フォームのURLは、決まり次第、公式Xでお知らせします。」で data-tbd="Q-006" あり。SP390/PC1280 で getClientRects=1、横スクロールなし。index.html は差分なし。スクショ _project/evidence/verify-r034-036/{entry,faq}-sp390-link.png を目視、崩れなし | D-054 |
+
+### R-036（2026-12-28 原文ログ #47）発掘ページ：YouTube の字幕を出さない
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-036-a | YouTube プレイヤーに字幕（自動字幕含む）が表示されないようにする | 検証OK | playerVars cc_load_policy=0・iv_load_policy=3 ＋ 読み込み毎に unloadModule('captions')（非公式 API・try/catch）。CSS で隠すのは D-046 に反するのでしない。実機確認が必要。左側の「共有」「後で見る」アイコンは YouTube 側の表示で消せない。検証(verify-r034-036): 実ブラウザで生成された YouTube iframe の src に cc_load_policy=0 と iv_load_policy=3 を確認（PC1280/SP390、両フォルダ。app.js:182）。unloadModule 呼び出しは hideCaptions 内の try/catch の中（app.js:215-219）、呼び出しは onReady・PLAYING・applyYt。style.css/index.html に字幕を隠す CSS（caption/ytp-）なし、プレイヤーに重なる要素の追加なし（D-046）。字幕が実際に消えるかは未確認（実機待ち） | D-046 |
+
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
 - 2026-11-29 #2: 「1. YouTubeとXで過去内容は調べて / 今回の概要はこちら（スプレッドシートURL） 2. 調べてわかることは聞かないで 3. リポジトリとは? おすすめでいいけど 4. GitHub Pagesでいいよ」
@@ -332,3 +348,8 @@
 - 2026-12-28 #43: （選択）応援コメントの中身「本文＋@投稿者＋動画URL」
 - 2026-12-28 #44: 「出土品って言い方よくないな(笑)　エントリーNo. か、発掘No.のほうがいいな」
 - 2026-12-28 検証 verify-r033（検証担当、未コミット差分）: R-033-a〜f 検証OK。diff -r hakkutsu プレビュー の差は app.js:7 DATA_URL のみ、本番 DATA_URL は "" のまま。checks.json は R28-a6 の付け替え（旧 desc/fn を note に保存、判定はリンク検査が加わり強化）と R33-* 追加のみで削除なし。run.mjs 780/780 PASS。独自 Playwright（PC1280/SP390）で全項目確認、pageerror 0。証拠 _project/evidence/verify-r033/。実際の映像再生・ニコニコは未確認（実機待ち）
+- 2026-12-28 #45: （スクショ：PC のプレビュー）「「発掘されました！」より、「発掘しました！」の方が良いな。あと、動画プレーヤー＆発掘画面の右側に「エントリーはこちら！2027/1/1(金) 23:59まで」https://x.com/utaite_damashii/status/2136658502181679443?R5=mrH1w1LrgiNmAoIdXdw&s=20 をカード表示で入れておきましょう。」
+- 2026-12-28 #46: 「サイトにも入れてください。」（＝告知ポストの URL をサイト本体にも。R-034 の「が→を」「23:59」の確認には回答なし→現状のまま）
+- 2026-12-28 #47: （スクショ：プレイヤー内に自動字幕「おーいぇー [音楽]」）「YouTube字幕が表示されちゃうのなしの設定にできない？」
+- 2026-12-28 #48: 「ちなみに、発掘した後に、ブックマークボタンがあって、後でブックマークしたやつを聞き返せるようにできる機能をページにつけるには、ログイン機能を設定することが必須？」（R-037-a：質問への回答のみ。実装は未依頼）
+- 2026-12-28 #49: 「端末保存の場合、Xとかのリンクから開いたブラウザを押した場合、URLを開きなおしたらブックマーク履歴は消える？あと、どの作品に何件ブックマークが来ているかを管理者のみが確認できるようにしたいがそれは可能か？」（R-038-a/b：質問への回答のみ。実装は未依頼）

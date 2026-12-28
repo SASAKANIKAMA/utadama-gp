@@ -1,4 +1,4 @@
-/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033）
+/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-036）
  *
  * DATA_URL に、Apps Script（_project/gas/hakkutsu.gs）をウェブアプリとして公開した URL を入れる。
  * 空のあいだは「ただいま発掘の準備中です」と表示し、ボタンは押せない。
@@ -15,7 +15,7 @@ const X_RE    = /^https:\/\/x\.com\/([A-Za-z0-9_]{1,15})$/;
 const NICO_ORIGIN = "https://embed.nicovideo.jp";
 const NICO_WAIT_MS = 7000;          // この間にニコニコのプレイヤーから応答が無ければ「直接操作」に切り替える
 const YT_ERRORS = [2, 5, 100, 101, 150];
-const CHEER_TEXT = "#歌魂GP2027 で素敵な歌が発掘されました！";   // R-033-e（ユーザー原文）
+const CHEER_TEXT = "#歌魂GP2027 で素敵な歌を発掘しました！";     // R-034-a（ユーザー原文「発掘しました！」。R-033-e の文言から変更）
 const TUT_KEY = "utadama-gp.hakkutsu.tutorial";                  // R-033-a: 初回チュートリアルを閉じたら "1"
 // R-033-b〜d：文言はユーザー原文から一字も変えない
 const TUT_STEPS = [
@@ -179,7 +179,7 @@ async function playYt(id, autoplay) {
   if (!cur || cur.kind !== "yt" || cur.id !== id || yt || nico) return;   // 読み込み中に曲が変わった
   const host = document.createElement("div"); host.id = "player";
   screen.replaceChildren(host);
-  const vars = { controls: 0, playsinline: 1, rel: 0, autoplay: autoplay ? 1 : 0 };
+  const vars = { controls: 0, playsinline: 1, rel: 0, cc_load_policy: 0, iv_load_policy: 3, autoplay: autoplay ? 1 : 0 };   // R-036-a: 字幕・アノテーションを既定で出さない
   if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
   const me = { player: null, ready: false, want: { id, autoplay }, loaded: id };
   yt = me;
@@ -194,11 +194,12 @@ async function playYt(id, autoplay) {
         setControls({ play: true, seekOn: true, dig: true, next: true });
         setNote("");
         applyYt();
+        hideCaptions(me.player);
       },
       onStateChange: e => {
         if (yt !== me) return;
         const S = YTns.PlayerState;
-        if (e.data === S.PLAYING) { setPlaying(true); setBusy(false); st.fails = 0; }
+        if (e.data === S.PLAYING) { setPlaying(true); setBusy(false); st.fails = 0; hideCaptions(me.player); }
         else if (e.data === S.BUFFERING) { setBusy(true); }
         else if (e.data === S.PAUSED) { setPlaying(false); setBusy(false); }
         else if (e.data === S.ENDED) { setPlaying(false); setBusy(false); setProgress(st.dur || 1, st.dur || 1); }
@@ -208,12 +209,21 @@ async function playYt(id, autoplay) {
     },
   });
 }
+/* R-036-a 字幕を消す。cc_load_policy=0 は視聴者側の「字幕を常に表示」設定には負けるため、
+ * onReady・曲の読み込み・再生開始のたびに字幕モジュールを外す。unloadModule は公式に文書化されていない API なので、
+ * 無い・例外が出るときは何もしない（プレイヤーの上に物を重ねたり CSS で隠したりはしない＝D-046） */
+function hideCaptions(p) {
+  for (const m of ["captions", "cc"]) {
+    try { if (p && typeof p.unloadModule === "function") p.unloadModule(m); } catch (e) { /* 非公式 API：失敗しても再生は続ける */ }
+  }
+}
 function applyYt() {
   const w = yt.want;
   if (w.id !== yt.loaded) {
     yt.loaded = w.id;
     setProgress(0, 0);
     if (w.autoplay) { yt.player.loadVideoById(w.id); setBusy(true); } else yt.player.cueVideoById(w.id);
+    hideCaptions(yt.player);
   } else if (w.autoplay) {
     yt.player.playVideo();
   }

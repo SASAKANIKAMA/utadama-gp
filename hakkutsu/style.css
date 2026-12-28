@@ -1,4 +1,4 @@
-/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033）。デモ v2（_project/design/hakkutsu-demo/）の見た目を引き継ぐ。
+/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034）。デモ v2（_project/design/hakkutsu-demo/）の見た目を引き継ぐ。
    規約（D-046）: プレイヤー（#player とその祖先）には clip-path / filter / opacity / transform / mask を掛けない。
    プレイヤーの上には何も重ねない。プレイヤーは 200×200px 以上。 */
 :root{
@@ -52,7 +52,7 @@ body{
 
 /* ===== レイアウト ===== */
 .app{position:relative;z-index:1;min-height:100vh;min-height:100svh;
-  display:grid;grid-template-rows:auto 1fr auto auto;
+  display:grid;grid-template-rows:auto 1fr auto auto auto;
   padding:max(12px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom));
   max-width:760px;margin:0 auto;gap:10px}
 .hd{text-align:center;padding:2px 34px 0}
@@ -224,6 +224,28 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
 .coach-go{padding:0 24px;background:var(--grad-hot);color:#1a0505;font-weight:900;box-shadow:0 3px 0 #7a1a1a}
 .coach-skip:hover{color:var(--text)}
 
+/* ===== エントリー告知カード（R-034-b）：カード全体が X の告知ポストへのリンク =====
+   狭い画面では操作部の下に横長で、PC（1100px 以上）はプレイヤー＆発掘スペース（石板）の右に縦長で置く。プレイヤーには重ねない。 */
+.entry-card{position:relative;display:flex;align-items:center;gap:14px;width:min(100%,760px);justify-self:center;
+  padding:14px 16px;border-radius:14px;text-decoration:none;color:var(--text);
+  background:
+    radial-gradient(120% 90% at 0% 0%,rgba(255,59,92,.22),transparent 60%),
+    linear-gradient(160deg,#3d302d 0%,#241b1a 60%,#160f0e 100%);
+  box-shadow:inset 0 0 0 1.5px var(--neon),0 0 18px rgba(255,59,92,.4),0 10px 26px rgba(0,0,0,.55);
+  transition:box-shadow .2s,background-color .2s}
+.entry-card:hover{box-shadow:inset 0 0 0 1.5px var(--neon-core),0 0 28px rgba(255,59,92,.7),0 10px 26px rgba(0,0,0,.55)}
+.entry-card:focus-visible{outline:3px solid var(--neon-core);outline-offset:3px}
+.ec-mark{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#000;
+  box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 12px rgba(255,59,92,.35)}
+.ec-mark svg{width:22px;height:22px;fill:#fff}
+.ec-body{display:grid;gap:3px;min-width:0}
+.ec-main{font-family:var(--font-logo);font-weight:400;word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(18px,5vw,22px);line-height:1.25;color:var(--neon-core);
+  text-shadow:0 0 6px rgba(255,59,92,.9),0 0 16px rgba(255,59,92,.55)}
+.ec-date{font-weight:900;font-size:15px;line-height:1.35;color:var(--accent);text-shadow:0 0 8px rgba(254,188,92,.35)}
+.ec-sub{font-size:11px;font-weight:700;line-height:1.4;color:var(--muted)}
+.ec-arrow{display:inline-block;margin-left:4px;transition:transform .2s}
+.entry-card:hover .ec-arrow{transform:translateX(3px)}
+
 .note{margin:0;min-height:1.5em;text-align:center;font-size:11px;line-height:1.5;color:var(--muted);text-shadow:0 1px 4px #000}
 
 @media (min-width:700px){
@@ -251,6 +273,17 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   .find-name{font-size:30px}
   .ctrl{width:min(100%,760px);justify-self:center}
 }
+/* PC（広い）：エントリー告知カードを石板の右に置く（R-034-b）。プレイヤーの幅は 1100px で 480px 以上を保つ */
+@media (min-width:1100px){
+  .app{max-width:1280px;grid-template-columns:minmax(0,1fr) 220px;column-gap:20px;
+    grid-template-areas:"hd hd" "pit card" "ctrl ." "note .";grid-template-rows:auto 1fr auto auto}
+  .hd{grid-area:hd} .pit{grid-area:pit} .ctrl{grid-area:ctrl} .note{grid-area:note}
+  .screen-frame{width:clamp(360px,min(calc((100svh - 410px)*1.7778),calc(100vw - 604px)),680px)}
+  .entry-card{grid-area:card;align-self:center;width:220px;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px 16px}
+  .ec-body{gap:6px}
+  .ec-main{font-size:22px}
+  .ec-date{font-size:15px}
+}
 @media (prefers-reduced-motion:reduce){
   .scene .light,.torch .fire,.btn-play[aria-busy="true"]{animation:none}
   .brush,.debris{display:none}
@@ -258,5 +291,6 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   .site.burying .soil{animation:none;clip-path:inset(0)}
   .site .face > *{transition:none !important}
   .coach-spot{animation:none;transition:none}
+  .entry-card,.ec-arrow{transition:none}
   @keyframes fade{to{opacity:0}}
 }
