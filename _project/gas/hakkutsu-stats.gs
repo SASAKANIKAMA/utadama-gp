@@ -1,5 +1,6 @@
 /**
- * 歌魂GP「発掘」ページの集計用 Apps Script（R-039-f / R-039-g、D-055。再生ログ・視聴者サマリーは R-041-a、D-058）
+ * 歌魂GP「発掘」ページの集計用 Apps Script（R-039-f / R-039-g、D-055。再生ログ・視聴者サマリーは R-041-a、D-058。
+ * 「集計」をログから計算する形にしたのは R-045-a、D-061）
  *
  * 使い方は同じフォルダの README-stats.md を見てください。
  * このスクリプトは「集計用のスプレッドシート」（エントリー／審査シートとは別のファイル）に紐づけて使います。
@@ -7,6 +8,7 @@
  *
  * ページから受け取るもの（doPost）: {"t":"view"|"like","u":"動画URL","d":"端末ID（匿名の乱数）"} だけ。
  *   名前・X・IP などは受け取りません（Apps Script では IP も取れません）。
+ * doPost は「再生ログ」「これ好きログ」に1行足すだけです。「集計」の数字は、そのログから数式で計算します（R-045-a）。
  * ページに返すもの: doPost は {"ok":true} だけ。doGet は {"updated":…,"low":[動画URL…]} だけ（件数は返しません）。
  * エントリーのリストは、発掘 GAS（hakkutsu.gs）のウェブアプリの URL（HK_LIST_URL）から読むだけです。
  * エントリーシート・審査シートには一切アクセスしません。
@@ -19,9 +21,10 @@ var HK_LIST_URL = '';
 
 var ST_SHEET = '集計';
 var ST_LOG_SHEET = 'これ好きログ';
-var ST_HEADER = ['動画URL', '投稿者名', '表示回数', 'これ好き！', '最終更新'];
+/** 「集計」の列。C〜E 列はログから計算する数式（stStatFormulas_）。A〜B 列だけが文字（作品のリストから） */
+var ST_HEADER = ['動画URL', '投稿者名', '表示回数（聴いた人数）', 'これ好き！（件数）', '最終更新（ログの最新）'];
 var ST_LOG_HEADER = ['日時', '動画URL', '端末ID'];
-/** 再生ログ：再生が始まるたびに1行（10分ルールに関係なく全部）。視聴者サマリーの元になる */
+/** 再生ログ：再生が始まるたびに1行（くり返しも全部）。「集計」の表示回数（聴いた人数）と視聴者サマリーの元になる */
 var ST_PLAY_SHEET = '再生ログ';
 var ST_PLAY_HEADER = ['日時', '動画URL', '端末ID'];
 /** 視聴者サマリー：updateViewerSummary が計算して書き込む（1時間ごとのトリガー＋メニューから今すぐ） */
@@ -34,13 +37,11 @@ var ST_TZ_OFFSET_MS = 9 * 3600 * 1000;
 
 /** リスト（発掘 GAS の出力）を覚えておく秒数（10分） */
 var ST_LIST_CACHE_SECONDS = 600;
-/** 同じ端末・同じ作品の「表示」を数えない間隔（秒、10分） */
-var ST_VIEW_WINDOW_SECONDS = 600;
 /** 1つの端末ID から1分間に受け付ける送信の数。超えた分は捨てる */
 var ST_RATE_PER_MINUTE = 30;
 /** doGet（表示回数が少ない作品の一覧）を覚えておく秒数（5分） */
 var ST_LOW_CACHE_SECONDS = 300;
-/** 「表示回数が少ない作品」として返す割合（下から3割） */
+/** 「表示回数（聴いた人数）が少ない作品」として返す割合（下から3割） */
 var ST_LOW_RATIO = 0.3;
 
 /* ===================== 形のチェック ===================== */
@@ -114,14 +115,43 @@ function stSheet_(name, header) {
 }
 
 /**
+ * 「集計」の r 行目の C〜E 列に入れる数式（R-045-a、D-061）。関数名は英語（スプレッドシートの言語に関係なく動く）。
+ *   C 表示回数（聴いた人数）: 再生ログでその作品を再生した端末IDの種類の数（1人が何回聴いても1）
+ *   D これ好き！（件数）    : これ好きログでのその作品の行数（like は端末×作品で1回なので、人数と同じ）
+ *   E 最終更新（ログの最新）: 再生ログ・これ好きログでのその作品のいちばん新しい日時。どちらも0件なら空
+ * $A は列だけ固定・行は相対なので、行を並べ替えても、その行の動画URLを指したままになる。
+ */
+function stStatFormulas_(r) {
+  var a = '$A' + r;
+  var P = "'" + ST_PLAY_SHEET + "'!", L = "'" + ST_LOG_SHEET + "'!";
+  var last = 'MAX(MAXIFS(' + P + '$A:$A,' + P + '$B:$B,' + a + '),MAXIFS(' + L + '$A:$A,' + L + '$B:$B,' + a + '))';
+  return [
+    '=IF(' + a + '="","",COUNTUNIQUEIFS(' + P + '$C:$C,' + P + '$B:$B,' + a + '))',
+    '=IF(' + a + '="","",COUNTIF(' + L + '$B:$B,' + a + '))',
+    '=IF(' + a + '="","",IF(' + last + '=0,"",' + last + '))',
+  ];
+}
+
+/** 「集計」の from 行目から n 行分の C〜E 列に数式を入れる（固定の数字が入っていても上書きする） */
+function stSetStatFormulas_(sh, from, n) {
+  if (n < 1) return;
+  stSheet_(ST_PLAY_SHEET, ST_PLAY_HEADER); stSheet_(ST_LOG_SHEET, ST_LOG_HEADER);   // 数式が指すシートを先に用意（無いと #REF! になる）
+  var f = [];
+  for (var i = 0; i < n; i++) f.push(stStatFormulas_(from + i));
+  sh.getRange(from, 3, n, 3).setFormulas(f);
+  sh.getRange(from, 5, n, 1).setNumberFormat('yyyy/MM/dd HH:mm');
+}
+
+/**
  * 「集計」「これ好きログ」「再生ログ」「視聴者サマリー」を作る（エディタから実行）。
- * 何度実行しても安全：今あるシート・データはそのまま。足りないシートと見出しだけを足す。
+ * 何度実行しても安全：ログ（再生ログ・これ好きログ）のデータはそのまま。足りないシートと見出しだけを足す。
+ * 「集計」の C〜E 列は、毎回ログから計算する数式に入れ直す（前の版の固定の数字も数式に置き換わる。R-045-a）。
  */
 function setupStats() {
   var sh = stSheet_(ST_SHEET, ST_HEADER);
   sh.getRange(1, 1, 1, ST_HEADER.length).setValues([ST_HEADER]).setFontWeight('bold');
   sh.setFrozenRows(1);
-  sh.setColumnWidth(1, 320); sh.setColumnWidth(2, 200); sh.setColumnWidth(3, 90); sh.setColumnWidth(4, 90); sh.setColumnWidth(5, 160);
+  sh.setColumnWidth(1, 320); sh.setColumnWidth(2, 200); sh.setColumnWidth(3, 150); sh.setColumnWidth(4, 130); sh.setColumnWidth(5, 170);
   var log = stSheet_(ST_LOG_SHEET, ST_LOG_HEADER);
   log.getRange(1, 1, 1, ST_LOG_HEADER.length).setValues([ST_LOG_HEADER]).setFontWeight('bold');
   log.setFrozenRows(1);
@@ -131,10 +161,14 @@ function setupStats() {
   play.setFrozenRows(1);
   play.setColumnWidth(1, 160); play.setColumnWidth(2, 320); play.setColumnWidth(3, 300);
   var n = HK_LIST_URL ? syncStatsList() : 0;
+  // 前の版の「集計」（送信のたびに足していた固定の数字）も含め、今ある全部の行の C〜E 列を数式にする（2回目以降も同じ式を入れ直すだけ）
+  var lastRow = sh.getLastRow();
+  stSetStatFormulas_(sh, 2, lastRow - 1);
   // 並べ替え・絞り込み用のフィルタ。あとから足される行も入るよう、シートの最後の行まで（既定 1000 行）
   if (!sh.getFilter()) sh.getRange(1, 1, Math.max(sh.getMaxRows(), 1000), ST_HEADER.length).createFilter();
   console.log('「' + ST_SHEET + '」「' + ST_LOG_SHEET + '」「' + ST_PLAY_SHEET + '」を用意しました。' +
-    (HK_LIST_URL ? '作品の行を ' + n + ' 件足しました。' : 'HK_LIST_URL が空なので、作品の行は、ページから送られてきたときに足されます。'));
+    (HK_LIST_URL ? '作品の行を ' + n + ' 件足しました。' : 'HK_LIST_URL が空なので、作品の行を足せません（HK_LIST_URL を入れてからもう一度実行してください）。') +
+    '「' + ST_SHEET + '」の表示回数・これ好き！・最終更新は、ログから計算する数式です（' + Math.max(0, lastRow - 1) + ' 行）。');
   // スプレッドシートの時刻表示を日本時間に（日時の列が日本時間で見えるように。日付の区切りは計算側でも日本時間）
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -162,7 +196,10 @@ function onOpen() {
   } catch (e) { /* ウェブアプリから呼ばれたときなど、画面が無いときは何もしない */ }
 }
 
-/** エントリーのリストにある作品のうち、「集計」にまだ無いものを 0 件の行として足す。投稿者名も新しくする */
+/**
+ * エントリーのリストにある作品のうち、「集計」にまだ無いものの行を足す（C〜E 列は数式）。投稿者名も新しくする。
+ * setupStats と、1時間ごとの updateViewerSummary から呼ばれる（新しい応募も1時間以内に行ができる）。足した行の数を返す
+ */
 function syncStatsList() {
   stListMemo_ = null;
   CacheService.getScriptCache().remove('st_list_v1');
@@ -177,9 +214,13 @@ function syncStatsList() {
     Object.keys(list).forEach(function (u) {
       var r = rows.index[u];
       if (r) { if (rows.values[r - 2][1] !== list[u]) sh.getRange(r, 2).setValue(list[u]); }
-      else add.push([u, list[u], 0, 0, '']);
+      else add.push([u, list[u]]);
     });
-    if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, ST_HEADER.length).setValues(add);
+    if (add.length) {
+      var from = sh.getLastRow() + 1;
+      sh.getRange(from, 1, add.length, 2).setValues(add);
+      stSetStatFormulas_(sh, from, add.length);
+    }
     return add.length;
   } finally { lock.releaseLock(); }
 }
@@ -199,7 +240,10 @@ function stOk_() {
   return ContentService.createTextOutput('{"ok":true}').setMimeType(ContentService.MimeType.JSON);
 }
 
-/** 記録する（成功したら 'view' / 'like'、数えなかったら理由の文字列）。テスト・確認用に結果を返す */
+/**
+ * 記録する（成功したら 'view' / 'like'、記録しなかったら理由の文字列）。テスト・確認用に結果を返す。
+ * R-045-a：ログ（再生ログ・これ好きログ）に1行足すだけ。「集計」には書かない（集計はログから数式で計算する）。
+ */
 function stRecord_(msg, now) {
   var cache = CacheService.getScriptCache();
   // いたずら対策：1つの端末ID から1分に ST_RATE_PER_MINUTE 回まで
@@ -213,46 +257,26 @@ function stRecord_(msg, now) {
   if (!Object.prototype.hasOwnProperty.call(list, msg.u)) return 'notlisted';
 
   if (msg.t === 'view') {
-    // 再生ログ：10分ルールに関係なく、再生が始まるたびに1行（ユニーク視聴者数などの元）
+    // 再生ログ：再生が始まるたびに1行（同じ端末・同じ作品のくり返しも全部。人数にするのは数式・計算の側）
     var play = stSheet_(ST_PLAY_SHEET, ST_PLAY_HEADER);
     play.getRange(play.getLastRow() + 1, 1, 1, ST_PLAY_HEADER.length).setValues([[now, msg.u, msg.d]]);
+    return 'view';
   }
 
-  var vk = 'st_view_' + msg.d + '_' + msg.u;
-  if (msg.t === 'view') {
-    if (cache.get(vk)) return 'view-repeat';               // 同じ端末・同じ作品は10分に1回まで
-  }
-  var log = null;
-  if (msg.t === 'like') {
-    log = stSheet_(ST_LOG_SHEET, ST_LOG_HEADER);
-    var lk = 'st_like_' + msg.d + '_' + msg.u;
-    if (cache.get(lk)) return 'like-repeat';
-    var last = log.getLastRow();
-    if (last >= 2) {
-      var past = log.getRange(2, 2, last - 1, 2).getValues();
-      for (var i = 0; i < past.length; i++) {
-        if (String(past[i][0]) === msg.u && String(past[i][1]) === msg.d) { cache.put(lk, '1', 21600); return 'like-repeat'; }
-      }
+  // like：同じ端末×同じ作品は1回だけ（キャッシュ → これ好きログの順に確かめる）
+  var log = stSheet_(ST_LOG_SHEET, ST_LOG_HEADER);
+  var lk = 'st_like_' + msg.d + '_' + msg.u;
+  if (cache.get(lk)) return 'like-repeat';
+  var last = log.getLastRow();
+  if (last >= 2) {
+    var past = log.getRange(2, 2, last - 1, 2).getValues();
+    for (var i = 0; i < past.length; i++) {
+      if (String(past[i][0]) === msg.u && String(past[i][1]) === msg.d) { cache.put(lk, '1', 21600); return 'like-repeat'; }
     }
   }
-
-  var sh = stSheet_(ST_SHEET, ST_HEADER);
-  var rows = stRows_(sh);
-  var r = rows.index[msg.u];
-  if (!r) {
-    r = sh.getLastRow() + 1;
-    sh.getRange(r, 1, 1, ST_HEADER.length).setValues([[msg.u, list[msg.u], 0, 0, '']]);
-  }
-  var col = msg.t === 'view' ? 3 : 4;
-  var cell = sh.getRange(r, col);
-  cell.setValue((Number(cell.getValue()) || 0) + 1);
-  sh.getRange(r, 5).setValue(now);
-  if (msg.t === 'view') cache.put(vk, '1', ST_VIEW_WINDOW_SECONDS);
-  else {
-    log.getRange(log.getLastRow() + 1, 1, 1, 3).setValues([[now, msg.u, msg.d]]);
-    cache.put('st_like_' + msg.d + '_' + msg.u, '1', 21600);
-  }
-  return msg.t;
+  log.getRange(last + 1, 1, 1, ST_LOG_HEADER.length).setValues([[now, msg.u, msg.d]]);
+  cache.put(lk, '1', 21600);
+  return 'like';
 }
 
 function doPost(e) {
@@ -342,6 +366,10 @@ function stReadRows_(name, cols) {
  * 置き場所：A〜B 列＝全体、D〜H 列＝作品別、J〜L 列＝日別（日本時間）
  */
 function updateViewerSummary() {
+  // 新しい応募の行を「集計」に足す（R-045-a。doPost は「集計」に書かなくなったので、ここで1時間ごとにそろえる）
+  if (HK_LIST_URL) {
+    try { syncStatsList(); } catch (e) { console.error('「' + ST_SHEET + '」の行をそろえられませんでした: ' + (e && e.message)); }
+  }
   var names = {};
   stReadRows_(ST_SHEET, 2).forEach(function (r) { if (r[0]) names[String(r[0])] = String(r[1] || ''); });
   var s = buildViewerSummary(stReadRows_(ST_PLAY_SHEET, 3), stReadRows_(ST_LOG_SHEET, 3), names);
@@ -373,11 +401,29 @@ function updateViewerSummary() {
   return s;
 }
 
-/* ===================== 表示回数が少ない作品の一覧（ページが読む） ===================== */
+/* ===================== 表示回数（聴いた人数）が少ない作品の一覧（ページが読む） ===================== */
+
+/**
+ * 再生ログの行から { 動画URL: 聴いた人数（端末IDの種類の数） } を作る（R-045-a、D-061）。
+ * 「集計」の表示回数の数式（COUNTUNIQUEIFS）と同じ定義。1人が何回聴いても1。空の行・壊れた行は数えない
+ * @param {Array<Array>} playRows 再生ログの行 [日時, 動画URL, 端末ID]（見出しは含めない）
+ */
+function buildListenerCounts(playRows) {
+  var seen = {}, out = {};
+  (playRows || []).forEach(function (r) {
+    var u = String(r[1] || ''), d = String(r[2] || '');
+    if (!u || !d) return;
+    var k = u + '\n' + d;
+    if (seen[k]) return;
+    seen[k] = 1;
+    out[u] = (out[u] || 0) + 1;
+  });
+  return out;
+}
 
 /**
  * @param {Object} list { 動画URL: 名前 }（いまのエントリー）
- * @param {Object} views { 動画URL: 表示回数 }（「集計」に無い作品は 0）
+ * @param {Object} views { 動画URL: 聴いた人数 }（再生ログに無い作品は 0）
  * @return {Array<string>} 下から ST_LOW_RATIO の作品＋表示回数が最小の作品すべて（順番はシャッフル）
  */
 function buildLowList(list, views) {
@@ -399,9 +445,8 @@ function doGet() {
     body = cache.get('st_low_v1');
     if (!body) {
       var list = stList_() || {};
-      var views = {};
-      var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ST_SHEET);
-      if (sh) stRows_(sh).values.forEach(function (row) { views[String(row[0])] = Number(row[2]) || 0; });
+      // 聴いた人数は、再生ログから直接数える（「集計」の数式の値は読まない：手で書き換えられたり、再計算を待ったりしないため）
+      var views = buildListenerCounts(stReadRows_(ST_PLAY_SHEET, 3));
       body = JSON.stringify({ updated: new Date().toISOString(), low: buildLowList(list, views) });
       try { cache.put('st_low_v1', body, ST_LOW_CACHE_SECONDS); } catch (e) {}
     }

@@ -319,6 +319,11 @@
 | R-043-a | ユーザーがデプロイした集計 GAS の /exec URL をプレビューの STATS_URL に入れ、表示回数・これ好き！・再生ログが記録されることを確かめる（本番 /hakkutsu/ は "" のまま、D-050） | 検証OK | 検証 verify-r043: hakkutsu-preview-589b51773b57/app.js:8 がユーザー提供の /exec と一致、hakkutsu/app.js:7-8 は DATA_URL・STATS_URL とも ""、diff -r の違いは app.js 7・8行目のみ。curl GET の応答キーは updated・low だけ（low は URL 文字列のみ、件数・端末ID なし）。本物の GAS へは POST していない（再生ログへの書き込みは指揮役が test-verify-0001 で確認済み）。プレビューを ?stats= なしで開くと本物の STATS_URL へ GET する（route で止めて確認）。run.mjs の script.google.com POST 遮断は陰性テスト（POST するチェックを入れた複製）で 4/4 PASS でも exit 1 を確認。証拠 _project/evidence/verify-r043/ | D-060 |
 | R-043-b | 好きリストからの「ここで聴く」（リピート再生）は表示回数として数えない（view を送らない）。理由：一人が何度も再生すると、その作品が「表示の少ない作品」から外れ、他の人に出にくくなるため | 検証OK | 検証 verify-r043: hakkutsu/app.js markViewed（st.fromLikes で送らない）・select（fromLikes を戻す）・playHere（両分岐で fromLikes=true）、プレビューも同一。自作 Playwright（_project/evidence/verify-r043/t.mjs、偽の受け口＋fetch フック＋route で二重計数、YouTube まねもの）91/91 PASS: 本番・プレビュー×PC 1280/SP 390 で、通常再生 view=1、ここで聴く（別作品・今の未計数の作品とも）view 0、外→戻る続き再生でも 0、次の曲へで次の作品の view 1回、like なし、JS エラー・横スクロールなし。陰性テスト（fromLikes 判定を外した複製）で自作 36件・R43-b1・R42-b2 が FAIL。run.mjs 853/853 PASS（exit 0）。checks.json は削除なし・追加 R43-a1/b1・付け替え6件すべて旧内容を note に保存、R42-b2 は「送信なし」に変更（再生開始を待ってから判定、ユーザー指示どおり） | D-060 |
 
+### R-045（2026-12-29 原文ログ #60）集計シートがログと連動していない
+| ID | 項目 | ステータス | 証拠 / メモ | 仕様 |
+|---|---|---|---|---|
+| R-045-a | 「集計」をログから計算する形にする。表示回数＝聴いた人数（再生ログでその作品を再生した端末IDの種類の数、数式で即時連動）、これ好き！＝これ好きログの件数（数式で即時連動）。ログの行を消せば集計も変わる。ページの「表示の少ない作品」もこの人数で判定 | 検証OK | 検証 verify-r045（検証担当・実装非関与、未コミット差分に対して）: hakkutsu-stats.gs stStatFormulas_（C＝`=IF($A{r}="","",COUNTUNIQUEIFS('再生ログ'!$C:$C,'再生ログ'!$B:$B,$A{r}))`、D＝COUNTIF('これ好きログ'!$B:$B,$A{r})、E＝両ログの MAXIFS の MAX・0なら空、関数名は英語）・stSetStatFormulas_（setFormulas）・setupStats（全行を数式に入れ直す）・syncStatsList（足した行にも数式）・stRecord_（「集計」に触らない）・buildListenerCounts／doGet。自作 vm モック（数式を解釈して計算する簡易評価器つき、_project 外 scratchpad/verify-r045/mock.mjs）36/36 PASS：行2〜4・新しい行5の数式の行番号・シート引用・$、doPost は「集計」へ書き込み0回、view 毎回追記、like 端末×作品1回（キャッシュ消去後もログで検出）、リスト外・余計なキー・壊れた本文・レート超過（35→30）・ロック失敗は捨てる、返り値は常に {"ok":true}、手計算（1人×5回の作品＝1人、2人×1回＝2人 → low=[前者]、10回作り直しても同じ／12作品1〜12人→下位4）、doGet のキーは updated・low だけで端末ID・数字なし、前の版の固定の数字（9・4・日時）が数式に置き換わりログ不変・2回実行で同一。陰性テスト：数式の行番号を1ずらすと13件 FAIL、buildListenerCounts を回数にすると low の項目が FAIL。node _project/gas/test-stats.mjs 141/141 PASS。run.mjs 856/856 PASS（exit 0）。checks.json は削除なし・追加 R45-a1〜a3・付け替え R39-i1／R41-a2 は note に旧 desc・旧 fn 全文あり、10分ルールの数字確認をログ行数＋数式の確認に置き換えただけで弱めていない。README の更新手順（貼り替え→HK_LIST_URL 入れ直し→setupStats→新バージョンでデプロイ→もう一度 setupStats）は実装と一致。差分に実 ID・実データなし（架空 URL のみ）。参考（NG ではない）：COUNTIF/COUNTUNIQUEIFS は大文字小文字を区別しない（README に明記済み）。数式の実計算：指揮役が別途確認 | D-061 |
+
 ## 原文ログ
 - 2026-11-29 #1: 「歌魂GPの公式サイトを作りたい。歌踊コレや歌動画、送ってもいいですか？みたいなwebページを作りたい。オーケストレーションしながら作って欲しい。…①やり取りが長くなって、過去の修正案を忘れてしまう ②複数箇所の修正があった際、一部しか直してない ③直しました、と言って、本当は直してない これがないように。」
 - 2026-11-29 #2: 「1. YouTubeとXで過去内容は調べて / 今回の概要はこちら（スプレッドシートURL） 2. 調べてわかることは聞かないで 3. リポジトリとは? おすすめでいいけど 4. GitHub Pagesでいいよ」
@@ -401,3 +406,6 @@
 - 2026-12-29 検証 verify-r043（検証担当・実装非関与、未コミット差分に対して）: R-043-a/b 検証OK。run.mjs 853/853 PASS、自作 Playwright 91/91 PASS、陰性テストで R43-b1・R42-b2・run.mjs の POST 遮断が働くことを確認。本物の GAS へは GET のみ（POST なし）。証拠 _project/evidence/verify-r043/
 - 2026-12-29 #58: 「スプレッドシートですが、視聴者サマリーの集計の仕方どうなっている？」（R-044-a：質問。hakkutsu-stats.gs buildViewerSummary / updateViewerSummary をもとに回答のみ）
 - 2026-12-29 #59: 「シートのメニュー「発掘の集計 → 視聴者サマリーを今すぐ更新」この場所が分からない」（R-044-b：質問。onOpen のカスタムメニューの出し方と代わりの手順を回答）
+- 2026-12-29 #60: 「集計シートが、これ好きログと再生ログに紐づいていないです」
+- 2026-12-29 #61: （選択）表示回数は「聴いた人数」（1人が何回聴いても1）
+- 2026-12-29 検証 verify-r045（検証担当・実装非関与、未コミット差分に対して）: R-045-a 検証OK。test-stats.mjs 141/141、自作 vm モック 36/36、run.mjs 856/856 PASS。数式の実計算は指揮役が別途確認
