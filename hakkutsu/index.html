@@ -2,7 +2,6 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>発掘｜歌魂GP2027</title>
 <meta name="theme-color" content="#0b0507">
@@ -41,6 +40,53 @@
   <div class="torch l"><span class="pole"></span><span class="cup"></span><span class="fire"></span></div>
   <div class="torch r"><span class="pole"></span><span class="cup"></span><span class="fire"></span></div>
 </div>
+
+<!-- R-046-d: サイトと同じヘッダー（ロゴ・ナビ・エントリー要項・スマホのメニュー）。見た目は style.css にサイトの分を写したもの。
+     固定せずページと一緒に流れる（スクロールしてもプレイヤーの上に重ならないように。D-046）。メニューを開いている間だけ上に固定する -->
+<header class="site-header site-header--solid" id="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="../index.html" aria-label="歌魂GP トップへ"><img class="logo__img" src="../assets/img/logo-neon-sm.png" alt="歌魂GP" width="305" height="96"></a>
+
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul class="gnav__list">
+        <li><a href="../index.html#about">ABOUT</a></li>
+        <li><a href="../index.html#schedule">SCHEDULE</a></li>
+        <li><a href="../index.html#judges">JUDGES</a></li>
+        <li><a href="../index.html#award">AWARD</a></li>
+        <li><a href="../index.html#live">LIVE</a></li>
+        <li><a href="../index.html#archive">ARCHIVE</a></li>
+        <li><a class="gnav__dig" href="./" aria-current="page"><svg class="gnav__dig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21l8.5-8.5"/><path d="M9.5 4.5c4-2 8.5-1.5 11 1-3.2-.6-6 0-8.2 1.6zM19.5 14.5c2-4 1.5-8.5-1-11 .6 3.2 0 6-1.6 8.2z"/><path d="M11 7l6 6"/></svg>作品発掘</a></li>
+        <li><a href="../faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary header-cta" href="../entry.html">エントリー要項</a>
+
+    <button class="menu-btn" type="button" aria-controls="sp-menu" aria-expanded="false" aria-label="メニューを開く">
+      <span class="menu-btn__bar" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<!-- スマホのメニュー（サイトと同じ中身）。プレイヤーを覆うので、開いている間は動画を一時停止する（app.js。D-046） -->
+<nav class="sp-menu" id="sp-menu" aria-label="スマホメニュー">
+  <p class="sp-menu__title">MENU</p>
+  <ul class="sp-menu__grid">
+    <li><a href="../index.html#about"><span class="sp-menu__en">ABOUT</span><span class="sp-menu__ja">歌魂GPとは</span></a></li>
+    <li><a href="../index.html#schedule"><span class="sp-menu__en">SCHEDULE</span><span class="sp-menu__ja">スケジュール</span></a></li>
+    <li><a href="../index.html#point"><span class="sp-menu__en">POINT</span><span class="sp-menu__ja">審査の5つの柱</span></a></li>
+    <li><a href="../index.html#judges"><span class="sp-menu__en">JUDGES</span><span class="sp-menu__ja">審査員</span></a></li>
+    <li><a href="../index.html#award"><span class="sp-menu__en">AWARD</span><span class="sp-menu__ja">賞</span></a></li>
+    <li><a href="../index.html#live"><span class="sp-menu__en">LIVE</span><span class="sp-menu__ja">結果発表配信</span></a></li>
+    <li><a href="../index.html#archive"><span class="sp-menu__en">ARCHIVE</span><span class="sp-menu__ja">過去の大会</span></a></li>
+    <li><a href="../faq.html"><span class="sp-menu__en">FAQ</span><span class="sp-menu__ja">よくある質問</span></a></li>
+    <li class="sp-menu__dig"><a href="./" aria-current="page"><span class="sp-menu__en">DIG</span><span class="sp-menu__ja">作品発掘</span></a></li>
+  </ul>
+  <a class="btn btn--primary sp-menu__cta" href="../entry.html">エントリー要項を見る <span class="btn__arrow" aria-hidden="true">▶</span></a>
+  <div class="sp-menu__sns">
+    <a href="https://x.com/utaite_damashii" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>公式X</a>
+  </div>
+</nav>
 
 <div class="app">
   <header class="hd">

@@ -3,162 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>発掘｜歌魂GP2027</title>
-<meta name="theme-color" content="#0b0507">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&family=Poppins:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>発掘ページは移動しました｜歌魂GP2027</title>
+<!-- R-046-e（D-062）：旧プレビュー URL。共有済みのリンクを壊さないよう、本番の発掘ページ（../hakkutsu/）へ転送するだけのページ。
+     クエリ（?…）と #… は引き継ぐ。このページには集計の送信も localStorage の読み書きも無い（古い app.js・style.css は削除済み）。
+     localStorage は同じオリジン（sasakanikama.github.io）なので、好き済み・好きリスト・シャッフルの続き・端末ID はそのまま本番で使われる -->
+<script>location.replace("../hakkutsu/" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=../hakkutsu/">
+<link rel="canonical" href="https://sasakanikama.github.io/utadama-gp/hakkutsu/">
+<style>
+  html,body{margin:0;background:#0b0507;color:#fbeff1;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif}
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;text-align:center}
+  p{margin:0;font-size:16px;font-weight:700;line-height:1.8}
+  a{color:#ffe4e8;text-underline-offset:4px}
+</style>
 </head>
 <body>
-
-<div class="scene" aria-hidden="true">
-  <div class="sky"></div>
-  <svg class="strata" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-    <defs>
-      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/></filter>
-    </defs>
-    <path d="M0 40 C120 20 240 60 380 36 S640 10 760 40 S920 60 1000 30 V1000 H0Z" fill="#3b1c10"/>
-    <path d="M0 170 C140 150 260 196 420 168 S660 140 800 176 S940 186 1000 160 V1000 H0Z" fill="#4a2414"/>
-    <path d="M0 300 C160 320 300 276 460 300 S700 330 840 296 S960 290 1000 310 V1000 H0Z" fill="#30160c"/>
-    <path d="M0 440 C100 420 260 460 400 436 S620 410 780 448 S930 450 1000 430 V1000 H0Z" fill="#562a17"/>
-    <path d="M0 450 C100 430 260 470 400 446 S620 420 780 458 S930 460 1000 440" fill="none" stroke="#8a5a34" stroke-width="3" opacity=".5"/>
-    <path d="M0 580 C150 600 300 560 470 586 S720 610 860 574 S960 576 1000 590 V1000 H0Z" fill="#2a130b"/>
-    <path d="M0 730 C140 710 280 750 440 724 S700 700 840 736 S950 740 1000 720 V1000 H0Z" fill="#3a1b0e"/>
-    <path d="M0 860 C160 880 320 846 480 866 S740 884 880 856 S970 860 1000 870 V1000 H0Z" fill="#1d0d07"/>
-    <g fill="#6d4a36" opacity=".55">
-      <ellipse cx="90" cy="250" rx="10" ry="6"/><ellipse cx="860" cy="240" rx="14" ry="7"/><ellipse cx="300" cy="520" rx="9" ry="5"/>
-      <ellipse cx="700" cy="660" rx="12" ry="6"/><ellipse cx="160" cy="800" rx="16" ry="7"/><ellipse cx="930" cy="900" rx="10" ry="5"/>
-      <ellipse cx="520" cy="380" rx="7" ry="4"/><ellipse cx="420" cy="940" rx="12" ry="5"/>
-    </g>
-    <rect width="1000" height="1000" filter="url(#grain)" opacity=".6"/>
-  </svg>
-  <div class="grid"></div>
-  <div class="light"></div>
-  <div class="torch l"><span class="pole"></span><span class="cup"></span><span class="fire"></span></div>
-  <div class="torch r"><span class="pole"></span><span class="cup"></span><span class="fire"></span></div>
-</div>
-
-<div class="app">
-  <header class="hd">
-    <h1 class="title">発掘</h1>
-    <p class="lead"><span>ネットに埋もれた</span><span>「魂、震わす歌ってみた」を発掘する</span></p>
-    <!-- R-042-b: 好きリスト（この端末で「これ好き！」した作品の一覧）を開くボタン。作品が読み込めたら app.js が出す -->
-    <button type="button" class="likes-open" id="likesOpen" aria-haspopup="dialog" aria-controls="likesPanel" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6l-1.3-1.2C5.6 14.8 2.5 12 2.5 8.4 2.5 5.6 4.7 3.4 7.5 3.4c1.6 0 3.2.8 4.5 2 1.3-1.2 2.9-2 4.5-2 2.8 0 5 2.2 5 5 0 3.6-3.1 6.4-8.2 11z"/></svg>
-      <span>好きリスト<span class="likes-n" id="likesN">（0）</span></span>
-    </button>
-  </header>
-
-  <main class="pit">
-    <section class="tablet" id="tablet" aria-label="発掘区画">
-      <div class="stage">
-        <!-- プレイヤー枠：YouTube / ニコニコ動画のプレイヤーがそのまま入る。上には何も重ねない（D-046） -->
-        <div class="screen-frame">
-          <div class="screen" id="screen">
-            <div class="msg" id="msg" role="status">
-              <p class="m1" id="msg1">発掘の準備をしています…</p>
-              <p class="m2" id="msg2"></p>
-            </div>
-          </div>
-        </div>
-        <!-- R-042-a: 外から戻って自動で続きが始まらなかったとき（端末に止められたとき）だけ出す。プレイヤーの外（すぐ下）で、上には重ねない -->
-        <button type="button" class="btn-resume" id="resume" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-          続きから再生
-        </button>
-
-        <section class="site" id="site" aria-label="発掘スペース">
-          <div class="face" id="face" inert>
-            <p class="find-no" id="fNo"></p>
-            <p class="find-name" id="fName"></p>
-            <p class="find-x"><span class="xlogo" aria-hidden="true">𝕏</span><span id="fX"></span></p>
-            <!-- R-040-a: 「これ好き！」（#like）と応援コメントのボタンは、発掘したときにだけ app.js が DOM に入れる -->
-            <div class="find-acts">
-              <p class="find-like" id="fLike"></p>
-              <p class="find-cheer" id="fCheer"></p>
-            </div>
-          </div>
-          <div class="soil" aria-hidden="true">
-            <svg class="cracks" viewBox="0 0 600 340" preserveAspectRatio="none">
-              <g fill="none" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round" style="filter:drop-shadow(0 0 4px #ff3b5c)">
-                <path d="M300 60 L284 110 L310 150 L292 200 L318 250 L300 300"/>
-                <path d="M310 150 L360 170 L410 160 L452 190"/>
-                <path d="M292 200 L240 214 L196 200 L150 226"/>
-                <path d="M318 250 L362 268 L392 300"/>
-                <path d="M284 110 L236 96 L200 70"/>
-              </g>
-            </svg>
-            <div class="seep"><b>魂</b></div>
-          </div>
-          <div class="brush" aria-hidden="true">
-            <svg viewBox="0 0 70 110">
-              <rect x="29" y="0" width="12" height="58" rx="5" fill="#8a5a2e"/>
-              <rect x="29" y="0" width="5" height="58" rx="2.5" fill="#b07a42"/>
-              <rect x="22" y="56" width="26" height="12" rx="2" fill="#c9a24a"/>
-              <path d="M20 68 H50 L58 108 H12 Z" fill="#e8d3a6"/>
-              <path d="M20 68 H50 L58 108 H12 Z" fill="none" stroke="#6b5130" stroke-width="1.5"/>
-              <g stroke="#a88a58" stroke-width="1.2"><path d="M24 70 L18 106"/><path d="M30 70 L28 106"/><path d="M36 70 L36 106"/><path d="M42 70 L44 106"/><path d="M47 70 L53 106"/></g>
-            </svg>
-          </div>
-          <div class="debris" id="debris" aria-hidden="true"></div>
-        </section>
-      </div>
-    </section>
-  </main>
-
-  <section class="ctrl" aria-label="操作">
-    <div class="seekrow">
-      <input type="range" id="seek" class="seek" min="0" max="1000" step="1" value="0" aria-label="再生位置" disabled>
-    </div>
-    <div class="btns">
-      <button type="button" id="play" class="btn-play" aria-label="再生" data-state="paused" disabled>
-        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
-      </button>
-      <button type="button" id="dig" class="btn-dig" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l8.5-8.5" stroke="#1a0505" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9.5 4.5c4-2 8.5-1.5 11 1-3.2-.6-6 0-8.2 1.6zM19.5 14.5c2-4 1.5-8.5-1-11 .6 3.2 0 6-1.6 8.2z" fill="#1a0505"/><path d="M11 7l6 6" stroke="#1a0505" stroke-width="2.6" stroke-linecap="round"/></svg>
-        発掘！
-      </button>
-      <button type="button" id="next" class="btn-next" disabled>
-        次の曲へ
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg>
-      </button>
-    </div>
-  </section>
-  <p class="note" id="note"></p>
-  <!-- エントリー告知（R-034-b／D-053 → R-039-c → R-040-b/c）：見出し＋X 公式の埋め込み。PC はプレイヤー＆発掘スペースの右、狭い画面では操作部のすぐ下。
-       見出しの文言はユーザー原文（R-040-b）。widgets.js が読み込めないとき・遅いときは、blockquote の中身（告知ポストへのリンク）がそのまま見える -->
-  <aside class="entry-card" id="entryCard" aria-labelledby="ecHead">
-    <h2 class="ec-head" id="ecHead"><a href="https://x.com/utaite_damashii/status/2136658502181679443" target="_blank" rel="noopener"
-       aria-label="エントリーは2027年1月1日(金) 23:59まで！（公式Xのエントリーポストを新しいタブで開きます）"><span class="ph">エントリーは</span><span class="ph">2027年1月1日(金)</span> <span class="ph">23:59まで！</span></a></h2>
-    <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-lang="ja" data-align="center">
-      <a class="ec-link" href="https://x.com/utaite_damashii/status/2136658502181679443" target="_blank" rel="noopener"
-         aria-label="公式Xのエントリーポストを見る（新しいタブで開きます）">
-        <span class="ec-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-        <span class="ec-main">公式Xのエントリーポストを見る</span>
-        <span class="ec-arrow" aria-hidden="true">→</span>
-      </a>
-    </blockquote>
-  </aside>
-  <p class="sr-only" id="live" aria-live="polite"></p>
-</div>
-
-<!-- R-042-b: 好きリスト。端末の中（localStorage）の記録と、最新の作品リストから作る。開いている間は動画を一時停止する（プレイヤーの上に重なるため。D-046） -->
-<dialog class="likes" id="likesPanel" aria-labelledby="likesTitle" aria-describedby="likesLead">
-  <div class="likes-hd">
-    <h2 class="likes-title" id="likesTitle">好きリスト</h2>
-    <button type="button" class="likes-close" id="likesClose" aria-label="好きリストを閉じる"><span aria-hidden="true">×</span></button>
-  </div>
-  <p class="likes-lead" id="likesLead">この端末で「これ好き！」した作品です（新しい順）。開いている間、動画は一時停止します</p>
-  <ol class="likes-list" id="likesList"></ol>
-  <p class="likes-empty" id="likesEmpty" hidden>まだありません。発掘して「これ好き！」を押すと、ここに残ります</p>
-</dialog>
-
-<script src="app.js"></script>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<main>
+  <p>発掘ページは移動しました → <a id="moved" href="../hakkutsu/">発掘ページを開く</a></p>
+</main>
+<script>document.getElementById("moved").href = "../hakkutsu/" + location.search + location.hash;</script>
 </body>
 </html>

@@ -1,11 +1,11 @@
-/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-036 / R-039 / R-040 / R-042）
+/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-036 / R-039 / R-040 / R-042 / R-046）
  *
  * DATA_URL に、Apps Script（_project/gas/hakkutsu.gs）をウェブアプリとして公開した URL を入れる。
  * 空のあいだは「ただいま発掘の準備中です」と表示し、ボタンは押せない。受け取るのは {"items":[{"url","name","x"}]} の3項目だけ（シートには触らない）。
  * STATS_URL（R-039）には集計用 Apps Script（_project/gas/hakkutsu-stats.gs）の URL を入れる。空なら集計の送信も取得もしない。
  */
-const DATA_URL = "";
-const STATS_URL = "";
+const DATA_URL = "https://script.google.com/macros/s/AKfycbw-DaF16ii_hkXSdsDd_dozQbM4v2bLXggZd1yiEZoBMwBkTAeC33MMJvS2-1KsPiJq/exec";
+const STATS_URL = "https://script.google.com/macros/s/AKfycbx7VWiPkDeifbda0eKvHiC9OqoNNNji40XAcEXkEg4ukGslO3UHfJeTpNzoad_pgloQ/exec";
 
 (() => {
 "use strict";
@@ -544,6 +544,7 @@ function startTutorial() {
     if (target) target.classList.remove("coach-target");
     rootEl.remove();
     app.inert = false; app.removeAttribute("aria-hidden");
+    for (const e of siteChrome()) { e.inert = false; e.removeAttribute("aria-hidden"); }
     document.body.classList.remove("coaching");
     coach = null;
     if (seen) markTutorialSeen();
@@ -558,6 +559,7 @@ function startTutorial() {
   if (ro) ro.observe(app);
 
   app.inert = true; app.setAttribute("aria-hidden", "true");
+  for (const e of siteChrome()) { e.inert = true; e.setAttribute("aria-hidden", "true"); }   // R-046-d: サイトのヘッダー・メニューも背面に
   document.body.classList.add("coaching");
   document.body.append(rootEl);
   coach = { root: rootEl, close };
@@ -715,13 +717,13 @@ btnPlay.addEventListener("click", togglePlay);
 btnDig.addEventListener("click", dig);
 btnNext.addEventListener("click", nextSong);
 document.addEventListener("keydown", e => {
-  if (coach || likesIsOpen() || e.altKey || e.ctrlKey || e.metaKey) return;     // チュートリアル中・好きリストを開いている間はページの操作キーを使わない
+  if (coach || likesIsOpen() || menuIsOpen() || e.altKey || e.ctrlKey || e.metaKey) return;     // チュートリアル中・好きリスト・メニューを開いている間はページの操作キーを使わない
   const t = e.target;
   if (t && t.tagName === "A") return;
   if (e.code === "Space" || e.key === " ") { e.preventDefault(); if (!e.repeat) togglePlay(); }
   else if (e.key === "ArrowRight" && t !== seek) { e.preventDefault(); nextSong(); }
 });
-document.addEventListener("keyup", e => { if (!coach && !likesIsOpen() && (e.code === "Space" || e.key === " ") && !(e.target && e.target.tagName === "A")) e.preventDefault(); });
+document.addEventListener("keyup", e => { if (!coach && !likesIsOpen() && !menuIsOpen() && (e.code === "Space" || e.key === " ") && !(e.target && e.target.tagName === "A")) e.preventDefault(); });
 
 /* ---------- 外から戻ったら続きから（R-042-a） ----------
  * スマホでは、X や応援コメントで別のアプリ・タブに移るとページが裏に回り、ブラウザが再生を止める（裏で流し続けることはしない。D-046・D-059）。
@@ -770,7 +772,7 @@ function playFrom(t) {
 function watchStart(seq) {
   clearTimeout(resumeTimer);
   resumeTimer = setTimeout(() => {
-    if (document.visibilityState === "hidden" || st.seq !== seq || st.playing || likesIsOpen()) return;
+    if (document.visibilityState === "hidden" || st.seq !== seq || st.playing || likesIsOpen() || menuIsOpen()) return;
     showResume(true);
   }, RESUME_WAIT_MS);
 }
@@ -778,6 +780,7 @@ function onShow() {
   if (document.visibilityState === "hidden") return;
   const r = resumeSnap; resumeSnap = null;
   if (!r || coach || st.idx < 0 || st.seq !== r.seq || st.playing || likesIsOpen()) return;   // 別の曲になった・すでに流れている（PC の別タブなど）
+  if (menuIsOpen()) { menuResume = true; return; }      // R-046-d: メニューを開いたまま戻った → 閉じたときに続きから
   if (!playFrom(r.t)) return;
   watchStart(r.seq);
 }
@@ -848,7 +851,7 @@ function renderLikes() {
   likesEmpty.hidden = list.length > 0;
 }
 function openLikes() {
-  if (!items.length || coach || likesIsOpen()) return;
+  if (!items.length || coach || likesIsOpen() || menuIsOpen()) return;
   renderLikes();
   likesPlayed = false;
   likesResume = st.playing || st.busy;
@@ -906,6 +909,61 @@ likesPanel.addEventListener("keydown", e => {
   if (e.key === "Escape" && typeof likesPanel.showModal !== "function") { e.preventDefault(); closeLikes(); }
 });
 
+/* ---------- サイトのヘッダーとスマホのメニュー（R-046-d） ----------
+ * サイト（assets/main.js）と同じ動き：ハンバーガーで全画面メニュー、Esc・リンクで閉じる、Tab はヘッダーとメニューの中を回る、背面は inert。
+ * メニューはプレイヤーを覆う（D-046）ので、開くときに再生中なら一時停止し、閉じたら（ページを離れなければ）続きから再生する（好きリストと同じ）。 */
+const menuBtn = document.querySelector(".menu-btn"), spMenu = $("sp-menu"), siteHeader = $("site-header");
+function siteChrome() { return [siteHeader, spMenu].filter(Boolean); }
+let menuResume = false;
+function menuIsOpen() { return !!(menuBtn && menuBtn.getAttribute("aria-expanded") === "true"); }
+function setMenu(open) {
+  if (!menuBtn || !spMenu || open === menuIsOpen()) return;
+  if (open && coach) return;
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+  spMenu.classList.toggle("is-open", open);
+  document.body.classList.toggle("is-menu-open", open);
+  const app = document.querySelector(".app");
+  if (app) { app.inert = open; if (open) app.setAttribute("aria-hidden", "true"); else app.removeAttribute("aria-hidden"); }
+  if (open) {
+    if (likesIsOpen()) closeLikes();
+    menuResume = st.playing || st.busy;
+    if (menuResume) {
+      setIntent(false, true);
+      if (yt && yt.ready) { try { yt.player.pauseVideo(); } catch (e) {} } else if (nico && nico.ok) nicoSend("pause");
+      setBusy(false);
+    }
+    showResume(false); clearTimeout(resumeTimer);
+    requestAnimationFrame(() => requestAnimationFrame(() => { const a = spMenu.querySelector("a"); if (a) a.focus({ preventScroll: true }); }));
+  } else {
+    const again = menuResume;
+    menuResume = false;
+    if (again && document.visibilityState !== "hidden" && playFrom(0)) watchStart(st.seq);   // 開く前に流れていたら、続きから
+  }
+}
+if (menuBtn && spMenu) {
+  menuBtn.addEventListener("click", () => setMenu(!menuIsOpen()));
+  spMenu.addEventListener("click", e => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    if (a.getAttribute("aria-current") === "page") e.preventDefault();      // いまのページ（作品発掘）は閉じるだけ
+    else menuResume = false;                                                 // ほかのページへ移る：再生は戻さない
+    setMenu(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (!menuIsOpen()) return;
+    if (e.key === "Escape") { e.preventDefault(); setMenu(false); menuBtn.focus(); }
+    else if (e.key === "Tab") {
+      const list = [...document.querySelectorAll("#site-header a, #site-header button, #sp-menu a")].filter(el => el.offsetParent !== null);
+      if (!list.length) return;
+      const first = list[0], last = list[list.length - 1], i = list.indexOf(document.activeElement);
+      if (e.shiftKey && (document.activeElement === first || i === -1)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || i === -1)) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+  window.addEventListener("resize", () => { if (window.innerWidth >= 1100 && menuIsOpen()) setMenu(false); });
+}
+
 /* ---------- 開始 ---------- */
 (async () => {
   showMsg("発掘の準備をしています…");
@@ -939,5 +997,6 @@ window.__hakkutsu = {
   get tutorial() { return !!coach; },
   get resume() { return { pending: !!resumeSnap, shown: !btnResume.hidden }; },   // R-042-a
   get likes() { return likesEntries().map(e => e.k); },                           // R-042-b（並び順のキーだけ）
+  get menu() { return menuIsOpen(); },                                            // R-046-d
 };
 })();
