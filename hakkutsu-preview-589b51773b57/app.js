@@ -5,7 +5,7 @@
  * STATS_URL（R-039）には集計用 Apps Script（_project/gas/hakkutsu-stats.gs）の URL を入れる。空なら集計の送信も取得もしない。
  */
 const DATA_URL = "https://script.google.com/macros/s/AKfycbw-DaF16ii_hkXSdsDd_dozQbM4v2bLXggZd1yiEZoBMwBkTAeC33MMJvS2-1KsPiJq/exec";
-const STATS_URL = "";
+const STATS_URL = "https://script.google.com/macros/s/AKfycbx7VWiPkDeifbda0eKvHiC9OqoNNNji40XAcEXkEg4ukGslO3UHfJeTpNzoad_pgloQ/exec";
 
 (() => {
 "use strict";
@@ -43,7 +43,7 @@ const likesOpen = $("likesOpen"), likesN = $("likesN"), likesPanel = $("likesPan
 /* ---------- 状態 ---------- */
 let items = [];                 // {kind:"yt"|"nico", id, name, x}
 let lastIdx = -1;
-const st = { idx: -1, seq: 0, playing: false, busy: false, dragging: false, dug: false, digging: false, fails: 0, cur: 0, dur: 0, viewed: false, intent: false };   // intent: 聴き手が再生中のつもりか（R-042-a）
+const st = { idx: -1, seq: 0, playing: false, busy: false, dragging: false, dug: false, digging: false, fails: 0, cur: 0, dur: 0, viewed: false, intent: false, fromLikes: false };   // intent: 聴き手が再生中のつもりか（R-042-a）。fromLikes: 好きリストの「ここで聴く」で出した作品（R-043-b、view を送らない）
 let yt = null;                  // { player, ready, want:{id,autoplay} }
 let nico = null;                // { iframe, pid, ok, fallback, ct, at, dur, timer, autoplay }
 let nicoSeq = 0;
@@ -227,9 +227,11 @@ async function loadLow() {
     return j && Array.isArray(j.low) ? j.low.slice(0, 3000) : null;
   } catch (e) { return null; } finally { clearTimeout(timer); }
 }
-/* 表示回数：その作品の再生が実際に始まったとき、1回の読み込みにつき1回だけ */
+/* 表示回数：その作品の再生が実際に始まったとき、1回の読み込みにつき1回だけ。
+ * 好きリストの「ここで聴く」で出した作品は数えない（R-043-b・D-060：一人のリピートで「表示の少ない作品」から外れないように。
+ * 表示回数・再生ログ・low の均しのどれにも入れない）。そのあと「次の曲へ」で出た作品は今までどおり数える */
 function markViewed() {
-  if (st.viewed || st.idx < 0) return;
+  if (st.viewed || st.fromLikes || st.idx < 0) return;
   st.viewed = true;
   sendStat("view", items[st.idx]);
 }
@@ -574,7 +576,7 @@ function togglePlay() {
   }
 }
 function select(idx, autoplay) {
-  st.idx = idx; st.seq++; st.viewed = false;
+  st.idx = idx; st.seq++; st.viewed = false; st.fromLikes = false;
   setIntent(!!autoplay, true);
   resumeSnap = null; clearTimeout(resumeTimer); showResume(false);
   if (st.dug || st.digging) rebury();
@@ -883,7 +885,9 @@ function playHere(k) {
     saveBag();
     setNote("");
     select(idx, true);
+    st.fromLikes = true;                                 // R-043-b：この読み込みは view を送らない（select のあと。再生開始の通知より先）
   } else if (!st.playing && !st.busy) {
+    st.fromLikes = true;                                 // R-043-b：今の作品を好きリストから聴き直す場合も、まだ数えていなければ数えない
     if (yt && !yt.ready) yt.want.autoplay = true;
     else if (!playFrom(0) && nico) nico.autoplay = true;
   }

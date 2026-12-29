@@ -1,0 +1,856 @@
+PASS  B-03a      [pc] index 横スクロールなし
+PASS  B-03a      [sp] index 横スクロールなし
+PASS  B-03b      [pc] entry 横スクロールなし
+PASS  B-03b      [sp] entry 横スクロールなし
+PASS  B-03c      [pc] faq 横スクロールなし
+PASS  B-03c      [sp] faq 横スクロールなし
+PASS  B-15a      [pc] index JSエラー・404なし
+PASS  B-15a      [sp] index JSエラー・404なし
+PASS  B-15b      [pc] entry JSエラー・404なし
+PASS  B-15b      [sp] entry JSエラー・404なし
+PASS  B-15c      [pc] faq JSエラー・404なし
+PASS  B-15c      [sp] faq JSエラー・404なし
+PASS  B-15d      [pc] OGPあり
+PASS  B-01a      [pc] ヘッダーにエントリーCTA
+PASS  B-01b      [sp] SPハンバーガーボタン
+PASS  B-02a      [pc] フッターに公式X
+PASS  B-02a      [sp] フッターに公式X
+PASS  B-04a      [pc] h1がある
+PASS  B-04a      [sp] h1がある
+PASS  B-04b      [pc] 大会名
+PASS  B-04b      [sp] 大会名
+PASS  B-04c      [pc] 配信日
+PASS  B-04c      [sp] 配信日
+PASS  B-05a      [pc] コンセプト（企画書表記）
+PASS  B-05a      [sp] コンセプト（企画書表記）
+PASS  B-05b      [pc] 第1回実績
+PASS  B-05b      [sp] 第1回実績
+PASS  B-05c      [pc] 第2回実績
+PASS  B-05c      [sp] 第2回実績
+PASS  B-05d      [pc] 第2回視聴者数
+PASS  B-05d      [sp] 第2回視聴者数
+PASS  B-06a      [pc] エントリー開始日
+PASS  B-06a      [sp] エントリー開始日
+PASS  B-06b      [pc] 最終審査終了日
+PASS  B-06b      [sp] 最終審査終了日
+PASS  B-07a      [pc] 審査5本柱
+PASS  B-07a      [sp] 審査5本柱
+PASS  B-07b      [pc] 審査5本柱
+PASS  B-07b      [sp] 審査5本柱
+PASS  B-08a      [pc] 審査員カード（アイコン付き）が表示されている
+PASS  B-08a      [sp] 審査員カード（アイコン付き）が表示されている
+PASS  B-09a      [pc] AWARD に過去大会（第2回）の賞名が残っていない（D-033）
+PASS  B-09a      [sp] AWARD に過去大会（第2回）の賞名が残っていない（D-033）
+PASS  B-10a      [pc] MC
+PASS  B-10a      [sp] MC
+PASS  B-10b      [pc] 公式YouTubeリンク
+PASS  B-10b      [sp] 公式YouTubeリンク
+PASS  B-11a      [pc] 第1回アーカイブ
+PASS  B-11a      [sp] 第1回アーカイブ
+PASS  B-11b      [pc] 第2回アーカイブ
+PASS  B-11b      [sp] 第2回アーカイブ
+PASS  B-12a      [pc] X共有ボタン
+PASS  B-12a      [sp] X共有ボタン
+PASS  B-13a      [pc] entry 応募方法
+PASS  B-13a      [sp] entry 応募方法
+PASS  B-14a      [pc] FAQ アコーディオン
+PASS  B-14a      [sp] FAQ アコーディオン
+PASS  B-16a      [pc] 未確定の653を書かない
+PASS  B-16a      [sp] 未確定の653を書かない
+PASS  B-01c      [sp] entry SPメニューのXアイコンがページ内シンボル参照（verify-v1 NG）
+PASS  B-01d      [sp] faq SPメニューのXアイコンがページ内シンボル参照（verify-v1 NG）
+PASS  B-02b      [pc] フッターに公式YouTube
+PASS  B-02b      [sp] フッターに公式YouTube
+PASS  B-14b      [pc] FAQ カテゴリ絞り込みボタン
+PASS  B-14b      [sp] FAQ カテゴリ絞り込みボタン
+PASS  B-06c      [pc] 配信日（曜日検証済: 日）
+PASS  B-06c      [sp] 配信日（曜日検証済: 日）
+PASS  F-01       [pc] F-1 第3回の賞名を書かない(暫定)
+PASS  F-01       [sp] F-1 第3回の賞名を書かない(暫定)
+PASS  F-02       [pc] F-5
+PASS  F-02       [sp] F-5
+PASS  F-03       [pc] F-6
+PASS  F-03       [sp] F-6
+PASS  F-04       [pc] F-7
+PASS  F-04       [sp] F-7
+PASS  F-05       [pc] F-3
+PASS  F-05       [sp] F-3
+PASS  F-06       [pc] F-4
+PASS  F-06       [sp] F-4
+PASS  F-07       [pc] F-4
+PASS  F-07       [sp] F-4
+PASS  F-08       [pc] D-010
+PASS  F-08       [sp] D-010
+PASS  F-09       [pc] D-010
+PASS  F-09       [sp] D-010
+PASS  F-10       [pc] SPEC v0.3 時期の約束をしない
+PASS  F-10       [sp] SPEC v0.3 時期の約束をしない
+PASS  V2-01      [pc] index: 表示上のハッシュタグは公式の #歌魂GP #歌魂GP2027 の2つだけ（未確定・別名のタグを載せない）（verify-v2 F-2 → R-026-c、D-044）
+PASS  V2-01      [sp] index: 表示上のハッシュタグは公式の #歌魂GP #歌魂GP2027 の2つだけ（未確定・別名のタグを載せない）（verify-v2 F-2 → R-026-c、D-044）
+PASS  V2-02      [pc] X共有: ハッシュタグは text に直書きせず hashtags パラメータで公式の2つ（歌魂GP,歌魂GP2027）だけを付ける（verify-v2 F-2 → R-026-c、D-044）
+PASS  V2-03      [pc] F-1 第3回の賞名を書かない（verify-v2）
+PASS  V2-03      [sp] F-1 第3回の賞名を書かない（verify-v2）
+PASS  V2-04      [sp] NG-2 SPヘッダーCTA 44px（verify-v2）
+PASS  V2-05      [sp] NG-4 パンくず 44px（verify-v2）
+PASS  V2-06      [sp] NG-4 チップ 44px（verify-v2）
+PASS  V2-1i0     [pc] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1i0     [sp] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1i1     [pc] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1i1     [sp] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1i2     [pc] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1i2     [sp] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1e0     [pc] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1e0     [sp] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1e1     [pc] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1e1     [sp] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1e2     [pc] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1e2     [sp] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1f0     [pc] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1f0     [sp] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1f1     [pc] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1f1     [sp] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1f2     [pc] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V2-1f2     [sp] D-010 区切りは「〜」のみ（verify-v2）
+PASS  V3-01-結城碧賞 [pc] AWARD に第1回の過去賞「結城碧賞」が残っていない（D-033）
+PASS  V3-01-結城碧賞 [sp] AWARD に第1回の過去賞「結城碧賞」が残っていない（D-033）
+PASS  V3-01-プレコ賞 [pc] AWARD に第1回の過去賞「プレコ賞」が残っていない（D-033）
+PASS  V3-01-プレコ賞 [sp] AWARD に第1回の過去賞「プレコ賞」が残っていない（D-033）
+PASS  V3-01-ogi-賞 [pc] AWARD に第1回の過去賞「ogi-賞」が残っていない（D-033）
+PASS  V3-01-ogi-賞 [sp] AWARD に第1回の過去賞「ogi-賞」が残っていない（D-033）
+PASS  V3-02      [sp] N-2 SPロゴのタップ領域44px（verify-v3）
+PASS  V3-030     [pc] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-030     [sp] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-031     [pc] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-031     [sp] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-032     [pc] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-032     [sp] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-033     [pc] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-033     [sp] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-034     [pc] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-034     [sp] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-035     [pc] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-035     [sp] N-4 「〜」前後にスペースなし（verify-v3）
+PASS  V3-04      [pc] N-5 主ボタンのグラデ（明端 #e01d44 で白文字 4.74:1）（verify-v3）
+PASS  V3-04      [sp] N-5 主ボタンのグラデ（明端 #e01d44 で白文字 4.74:1）（verify-v3）
+PASS  M-01       [pc] R-003 og:url が新URL（verify-move）
+PASS  M-02       [pc] R-003 og:image が新URL（verify-move）
+PASS  M-03       [pc] R-003 og:url が新URL（verify-move）
+PASS  M-04       [pc] R-003 og:image が新URL（verify-move）
+PASS  M-05       [pc] R-003 og:url が新URL（verify-move）
+PASS  M-06       [pc] R-003 og:image が新URL（verify-move）
+PASS  M-07       [pc] R-003 X共有URLが新URL（verify-move）
+PASS  B-21a      [pc] h1 がネオンロゴ画像（D-022: R-005-c で h1 は文字レイヤー logo-text に変更）
+PASS  B-21a      [sp] h1 がネオンロゴ画像（D-022: R-005-c で h1 は文字レイヤー logo-text に変更）
+PASS  B-21b      [pc] ヘッダーにロゴ画像
+PASS  B-21b      [sp] ヘッダーにロゴ画像
+PASS  B-21c      [pc] entry ヘッダーにロゴ画像
+PASS  B-21c      [sp] entry ヘッダーにロゴ画像
+PASS  B-21d      [pc] faq ヘッダーにロゴ画像
+PASS  B-21d      [sp] faq ヘッダーにロゴ画像
+PASS  B-21e      [pc] フッターにロゴ画像
+PASS  B-21e      [sp] フッターにロゴ画像
+PASS  B-23a      [pc] PNG ファビコン
+PASS  B-23b      [pc] apple-touch-icon
+PASS  B-23c      [pc] (本文に) favicon.svg 表記なし
+PASS  B-20b      [pc] HERO の CSSカーテン・SVGマイク等が残っていない
+PASS  B-20b      [sp] HERO の CSSカーテン・SVGマイク等が残っていない
+PASS  B-20c      [pc] HERO 背景が公式背景写真
+PASS  B-20c      [sp] HERO 背景が公式背景写真
+PASS  B-21f      [pc] ネオンロゴ画像が実際に読み込まれる（index）
+PASS  B-21f      [sp] ネオンロゴ画像が実際に読み込まれる（index）
+PASS  B-21g      [pc] ネオンロゴ画像が実際に読み込まれる（entry）
+PASS  B-21g      [sp] ネオンロゴ画像が実際に読み込まれる（entry）
+PASS  B-21h      [pc] ネオンロゴ画像が実際に読み込まれる（faq）
+PASS  B-21h      [sp] ネオンロゴ画像が実際に読み込まれる（faq）
+PASS  B-21i      [pc] entry フッターにロゴ画像
+PASS  B-21i      [sp] entry フッターにロゴ画像
+PASS  B-21j      [pc] faq フッターにロゴ画像
+PASS  B-21j      [sp] faq フッターにロゴ画像
+PASS  B-22a      [pc] LIVE 背景が公式背景写真
+PASS  B-22a      [sp] LIVE 背景が公式背景写真
+PASS  B-22b      [pc] entry page-hero 背景が公式背景写真
+PASS  B-22b      [sp] entry page-hero 背景が公式背景写真
+PASS  B-22c      [pc] faq page-hero 背景が公式背景写真
+PASS  B-22c      [sp] faq page-hero 背景が公式背景写真
+PASS  B-22d      [pc] entry に CSSカーテンが残っていない
+PASS  B-22d      [sp] entry に CSSカーテンが残っていない
+PASS  B-22e      [pc] faq に CSSカーテンが残っていない
+PASS  B-22e      [sp] faq に CSSカーテンが残っていない
+PASS  B-23d      [pc] favicon.svg の参照なし（index）
+PASS  B-23e      [pc] favicon.svg の参照なし（entry）
+PASS  B-23f      [pc] favicon.svg の参照なし（faq）
+PASS  B-23g      [pc] entry PNG ファビコン
+PASS  B-23h      [pc] faq PNG ファビコン
+PASS  B-25a      [pc] 全 img に width/height（index）
+PASS  B-25a      [sp] 全 img に width/height（index）
+PASS  B-25b      [pc] 全 img に width/height（entry）
+PASS  B-25b      [sp] 全 img に width/height（entry）
+PASS  B-25c      [pc] 全 img に width/height（faq）
+PASS  B-25c      [sp] 全 img に width/height（faq）
+PASS  B-25d      [pc] index の全 img が読み込まれる（lazy 含む）
+PASS  B-25d      [sp] index の全 img が読み込まれる（lazy 含む）
+PASS  B-25e      [pc] ファーストビューの画像に lazy を付けない
+PASS  B-25e      [sp] ファーストビューの画像に lazy を付けない
+PASS  R5-a1      [pc] index: CSS にバージョン付与
+PASS  R5-a1      [sp] index: CSS にバージョン付与
+PASS  R5-a2      [pc] index: JS にバージョン付与
+PASS  R5-a2      [sp] index: JS にバージョン付与
+PASS  R5-a3      [pc] entry: CSS にバージョン付与
+PASS  R5-a3      [sp] entry: CSS にバージョン付与
+PASS  R5-a4      [pc] entry: JS にバージョン付与
+PASS  R5-a4      [sp] entry: JS にバージョン付与
+PASS  R5-a5      [pc] faq: CSS にバージョン付与
+PASS  R5-a5      [sp] faq: CSS にバージョン付与
+PASS  R5-a6      [pc] faq: JS にバージョン付与
+PASS  R5-a6      [sp] faq: JS にバージョン付与
+PASS  R5-c1      [pc] h1 の文字ロゴが読み込まれる（alt=歌魂GP）
+PASS  R5-c1      [sp] h1 の文字ロゴが読み込まれる（alt=歌魂GP）
+PASS  R5-c2      [pc] h1 は文字だけのロゴを使う
+PASS  R5-c2      [sp] h1 は文字だけのロゴを使う
+PASS  R5-c3      [pc] h1 に炎レイヤー（alt空）がある
+PASS  R5-c3      [sp] h1 に炎レイヤー（alt空）がある
+PASS  R5-c4      [pc] 炎レイヤーが読み込まれる
+PASS  R5-c4      [sp] 炎レイヤーが読み込まれる
+PASS  R5-c5      [pc] 炎レイヤーは読み上げ対象外
+PASS  R5-c5      [sp] 炎レイヤーは読み上げ対象外
+PASS  R5-c6      [pc] 炎レイヤー(picture)がアニメーションしている（verify-r005）
+PASS  R5-c6      [sp] 炎レイヤー(picture)がアニメーションしている（verify-r005）
+PASS  R5-c7      [pc] 炎 img がアニメーションしている（verify-r005）
+PASS  R5-c7      [sp] 炎 img がアニメーションしている（verify-r005）
+PASS  R5-c8      [pc] reduced-motion で炎(picture)の動きが止まる（verify-r005）
+PASS  R5-c8      [sp] reduced-motion で炎(picture)の動きが止まる（verify-r005）
+PASS  R5-c9      [pc] reduced-motion で炎 img の動きが止まる（verify-r005）
+PASS  R5-c9      [sp] reduced-motion で炎 img の動きが止まる（verify-r005）
+PASS  R5-c10     [pc] 文字レイヤーは動かない（炎だけが動く、verify-r005）
+PASS  R5-c10     [sp] 文字レイヤーは動かない（炎だけが動く、verify-r005）
+PASS  R11-b1     [pc] 審査員カードが6枚ある（6枚目が存在）
+PASS  R11-b2     [pc] 審査員欄にプレースホルダ（data-tbd）が無く、審査員カードは6枚まで
+PASS  R11-b3     [pc] 審査員 1番目が miyakan。（並び順 R-008-e）
+PASS  R11-b3     [sp] 審査員 1番目が miyakan。（並び順 R-008-e）
+PASS  R11-b4     [pc] 審査員 2番目が よそぷ（並び順 R-008-e）
+PASS  R11-b4     [sp] 審査員 2番目が よそぷ（並び順 R-008-e）
+PASS  R11-b5     [pc] 審査員 3番目が かわうそ子（並び順 R-008-e。表記は R-025-d / D-043）
+PASS  R11-b5     [sp] 審査員 3番目が かわうそ子（並び順 R-008-e。表記は R-025-d / D-043）
+PASS  R11-b6     [pc] 審査員 4番目が 2997（ニーキューキューナナ）（並び順 R-008-e）
+PASS  R11-b6     [sp] 審査員 4番目が 2997（ニーキューキューナナ）（並び順 R-008-e）
+PASS  R11-b7     [pc] 審査員 5番目が Bolanteen（ぼらんてぃーん）（並び順 R-008-e）
+PASS  R11-b7     [sp] 審査員 5番目が Bolanteen（ぼらんてぃーん）（並び順 R-008-e）
+PASS  R11-b8     [pc] 審査員 6番目が MaCky:（並び順 R-008-e）
+PASS  R11-b8     [sp] 審査員 6番目が MaCky:（並び順 R-008-e）
+PASS  R11-b9     [pc] 「決まり次第発表」のプレースホルダ文言が残っていない（D-030）
+PASS  R11-b9     [sp] 「決まり次第発表」のプレースホルダ文言が残っていない（D-030）
+PASS  R11-b10    [pc] 審査員・主催のアイコン画像（7枚）がすべて読み込める
+PASS  R11-b10    [sp] 審査員・主催のアイコン画像（7枚）がすべて読み込める
+PASS  R11-b11    [pc] 審査員欄の画像に alt・width・height がある
+PASS  R11-b12    [pc] 審査員欄の外部リンクは target・rel 付き
+PASS  R11-b13    [pc] 2997 のカードに代表曲（YouTube 表記「傷痕」）
+PASS  R11-b13    [sp] 2997 のカードに代表曲（YouTube 表記「傷痕」）
+PASS  R11-b14    [pc] 内部メモ（出典メモ）を載せていない
+PASS  R11-b14    [sp] 内部メモ（出典メモ）を載せていない
+PASS  R11-b15    [pc] Bolanteen の X は @Bol99493962（R-009-b 訂正後）
+PASS  R11-c1     [pc] 審査員欄の下に主催 笹かにかまのカード
+PASS  R11-c1     [sp] 審査員欄の下に主催 笹かにかまのカード
+PASS  R11-c2     [pc] 主催カードは1枚だけ
+PASS  R11-c3     [pc] 主催カードに実績リストが無い（_formatted.md 主催セクションに主な実績なし。R-025-e、D-043）
+PASS  R11-c3     [sp] 主催カードに実績リストが無い（_formatted.md 主催セクションに主な実績なし。R-025-e、D-043）
+PASS  R11-v1     [pc] 審査員・主催のリンク18本（X/YouTube/HP）の URL が検証済みのとおり（verify-r011: X は x.com の <title>、YouTube は innertube resolve_url でチャンネル名を確認。HP は本人提出文どおり）
+PASS  R11-v2     [pc] miyakan。 の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v2     [sp] miyakan。 の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v3     [pc] よそぷ の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v3     [sp] よそぷ の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v4     [pc] かわうそ子 の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v4     [sp] かわうそ子 の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v5     [pc] 2997 の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v5     [sp] 2997 の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v6     [pc] Bolanteen の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v6     [sp] Bolanteen の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v7     [pc] MaCky: の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v7     [sp] MaCky: の紹介文が _formatted.md v3.1 と一字一句一致（verify-r011）
+PASS  R11-v8     [pc] 笹かにかま の紹介文が _formatted.md と一字一句一致（verify-r011。文言は R-025-f / D-043、R-026-a / D-044）
+PASS  R11-v8     [sp] 笹かにかま の紹介文が _formatted.md と一字一句一致（verify-r011。文言は R-025-f / D-043、R-026-a / D-044）
+PASS  R12-3x-i   [pc] /: ARCHIVE 第2回の「（前回の3倍以上）」が無い（D-031 / R-012-a）
+PASS  R12-3x-i   [sp] /: ARCHIVE 第2回の「（前回の3倍以上）」が無い（D-031 / R-012-a）
+PASS  R12-3x-e   [pc] /entry.html: ARCHIVE 第2回の「（前回の3倍以上）」が無い（D-031 / R-012-a）
+PASS  R12-3x-e   [sp] /entry.html: ARCHIVE 第2回の「（前回の3倍以上）」が無い（D-031 / R-012-a）
+PASS  R12-3x-f   [pc] /faq.html: ARCHIVE 第2回の「（前回の3倍以上）」が無い（D-031 / R-012-a）
+PASS  R12-3x-f   [sp] /faq.html: ARCHIVE 第2回の「（前回の3倍以上）」が無い（D-031 / R-012-a）
+PASS  R12-lead-i [pc] /: POINT のリード文が無い（D-031 / R-012-b）
+PASS  R12-lead-i [sp] /: POINT のリード文が無い（D-031 / R-012-b）
+PASS  R12-lead-e [pc] /entry.html: POINT のリード文が無い（D-031 / R-012-b）
+PASS  R12-lead-e [sp] /entry.html: POINT のリード文が無い（D-031 / R-012-b）
+PASS  R12-lead-f [pc] /faq.html: POINT のリード文が無い（D-031 / R-012-b）
+PASS  R12-lead-f [sp] /faq.html: POINT のリード文が無い（D-031 / R-012-b）
+PASS  R12-vote-i [pc] /: オーディエンス投票形式の検討中注記が無い（D-031・D-034 / R-012-c・R-015-b）
+PASS  R12-vote-i [sp] /: オーディエンス投票形式の検討中注記が無い（D-031・D-034 / R-012-c・R-015-b）
+PASS  R12-vote-e [pc] /entry.html: オーディエンス投票形式の検討中注記が無い（D-031・D-034 / R-012-c・R-015-b）
+PASS  R12-vote-e [sp] /entry.html: オーディエンス投票形式の検討中注記が無い（D-031・D-034 / R-012-c・R-015-b）
+PASS  R12-vote-f [pc] /faq.html: オーディエンス投票形式の検討中注記が無い（D-031・D-034 / R-012-c・R-015-b）
+PASS  R12-vote-f [sp] /faq.html: オーディエンス投票形式の検討中注記が無い（D-031・D-034 / R-012-c・R-015-b）
+PASS  R12-cmt-i  [pc] /: 順位決定の講評コメント（140字程度）の記述が無い（D-031 / R-012-d）
+PASS  R12-cmt-i  [sp] /: 順位決定の講評コメント（140字程度）の記述が無い（D-031 / R-012-d）
+PASS  R12-cmt-e  [pc] /entry.html: 順位決定の講評コメント（140字程度）の記述が無い（D-031 / R-012-d）
+PASS  R12-cmt-e  [sp] /entry.html: 順位決定の講評コメント（140字程度）の記述が無い（D-031 / R-012-d）
+PASS  R12-cmt-f  [pc] /faq.html: 順位決定の講評コメント（140字程度）の記述が無い（D-031 / R-012-d）
+PASS  R12-cmt-f  [sp] /faq.html: 順位決定の講評コメント（140字程度）の記述が無い（D-031 / R-012-d）
+PASS  R12-wait-i [pc] /: JUDGES 末尾ボタンの旧文言が無い（D-032 / R-013-a）
+PASS  R12-wait-i [sp] /: JUDGES 末尾ボタンの旧文言が無い（D-032 / R-013-a）
+PASS  R12-wait-e [pc] /entry.html: JUDGES 末尾ボタンの旧文言が無い（D-032 / R-013-a）
+PASS  R12-wait-e [sp] /entry.html: JUDGES 末尾ボタンの旧文言が無い（D-032 / R-013-a）
+PASS  R12-wait-f [pc] /faq.html: JUDGES 末尾ボタンの旧文言が無い（D-032 / R-013-a）
+PASS  R12-wait-f [sp] /faq.html: JUDGES 末尾ボタンの旧文言が無い（D-032 / R-013-a）
+PASS  R12-past-i [pc] /: AWARD の過去大会リードが無い（D-033 / R-014-a）
+PASS  R12-past-i [sp] /: AWARD の過去大会リードが無い（D-033 / R-014-a）
+PASS  R12-past-e [pc] /entry.html: AWARD の過去大会リードが無い（D-033 / R-014-a）
+PASS  R12-past-e [sp] /entry.html: AWARD の過去大会リードが無い（D-033 / R-014-a）
+PASS  R12-past-f [pc] /faq.html: AWARD の過去大会リードが無い（D-033 / R-014-a）
+PASS  R12-past-f [sp] /faq.html: AWARD の過去大会リードが無い（D-033 / R-014-a）
+PASS  R12-pastn-i [pc] /: AWARD の過去大会注記が無い（D-033 / R-014-a）
+PASS  R12-pastn-i [sp] /: AWARD の過去大会注記が無い（D-033 / R-014-a）
+PASS  R12-pastn-e [pc] /entry.html: AWARD の過去大会注記が無い（D-033 / R-014-a）
+PASS  R12-pastn-e [sp] /entry.html: AWARD の過去大会注記が無い（D-033 / R-014-a）
+PASS  R12-pastn-f [pc] /faq.html: AWARD の過去大会注記が無い（D-033 / R-014-a）
+PASS  R12-pastn-f [sp] /faq.html: AWARD の過去大会注記が無い（D-033 / R-014-a）
+PASS  R12-a1     [pc] ARCHIVE 第2回は「応募総数 654作品」が残っている（R-012-a）
+PASS  R12-a1     [sp] ARCHIVE 第2回は「応募総数 654作品」が残っている（R-012-a）
+PASS  R12-d1     [pc] 審査の流れ「順位決定」の合算の文は残っている（R-012-d、R-023-e）
+PASS  R12-d1     [sp] 審査の流れ「順位決定」の合算の文は残っている（R-012-d、R-023-e）
+PASS  R12-d2     [pc] POINT に「審査の流れ」ボックスが残っている（R-015-a）
+PASS  R12-d2     [sp] POINT に「審査の流れ」ボックスが残っている（R-015-a）
+PASS  R13-a1     [pc] JUDGES 末尾ボタンが「公式Xをフォローする」（D-032 / R-013-a）
+PASS  R13-a1     [sp] JUDGES 末尾ボタンが「公式Xをフォローする」（D-032 / R-013-a）
+PASS  R14-a1     [pc] AWARD に過去回の賞カード・リストが無い（D-033 / R-014-a）
+PASS  R14-a1     [sp] AWARD に過去回の賞カード・リストが無い（D-033 / R-014-a）
+PASS  R14-a2     [pc] AWARD の先頭は GP（優勝）の枠（王冠アイコン＋金色の .award-now）で、内容は「アマギフ or PayPay 1万円分」（R-020-a、D-039）
+PASS  R14-a2     [sp] AWARD の先頭は GP（優勝）の枠（王冠アイコン＋金色の .award-now）で、内容は「アマギフ or PayPay 1万円分」（R-020-a、D-039）
+PASS  R15-a1     [pc] POINT に番号 01〜05 とカード枠が無い（D-034 / R-015-a）
+PASS  R15-a1     [sp] POINT に番号 01〜05 とカード枠が無い（D-034 / R-015-a）
+PASS  R15-a2     [pc] POINT の項目は5つまで（R-015-a）
+PASS  R15-a2     [sp] POINT の項目は5つまで（R-015-a）
+PASS  R15-t1     [pc] POINT 1番目が「技術力」＋説明文が現行どおり（R-015-a）
+PASS  R15-t1     [sp] POINT 1番目が「技術力」＋説明文が現行どおり（R-015-a）
+PASS  R15-t2     [pc] POINT 2番目が「個性」＋説明文が現行どおり（R-015-a）
+PASS  R15-t2     [sp] POINT 2番目が「個性」＋説明文が現行どおり（R-015-a）
+PASS  R15-t3     [pc] POINT 3番目が「選曲」＋説明文が現行どおり（R-015-a）
+PASS  R15-t3     [sp] POINT 3番目が「選曲」＋説明文が現行どおり（R-015-a）
+PASS  R15-t4     [pc] POINT 4番目が「表現力」＋説明文が現行どおり（R-015-a）
+PASS  R15-t4     [sp] POINT 4番目が「表現力」＋説明文が現行どおり（R-015-a）
+PASS  R15-t5     [pc] POINT 5番目が「変態性」＋説明文が現行どおり（R-015-a）
+PASS  R15-t5     [sp] POINT 5番目が「変態性」＋説明文が現行どおり（R-015-a）
+PASS  R15-a3     [pc] POINT 各項目名の前に炎アイコン（画像）が読み込まれている（R-015-a）
+PASS  R15-a3     [sp] POINT 各項目名の前に炎アイコン（画像）が読み込まれている（R-015-a）
+PASS  R15-a4     [pc] POINT の背景がカーテン写真（R-015-a）
+PASS  R15-a4     [sp] POINT の背景がカーテン写真（R-015-a）
+PASS  R15-a5     [pc] PC: POINT は2列で5項目目は全幅で中央（R-015-a）
+PASS  R15-a6     [pc] POINT は中央揃え（フライヤー寄せ、R-015-a）
+PASS  R15-a6     [sp] POINT は中央揃え（フライヤー寄せ、R-015-a）
+PASS  R15-b1     [pc] FAQ「順位はどうやって決まりますか？」と合算の説明文は残っている（R-015-b、R-023-e）
+PASS  R15-b1     [sp] FAQ「順位はどうやって決まりますか？」と合算の説明文は残っている（R-015-b、R-023-e）
+PASS  R15-b2     [pc] entry 審査欄の合算の文は残っている（R-015-b、R-023-e）
+PASS  R15-b2     [sp] entry 審査欄の合算の文は残っている（R-015-b、R-023-e）
+PASS  R15-b3i    [pc] /: 閉じた FAQ 内なども含め DOM 上に「オーディエンス投票の形式は検討中」が無い（innerText では閉じた details を見られないため、D-034 / R-015-b）
+PASS  R15-b3i    [sp] /: 閉じた FAQ 内なども含め DOM 上に「オーディエンス投票の形式は検討中」が無い（innerText では閉じた details を見られないため、D-034 / R-015-b）
+PASS  R15-b3e    [pc] /entry.html: 閉じた FAQ 内なども含め DOM 上に「オーディエンス投票の形式は検討中」が無い（innerText では閉じた details を見られないため、D-034 / R-015-b）
+PASS  R15-b3e    [sp] /entry.html: 閉じた FAQ 内なども含め DOM 上に「オーディエンス投票の形式は検討中」が無い（innerText では閉じた details を見られないため、D-034 / R-015-b）
+PASS  R15-b3f    [pc] /faq.html: 閉じた FAQ 内なども含め DOM 上に「オーディエンス投票の形式は検討中」が無い（innerText では閉じた details を見られないため、D-034 / R-015-b）
+PASS  R15-b3f    [sp] /faq.html: 閉じた FAQ 内なども含め DOM 上に「オーディエンス投票の形式は検討中」が無い（innerText では閉じた details を見られないため、D-034 / R-015-b）
+PASS  R14-a3i    [pc] /: 過去大会の賞を案内する文が DOM（HTML ソース）に無い（D-033 / R-014-a 検証NG 対応）
+PASS  R14-a3i    [sp] /: 過去大会の賞を案内する文が DOM（HTML ソース）に無い（D-033 / R-014-a 検証NG 対応）
+PASS  R14-a3e    [pc] /entry.html: 過去大会の賞を案内する文が DOM（HTML ソース）に無い（D-033 / R-014-a 検証NG 対応）
+PASS  R14-a3e    [sp] /entry.html: 過去大会の賞を案内する文が DOM（HTML ソース）に無い（D-033 / R-014-a 検証NG 対応）
+PASS  R14-a3f    [pc] /faq.html: 過去大会の賞を案内する文が DOM（HTML ソース）に無い（D-033 / R-014-a 検証NG 対応）
+PASS  R14-a3f    [sp] /faq.html: 過去大会の賞を案内する文が DOM（HTML ソース）に無い（D-033 / R-014-a 検証NG 対応）
+PASS  R14-a4     [pc] entry 本文に過去の賞へ誘導する index.html#award リンクが無い（ヘッダー/メニューのナビは対象外、D-033 / R-014-a 検証NG 対応）
+PASS  R14-a4     [sp] entry 本文に過去の賞へ誘導する index.html#award リンクが無い（ヘッダー/メニューのナビは対象外、D-033 / R-014-a 検証NG 対応）
+PASS  R16-a1     [pc] LIVE の MC アイコン画像（笹かにかま・miyakan。）が読み込める（R-016-a→R-018-a/b）
+PASS  R16-a1     [sp] LIVE の MC アイコン画像（笹かにかま・miyakan。）が読み込める（R-016-a→R-018-a/b）
+PASS  R16-a2     [pc] MC アイコン img に width/height/alt/src がある（R-016-a→R-018-a/b）
+PASS  R16-a2     [sp] MC アイコン img に width/height/alt/src がある（R-016-a→R-018-a/b）
+PASS  R16-a3s    [pc] 笹かにかまの X アイコン（alt=名前）が表示されている（R-016-a→R-018-b）
+PASS  R16-a3s    [sp] 笹かにかまの X アイコン（alt=名前）が表示されている（R-016-a→R-018-b）
+PASS  R16-a3m    [pc] miyakan。のアイコン（alt=名前）が表示されている（R-016-a→R-018-a）
+PASS  R16-a3m    [sp] miyakan。のアイコン（alt=名前）が表示されている（R-016-a→R-018-a）
+PASS  R16-a4s    [pc] 笹かにかまのアイコンは picture で webp を優先（R-016-a→R-018-b）
+PASS  R16-a4s    [sp] 笹かにかまのアイコンは picture で webp を優先（R-016-a→R-018-b）
+PASS  R16-a4m    [pc] miyakan。のアイコンは picture で webp を優先（R-016-a→R-018-a）
+PASS  R16-a4m    [sp] miyakan。のアイコンは picture で webp を優先（R-016-a→R-018-a）
+PASS  R16-a5s    [pc] LIVE の MC 名「笹かにかま」が表示されている（R-016-a）
+PASS  R16-a5s    [sp] LIVE の MC 名「笹かにかま」が表示されている（R-016-a）
+PASS  R16-a5m    [pc] LIVE の MC 名「miyakan。」が表示されている（R-016-a）
+PASS  R16-a5m    [sp] LIVE の MC 名「miyakan。」が表示されている（R-016-a）
+PASS  R16-a6     [pc] LIVE の MC に頭文字の丸アイコン（笹 / m）が残っていない（R-016-a）
+PASS  R16-a6     [sp] LIVE の MC に頭文字の丸アイコン（笹 / m）が残っていない（R-016-a）
+PASS  R16-a7     [pc] 2人の MC アイコンは同じ大きさで高さが揃って横並び（R-016-a→R-018-a/b）
+PASS  R16-a7     [sp] 2人の MC アイコンは同じ大きさで高さが揃って横並び（R-016-a→R-018-a/b）
+PASS  R16-a9     [pc] CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021→R-026、D-019）
+PASS  R16-a9     [sp] CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021→R-026、D-019）
+PASS  R16-a9e    [pc] /entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021→R-026、D-019）
+PASS  R16-a9e    [sp] /entry.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021→R-026、D-019）
+PASS  R16-a9f    [pc] /faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021→R-026、D-019）
+PASS  R16-a9f    [sp] /faq.html: CSS キャッシュ値を更新（R-016-a→R-017-a→R-018→R-019→R-020→R-021→R-026、D-019）
+PASS  R17-a1     [pc] miyakan。の img はアイコン画像（assets/img/mc/miyakan-icon.webp / .jpg、320×320）を参照（R-017-b→R-018-a、D-037）
+PASS  R17-a1     [sp] miyakan。の img はアイコン画像（assets/img/mc/miyakan-icon.webp / .jpg、320×320）を参照（R-017-b→R-018-a、D-037）
+PASS  R17-a2     [pc] miyakan。の実際に読み込まれた画像は提供アイコンを正方形のまま縮小した 320×320（R-017-b→R-018-a、D-037）
+PASS  R17-a2     [sp] miyakan。の実際に読み込まれた画像は提供アイコンを正方形のまま縮小した 320×320（R-017-b→R-018-a、D-037）
+PASS  R17-a3     [pc] miyakan。のアイコンは object-fit:cover（正方形の画像を円で表示。比率の歪みなし）（R-017-a→R-018-a）
+PASS  R17-a3     [sp] miyakan。のアイコンは object-fit:cover（正方形の画像を円で表示。比率の歪みなし）（R-017-a→R-018-a）
+PASS  R17-a4     [pc] miyakan。のアイコンは中央基準（R-017 のバストアップ用の上端寄せが残っていない）（R-017-a→R-018-a）
+PASS  R17-a4     [sp] miyakan。のアイコンは中央基準（R-017 のバストアップ用の上端寄せが残っていない）（R-017-a→R-018-a）
+PASS  R17-a5     [pc] miyakan。のアイコンは正円で表示（全体が見え、バストアップのトリミングなし）（R-017-a→R-018-a）
+PASS  R17-a5     [sp] miyakan。のアイコンは正円で表示（全体が見え、バストアップのトリミングなし）（R-017-a→R-018-a）
+PASS  R17-a6     [pc] miyakan。のアイコンにバストアップ用の padding（頭頂の余白）が残っていない（R-017-a→R-018-a）
+PASS  R17-a6     [sp] miyakan。のアイコンにバストアップ用の padding（頭頂の余白）が残っていない（R-017-a→R-018-a）
+PASS  R17-a7     [pc] miyakan。のアイコンに mask（下端フェード）が掛かっていない（R-017-a→R-018-a）
+PASS  R17-a7     [sp] miyakan。のアイコンに mask（下端フェード）が掛かっていない（R-017-a→R-018-a）
+PASS  R17-a8     [pc] 笹かにかまと miyakan。のアイコンが同じ直径で下端も揃い、この順に横並び（R-017-a→R-018-a/b）
+PASS  R17-a8     [sp] 笹かにかまと miyakan。のアイコンが同じ直径で下端も揃い、この順に横並び（R-017-a→R-018-a/b）
+PASS  R17-a9     [pc] R-017-a 変更後も横スクロールが出ない
+PASS  R17-a9     [sp] R-017-a 変更後も横スクロールが出ない
+PASS  R18-a1     [pc] LIVE の MC 欄の画像はアイコン2枚だけで、alt はそれぞれの名前（R-018-a/b、D-037）
+PASS  R18-a1     [sp] LIVE の MC 欄の画像はアイコン2枚だけで、alt はそれぞれの名前（R-018-a/b、D-037）
+PASS  R18-a2     [pc] 2人のアイコンはどちらも円形（border-radius 50%・object-fit cover）（R-018-a/b、D-037）
+PASS  R18-a2     [sp] 2人のアイコンはどちらも円形（border-radius 50%・object-fit cover）（R-018-a/b、D-037）
+PASS  R18-a3     [pc] 実際に読み込まれている画像が新しいアイコンファイル（webp 優先）（R-018-a/b、D-037）
+PASS  R18-a3     [sp] 実際に読み込まれている画像が新しいアイコンファイル（webp 優先）（R-018-a/b、D-037）
+PASS  R18-a4     [pc] 旧 Canva イラスト（assets/img/mc/{miyakan,sasakanikama}.{png,webp}）とイラスト用の枠・クラスを参照していない（R-018、D-037）
+PASS  R18-a4     [sp] 旧 Canva イラスト（assets/img/mc/{miyakan,sasakanikama}.{png,webp}）とイラスト用の枠・クラスを参照していない（R-018、D-037）
+PASS  R18-a5     [pc] 笹かにかまのアイコンは X アイコン（250×250）を拡大せずに使う（R-018-b）
+PASS  R18-a5     [sp] 笹かにかまのアイコンは X アイコン（250×250）を拡大せずに使う（R-018-b）
+PASS  R18-a6     [pc] MC アイコンは大きめ（SP 110px 以上・PC 150px 以上）（R-018-a/b）
+PASS  R18-a6     [sp] MC アイコンは大きめ（SP 110px 以上・PC 150px 以上）（R-018-a/b）
+PASS  R18-a7     [pc] MC アイコンの縁は審査員カードのアイコン（.judge-card__icon）と同じピンクの縁（R-018、統一感）
+PASS  R18-a7     [sp] MC アイコンの縁は審査員カードのアイコン（.judge-card__icon）と同じピンクの縁（R-018、統一感）
+PASS  R18-a8     [pc] 名前ラベル・MC ラベル・肩書き・X リンクは R-018 前のまま（文言・リンク不変）（R-018）
+PASS  R18-a8     [sp] 名前ラベル・MC ラベル・肩書き・X リンクは R-018 前のまま（文言・リンク不変）（R-018）
+PASS  R18-a9     [pc] R-018 変更後も横スクロールが出ない
+PASS  R18-a9     [sp] R-018 変更後も横スクロールが出ない
+PASS  R19-a1     [pc] RECORDS: 第1回・第2回カードで「応募総数」「ユニーク視聴者」の列の左端（項目名・数字の1字目・単位）の位置がカード内で一致（誤差1px以内）（R-019-a、D-038）
+PASS  R19-a1     [sp] RECORDS: 第1回・第2回カードで「応募総数」「ユニーク視聴者」の列の左端（項目名・数字の1字目・単位）の位置がカード内で一致（誤差1px以内）（R-019-a、D-038）
+PASS  R19-a2     [pc] RECORDS: 4つの数字の字送りがすべて同じ（等幅数字。誤差1px以内）（R-019-a、D-038）
+PASS  R19-a2     [sp] RECORDS: 4つの数字の字送りがすべて同じ（等幅数字。誤差1px以内）（R-019-a、D-038）
+PASS  R19-a3     [pc] RECORDS: 数字に font-variant-numeric: tabular-nums（R-019-a、D-038）
+PASS  R19-a3     [sp] RECORDS: 数字に font-variant-numeric: tabular-nums（R-019-a、D-038）
+PASS  R19-a5     [pc] RECORDS: 項目名・数字（読み上げ用テキストと表示用の桁の両方）・単位の文言は R-019 前のまま（値・文言不変）（R-019-a）
+PASS  R19-a5     [sp] RECORDS: 項目名・数字（読み上げ用テキストと表示用の桁の両方）・単位の文言は R-019 前のまま（値・文言不変）（R-019-a）
+PASS  R19-a6     [pc] R-019 変更後も横スクロールが出ない
+PASS  R19-a6     [sp] R-019 変更後も横スクロールが出ない
+PASS  R19-b1     [pc] index に「運営調べ」の表記が無い（R-019-b、D-038）
+PASS  R19-b1     [sp] index に「運営調べ」の表記が無い（R-019-b、D-038）
+PASS  R19-b2     [pc] entry に「運営調べ」の表記が無い（R-019-b、D-038）
+PASS  R19-b2     [sp] entry に「運営調べ」の表記が無い（R-019-b、D-038）
+PASS  R19-b3     [pc] faq に「運営調べ」の表記が無い（R-019-b、D-038）
+PASS  R19-b3     [sp] faq に「運営調べ」の表記が無い（R-019-b、D-038）
+PASS  R19-b4     [pc] RECORDS 欄に補足の注記（.note）が無い（R-019-b、D-031/D-038）
+PASS  R19-b4     [sp] RECORDS 欄に補足の注記（.note）が無い（R-019-b、D-031/D-038）
+PASS  R19-a7     [pc] RECORDS: 表示用の1字ずつの数字（.stat__d）は親が aria-hidden="true"（読み上げで1桁ずつにならない）（R-019-a 差し戻し）
+PASS  R19-a7     [sp] RECORDS: 表示用の1字ずつの数字（.stat__d）は親が aria-hidden="true"（読み上げで1桁ずつにならない）（R-019-a 差し戻し）
+PASS  R19-a8     [pc] RECORDS: 読み上げ用テキスト（.visually-hidden）が 208/432/654/791（R-019-a 差し戻し）
+PASS  R19-a8     [sp] RECORDS: 読み上げ用テキスト（.visually-hidden）が 208/432/654/791（R-019-a 差し戻し）
+PASS  R19-a9     [pc] RECORDS: アクセシビリティツリーで数字がひと続き（「208」等）で、「2 0 8」のような桁区切りが出ない（R-019-a 差し戻し）
+PASS  R19-a9     [sp] RECORDS: アクセシビリティツリーで数字がひと続き（「208」等）で、「2 0 8」のような桁区切りが出ない（R-019-a 差し戻し）
+PASS  R20-a1     [pc] index AWARD: 第3回の賞が4つ、決定どおりの賞名・内容・並び順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）（R-020-a〜d、D-039。2997賞・MaCky:賞の内容は R-021-a/b、D-040）
+PASS  R20-a1     [sp] index AWARD: 第3回の賞が4つ、決定どおりの賞名・内容・並び順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）（R-020-a〜d、D-039。2997賞・MaCky:賞の内容は R-021-a/b、D-040）
+PASS  R20-e1     [pc] entry 賞欄: 第3回の賞が4つ、決定どおりの賞名・内容・並び順（R-020-e、D-039。2997賞・MaCky:賞の内容は R-021-a/b、D-040）
+PASS  R20-e1     [sp] entry 賞欄: 第3回の賞が4つ、決定どおりの賞名・内容・並び順（R-020-e、D-039。2997賞・MaCky:賞の内容は R-021-a/b、D-040）
+PASS  R20-e2     [pc] index の AWARD と entry の賞欄の賞名・内容・順が完全一致（R-020-e）
+PASS  R20-c1     [pc] index AWARD: 「後ほど更新」が0件、.prize__text--tbd・data-tbd=R-020-c/d も残っていない（R-020-c/d → R-021-a/b、D-040）
+PASS  R20-c1     [sp] index AWARD: 「後ほど更新」が0件、.prize__text--tbd・data-tbd=R-020-c/d も残っていない（R-020-c/d → R-021-a/b、D-040）
+PASS  R20-c2     [pc] entry 賞欄: 「後ほど更新」が0件、.prize__text--tbd・data-tbd=R-020-c/d も残っていない（R-020-c/d/e → R-021-a/b、D-040）
+PASS  R20-c2     [sp] entry 賞欄: 「後ほど更新」が0件、.prize__text--tbd・data-tbd=R-020-c/d も残っていない（R-020-c/d/e → R-021-a/b、D-040）
+PASS  R20-c3     [pc] index AWARD: 2997賞の内容はよそぷ賞と同じ本文色 var(--text)（#fbeff1）（R-021-a、D-040。MaCky:賞は R21-c1 で確認）
+PASS  R20-c3     [sp] index AWARD: 2997賞の内容はよそぷ賞と同じ本文色 var(--text)（#fbeff1）（R-021-a、D-040。MaCky:賞は R21-c1 で確認）
+PASS  R20-c4     [pc] entry 賞欄: MaCky:賞の内容は muted 色ではない（本文色 #fbeff1）（R-021-b、D-040。よそぷ賞との一致は R21-c2 で確認）
+PASS  R20-c4     [sp] entry 賞欄: MaCky:賞の内容は muted 色ではない（本文色 #fbeff1）（R-021-b、D-040。よそぷ賞との一致は R21-c2 で確認）
+PASS  R20-e3i    [pc] index: 賞についての data-tbd（「決まり次第」「後ほど更新」等の未確定扱い）が無い（R-020-e、D-039、R-021、D-040）
+PASS  R20-e3i    [sp] index: 賞についての data-tbd（「決まり次第」「後ほど更新」等の未確定扱い）が無い（R-020-e、D-039、R-021、D-040）
+PASS  R20-e4i    [pc] index: 「第3回の賞・副賞は決まり次第」の文言が無い（R-020-e、D-039）
+PASS  R20-e4i    [sp] index: 「第3回の賞・副賞は決まり次第」の文言が無い（R-020-e、D-039）
+PASS  R20-e3e    [pc] entry: 賞についての data-tbd（「決まり次第」「後ほど更新」等の未確定扱い）が無い（R-020-e、D-039、R-021、D-040）
+PASS  R20-e3e    [sp] entry: 賞についての data-tbd（「決まり次第」「後ほど更新」等の未確定扱い）が無い（R-020-e、D-039、R-021、D-040）
+PASS  R20-e4e    [pc] entry: 「第3回の賞・副賞は決まり次第」の文言が無い（R-020-e、D-039）
+PASS  R20-e4e    [sp] entry: 「第3回の賞・副賞は決まり次第」の文言が無い（R-020-e、D-039）
+PASS  R20-e3f    [pc] faq: 賞についての data-tbd（「決まり次第」「後ほど更新」等の未確定扱い）が無い（R-020-e、D-039、R-021、D-040）
+PASS  R20-e3f    [sp] faq: 賞についての data-tbd（「決まり次第」「後ほど更新」等の未確定扱い）が無い（R-020-e、D-039、R-021、D-040）
+PASS  R20-e4f    [pc] faq: 「第3回の賞・副賞は決まり次第」の文言が無い（R-020-e、D-039）
+PASS  R20-e4f    [sp] faq: 「第3回の賞・副賞は決まり次第」の文言が無い（R-020-e、D-039）
+PASS  R20-x1     [pc] index AWARD: 4つ以外の賞名・補足（グランプリ／オーディエンス／特別賞／副賞／豪華／※）が無い（D-039、D-031）
+PASS  R20-x1     [sp] index AWARD: 4つ以外の賞名・補足（グランプリ／オーディエンス／特別賞／副賞／豪華／※）が無い（D-039、D-031）
+PASS  R20-x2     [pc] entry 賞欄: 4つ以外の賞名・補足・「決まり次第」が無い（D-039、D-031）
+PASS  R20-x2     [sp] entry 賞欄: 4つ以外の賞名・補足・「決まり次第」が無い（D-039、D-031）
+PASS  R20-v1     [pc] index AWARD: GP が先頭・全幅・一番大きい字（王冠付き）、審査員賞3つはその下に並び、各審査員のアイコン（alt 空）を添える（R-020 見せ方）
+PASS  R20-v1     [sp] index AWARD: GP が先頭・全幅・一番大きい字（王冠付き）、審査員賞3つはその下に並び、各審査員のアイコン（alt 空）を添える（R-020 見せ方）
+PASS  R20-v2     [pc] index AWARD（PC 1280）: 審査員賞3つが横1列に並ぶ（R-020 見せ方）
+PASS  R20-v3     [pc] index AWARD: 審査員賞のアイコン画像が読み込める（R-020）
+PASS  R20-v3     [sp] index AWARD: 審査員賞のアイコン画像が読み込める（R-020）
+PASS  R20-v4     [pc] R-020 変更後も index に横スクロールが出ない
+PASS  R20-v4     [sp] R-020 変更後も index に横スクロールが出ない
+PASS  R20-v5     [pc] R-020 変更後も entry に横スクロールが出ない
+PASS  R20-v5     [sp] R-020 変更後も entry に横スクロールが出ない
+PASS  R20-v6     [pc] R-020 変更後も index に JS エラー・404 が無い
+PASS  R20-v6     [sp] R-020 変更後も index に JS エラー・404 が無い
+PASS  R20-v7     [pc] R-020 変更後も entry に JS エラー・404 が無い
+PASS  R20-v7     [sp] R-020 変更後も entry に JS エラー・404 が無い
+PASS  R21-a1i    [pc] index AWARD: 2997賞の内容が「あなたのメロディを形にする、オリジナル曲の作曲サポート」と一字一句一致（前後の空白も含め完全一致）（R-021-a、D-040）
+PASS  R21-a1i    [sp] index AWARD: 2997賞の内容が「あなたのメロディを形にする、オリジナル曲の作曲サポート」と一字一句一致（前後の空白も含め完全一致）（R-021-a、D-040）
+PASS  R21-b1i    [pc] index AWARD: MaCky:賞の内容が「あなたの魅力を引き出すカウンセリング付き楽曲提供」と一字一句一致（前後の空白も含め完全一致）（R-021-b、D-040）
+PASS  R21-b1i    [sp] index AWARD: MaCky:賞の内容が「あなたの魅力を引き出すカウンセリング付き楽曲提供」と一字一句一致（前後の空白も含め完全一致）（R-021-b、D-040）
+PASS  R21-a1e    [pc] entry 賞欄: 2997賞の内容が「あなたのメロディを形にする、オリジナル曲の作曲サポート」と一字一句一致（前後の空白も含め完全一致）（R-021-a、D-040）
+PASS  R21-a1e    [sp] entry 賞欄: 2997賞の内容が「あなたのメロディを形にする、オリジナル曲の作曲サポート」と一字一句一致（前後の空白も含め完全一致）（R-021-a、D-040）
+PASS  R21-b1e    [pc] entry 賞欄: MaCky:賞の内容が「あなたの魅力を引き出すカウンセリング付き楽曲提供」と一字一句一致（前後の空白も含め完全一致）（R-021-b、D-040）
+PASS  R21-b1e    [sp] entry 賞欄: MaCky:賞の内容が「あなたの魅力を引き出すカウンセリング付き楽曲提供」と一字一句一致（前後の空白も含め完全一致）（R-021-b、D-040）
+PASS  R21-m1     [pc] index の AWARD と entry の賞欄が、4つの賞名・内容・順とも決定文言と完全一致（trim なし）（R-021-a/b、D-039、D-040）
+PASS  R21-n1i    [pc] index: 表示上に「後ほど更新」が0件（R-021、D-040）
+PASS  R21-n1i    [sp] index: 表示上に「後ほど更新」が0件（R-021、D-040）
+PASS  R21-n2i    [pc] index: 「後ほど更新」用のクラス・data-tbd=R-020-c/d・文言を持つ要素が DOM に無い（R-021、D-040）
+PASS  R21-n2i    [sp] index: 「後ほど更新」用のクラス・data-tbd=R-020-c/d・文言を持つ要素が DOM に無い（R-021、D-040）
+PASS  R21-n1e    [pc] entry: 表示上に「後ほど更新」が0件（R-021、D-040）
+PASS  R21-n1e    [sp] entry: 表示上に「後ほど更新」が0件（R-021、D-040）
+PASS  R21-n2e    [pc] entry: 「後ほど更新」用のクラス・data-tbd=R-020-c/d・文言を持つ要素が DOM に無い（R-021、D-040）
+PASS  R21-n2e    [sp] entry: 「後ほど更新」用のクラス・data-tbd=R-020-c/d・文言を持つ要素が DOM に無い（R-021、D-040）
+PASS  R21-n1f    [pc] faq: 表示上に「後ほど更新」が0件（R-021、D-040）
+PASS  R21-n1f    [sp] faq: 表示上に「後ほど更新」が0件（R-021、D-040）
+PASS  R21-n2f    [pc] faq: 「後ほど更新」用のクラス・data-tbd=R-020-c/d・文言を持つ要素が DOM に無い（R-021、D-040）
+PASS  R21-n2f    [sp] faq: 「後ほど更新」用のクラス・data-tbd=R-020-c/d・文言を持つ要素が DOM に無い（R-021、D-040）
+PASS  R21-n3     [pc] ソース（3ページの HTML・style.css・main.js）に「後ほど更新」・.prize__text--tbd・data-tbd=R-020- が残っていない（非表示部分も含む）（R-021、D-040）
+PASS  R21-o1i    [pc] index AWARD: 賞は4つだけで、順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）と文言が決定どおり（R-021-a/b、D-039、D-040）
+PASS  R21-o1i    [sp] index AWARD: 賞は4つだけで、順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）と文言が決定どおり（R-021-a/b、D-039、D-040）
+PASS  R21-o1e    [pc] entry 賞欄: 賞は4つだけで、順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）と文言が決定どおり（R-021-a/b、D-039、D-040）
+PASS  R21-o1e    [sp] entry 賞欄: 賞は4つだけで、順（GP（優勝）→よそぷ賞→2997賞→MaCky:賞）と文言が決定どおり（R-021-a/b、D-039、D-040）
+PASS  R21-c1     [pc] index AWARD: 2997賞・MaCky:賞の内容の色・太さ・大きさ・行高・クラス・data-tbd 有無がよそぷ賞と同じ（muted 色ではない）（R-021-a/b、D-040）
+PASS  R21-c1     [sp] index AWARD: 2997賞・MaCky:賞の内容の色・太さ・大きさ・行高・クラス・data-tbd 有無がよそぷ賞と同じ（muted 色ではない）（R-021-a/b、D-040）
+PASS  R21-c2     [pc] entry 賞欄: 2997賞・MaCky:賞の内容の色・太さ・大きさ・行高・クラス・data-tbd 有無がよそぷ賞と同じ（muted 色ではない）（R-021-a/b、D-040）
+PASS  R21-c2     [sp] entry 賞欄: 2997賞・MaCky:賞の内容の色・太さ・大きさ・行高・クラス・data-tbd 有無がよそぷ賞と同じ（muted 色ではない）（R-021-a/b、D-040）
+PASS  R21-x1i    [pc] index AWARD: 2997賞・MaCky:賞に補足（MV等は含まない・※等）を付けていない（D-031、D-040）
+PASS  R21-x1i    [sp] index AWARD: 2997賞・MaCky:賞に補足（MV等は含まない・※等）を付けていない（D-031、D-040）
+PASS  R21-x1e    [pc] entry 賞欄: 2997賞・MaCky:賞に補足（MV等は含まない・※等）を付けていない（D-031、D-040）
+PASS  R21-x1e    [sp] entry 賞欄: 2997賞・MaCky:賞に補足（MV等は含まない・※等）を付けていない（D-031、D-040）
+PASS  R21-h1i    [pc] R-021 変更後も index に横スクロールが出ない（PC 1280／SP 390）
+PASS  R21-h1i    [sp] R-021 変更後も index に横スクロールが出ない（PC 1280／SP 390）
+PASS  R21-h2i    [pc] R-021 変更後も index に JS エラー・404 が無い
+PASS  R21-h2i    [sp] R-021 変更後も index に JS エラー・404 が無い
+PASS  R21-h1e    [pc] R-021 変更後も entry に横スクロールが出ない（PC 1280／SP 390）
+PASS  R21-h1e    [sp] R-021 変更後も entry に横スクロールが出ない（PC 1280／SP 390）
+PASS  R21-h2e    [pc] R-021 変更後も entry に JS エラー・404 が無い
+PASS  R21-h2e    [sp] R-021 変更後も entry に JS エラー・404 が無い
+PASS  R21-h1f    [pc] R-021 変更後も faq に横スクロールが出ない（PC 1280／SP 390）
+PASS  R21-h1f    [sp] R-021 変更後も faq に横スクロールが出ない（PC 1280／SP 390）
+PASS  R21-h2f    [pc] R-021 変更後も faq に JS エラー・404 が無い
+PASS  R21-h2f    [sp] R-021 変更後も faq に JS エラー・404 が無い
+PASS  R21-w1     [pc] index AWARD: 賞の内容文がカード・一覧からはみ出していない（R-021-a/b）
+PASS  R21-w1     [sp] index AWARD: 賞の内容文がカード・一覧からはみ出していない（R-021-a/b）
+PASS  R23-a1     [pc] entry 応募方法: 第3回のルールとして ①公式Xフォロー ②動画orURLを記載し告知ポストを引用リポスト ③応募フォーム送信 の3手順がこの順・この文言（R-023-a、D-041）
+PASS  R23-a1     [sp] entry 応募方法: 第3回のルールとして ①公式Xフォロー ②動画orURLを記載し告知ポストを引用リポスト ③応募フォーム送信 の3手順がこの順・この文言（R-023-a、D-041）
+PASS  R23-a2     [pc] entry 応募方法 ①に公式X（@utaite_damashii）へのリンク（R-023-a）
+PASS  R23-a2     [sp] entry 応募方法 ①に公式X（@utaite_damashii）へのリンク（R-023-a）
+PASS  R23-a3     [pc] entry 応募方法: ①②③の手順だけで、未定（Q-006）の注記・「応募フォームのURLは、決まり次第」系の文・「参考」枠（.ref-box・ラベル）が無い（R-023-a、D-041、R-039-e / D-055 で注記を削除）
+PASS  R23-a3     [sp] entry 応募方法: ①②③の手順だけで、未定（Q-006）の注記・「応募フォームのURLは、決まり次第」系の文・「参考」枠（.ref-box・ラベル）が無い（R-023-a、D-041、R-039-e / D-055 で注記を削除）
+PASS  R23-b1     [pc] entry 応募条件: 「フォロワー数・再生数不問」「過去作も応募OK」「コラボ作品は、代表者が異なればソロ曲と両方エントリーできます」の3行だけで、過去回の実績扱い（第1回・第2回／これまで）や「決まり次第」が無い（R-023-b/c、D-041）
+PASS  R23-b1     [sp] entry 応募条件: 「フォロワー数・再生数不問」「過去作も応募OK」「コラボ作品は、代表者が異なればソロ曲と両方エントリーできます」の3行だけで、過去回の実績扱い（第1回・第2回／これまで）や「決まり次第」が無い（R-023-b/c、D-041）
+PASS  R23-c1     [pc] entry 応募条件にコラボ作品の1行が見えている（R-023-c）
+PASS  R23-c1     [sp] entry 応募条件にコラボ作品の1行が見えている（R-023-c）
+PASS  R23-c2     [pc] FAQ（エントリー）に「ソロ曲とコラボ曲の両方で応募できますか？」とその答えがある（R-023-c）
+PASS  R23-c2     [sp] FAQ（エントリー）に「ソロ曲とコラボ曲の両方で応募できますか？」とその答えがある（R-023-c）
+PASS  R23-d1     [pc] FAQ（審査）に「リスナーはどうやって応援できますか？」とその答え（いいねのみ）がある（R-023-d、R-025-c、D-043）
+PASS  R23-d1     [sp] FAQ（審査）に「リスナーはどうやって応援できますか？」とその答え（いいねのみ）がある（R-023-d、R-025-c、D-043）
+PASS  R23-e1     [pc] entry 審査: 審査員の合計得点＋オーディエンス得点（引用リポストへのいいね数を得点換算）の合算で順位決定（R-023-e、D-041）
+PASS  R23-e1     [sp] entry 審査: 審査員の合計得点＋オーディエンス得点（引用リポストへのいいね数を得点換算）の合算で順位決定（R-023-e、D-041）
+PASS  R23-e2     [pc] FAQ「順位はどうやって決まりますか？」がオーディエンス得点の説明つきの文（R-023-e）
+PASS  R23-e2     [sp] FAQ「順位はどうやって決まりますか？」がオーディエンス得点の説明つきの文（R-023-e）
+PASS  R23-e3     [pc] index POINT「審査の流れ」の順位決定が「審査員得点＋オーディエンス得点」と entry・FAQ と同じ意味の合算文（R-023-e）
+PASS  R23-e3     [sp] index POINT「審査の流れ」の順位決定が「審査員得点＋オーディエンス得点」と entry・FAQ と同じ意味の合算文（R-023-e）
+PASS  R23-f1     [pc] FAQ「誰でも応募できますか？」の答えが「フォロワー数・再生数は問いません。過去作も応募できます。」だけ（過去回の実績扱い・「決まり次第」なし）（R-023-b、D-041）
+PASS  R23-f1     [sp] FAQ「誰でも応募できますか？」の答えが「フォロワー数・再生数は問いません。過去作も応募できます。」だけ（過去回の実績扱い・「決まり次第」なし）（R-023-b、D-041）
+PASS  R23-f2     [pc] FAQ「どうやって応募すればいいですか？」の答えが ①②③の手順だけ（「応募フォームのURLは、決まり次第…」の段落と data-tbd が無い）（R-023-a、D-041、R-039-e / D-055）
+PASS  R23-f2     [sp] FAQ「どうやって応募すればいいですか？」の答えが ①②③の手順だけ（「応募フォームのURLは、決まり次第…」の段落と data-tbd が無い）（R-023-a、D-041、R-039-e / D-055）
+PASS  R23-n1     [pc] ソース（3ページの HTML、meta・閉じた FAQ を含む）に、過去の参考扱いの文・「オーディエンス投票」・点数配分（25点／10点／100点）・一次通過数（20-30）・第2回の日付・第2回の審査員名が 0 件（R-023、D-041、D-031）
+PASS  R23-n2i    [pc] /: 表示上に過去の参考扱いの文・「オーディエンス投票」・点数配分・一次通過数が 0 件（R-023、D-041）
+PASS  R23-n2i    [sp] /: 表示上に過去の参考扱いの文・「オーディエンス投票」・点数配分・一次通過数が 0 件（R-023、D-041）
+PASS  R23-n2e    [pc] /entry.html: 表示上に過去の参考扱いの文・「オーディエンス投票」・点数配分・一次通過数が 0 件（R-023、D-041）
+PASS  R23-n2e    [sp] /entry.html: 表示上に過去の参考扱いの文・「オーディエンス投票」・点数配分・一次通過数が 0 件（R-023、D-041）
+PASS  R23-n2f    [pc] /faq.html: 表示上に過去の参考扱いの文・「オーディエンス投票」・点数配分・一次通過数が 0 件（R-023、D-041）
+PASS  R23-n2f    [sp] /faq.html: 表示上に過去の参考扱いの文・「オーディエンス投票」・点数配分・一次通過数が 0 件（R-023、D-041）
+PASS  R23-q1     [pc] entry 期間欄: 締切時刻は「締切時刻：2027.1.1(金) 23:59:59」（data-tbd・.tbd なし）（R-025-b、D-043）
+PASS  R23-q1     [sp] entry 期間欄: 締切時刻は「締切時刻：2027.1.1(金) 23:59:59」（data-tbd・.tbd なし）（R-025-b、D-043）
+PASS  R23-q2     [pc] entry 注意事項: 締切の行は「締切は 2027.1.1(金) 23:59:59 です。」（data-tbd なし）（R-025-b、D-043）
+PASS  R23-q2     [sp] entry 注意事項: 締切の行は「締切は 2027.1.1(金) 23:59:59 です。」（data-tbd なし）（R-025-b、D-043）
+PASS  R23-q3     [pc] index SHARE: 公式ハッシュタグは確定表記「公式ハッシュタグ：#歌魂GP #歌魂GP2027」で、data-tbd・「決まり次第」なし（R-026-c、D-044）
+PASS  R23-q3     [sp] index SHARE: 公式ハッシュタグは確定表記「公式ハッシュタグ：#歌魂GP #歌魂GP2027」で、data-tbd・「決まり次第」なし（R-026-c、D-044）
+PASS  R23-q4     [pc] faq「エントリー期間はいつですか？」の答えは「2026.12.26(土)〜2027.1.1(金) 23:59:59 です。」だけで data-tbd なし（R-025-b、D-043）
+PASS  R23-q4     [sp] faq「エントリー期間はいつですか？」の答えは「2026.12.26(土)〜2027.1.1(金) 23:59:59 です。」だけで data-tbd なし（R-025-b、D-043）
+PASS  R23-g1     [pc] FAQ 絞り込み「エントリー」で新しいコラボの質問と書き換えた2問が表示され、審査の質問は隠れる。「すべて」に戻すと全部表示（R-023-c）
+PASS  R23-g1     [sp] FAQ 絞り込み「エントリー」で新しいコラボの質問と書き換えた2問が表示され、審査の質問は隠れる。「すべて」に戻すと全部表示（R-023-c）
+PASS  R23-g2     [pc] FAQ 絞り込み「審査」で新しいリスナー応援の質問と順位の質問が表示され、エントリーの質問は隠れる。「すべて」に戻すと全部表示（R-023-d/e）
+PASS  R23-g2     [sp] FAQ 絞り込み「審査」で新しいリスナー応援の質問と順位の質問が表示され、エントリーの質問は隠れる。「すべて」に戻すと全部表示（R-023-d/e）
+PASS  R23-h1i    [pc] R-023 変更後も index に横スクロールが出ない（PC 1280／SP 390）
+PASS  R23-h1i    [sp] R-023 変更後も index に横スクロールが出ない（PC 1280／SP 390）
+PASS  R23-h2i    [pc] R-023 変更後も index に JS エラー・404 が無い
+PASS  R23-h2i    [sp] R-023 変更後も index に JS エラー・404 が無い
+PASS  R23-h1e    [pc] R-023 変更後も entry に横スクロールが出ない（PC 1280／SP 390）
+PASS  R23-h1e    [sp] R-023 変更後も entry に横スクロールが出ない（PC 1280／SP 390）
+PASS  R23-h2e    [pc] R-023 変更後も entry に JS エラー・404 が無い
+PASS  R23-h2e    [sp] R-023 変更後も entry に JS エラー・404 が無い
+PASS  R23-h1f    [pc] R-023 変更後も faq に横スクロールが出ない（PC 1280／SP 390）
+PASS  R23-h1f    [sp] R-023 変更後も faq に横スクロールが出ない（PC 1280／SP 390）
+PASS  R23-h2f    [pc] R-023 変更後も faq に JS エラー・404 が無い
+PASS  R23-h2f    [sp] R-023 変更後も faq に JS エラー・404 が無い
+PASS  R23-w1     [pc] entry 応募方法: 手順の文がはみ出していない（R-023-a）
+PASS  R23-w1     [sp] entry 応募方法: 手順の文がはみ出していない（R-023-a）
+PASS  R23-v1     [pc] 検証担当追加: entry・faq のソースに、出典に回答のない1人あたりの応募上限・辞退の可否などの言い過ぎが 0 件（R-023-c、D-041。代表者が異なれば両方可、の範囲を越えない）
+PASS  R24-a1     [pc] miyakan。のカードの主な実績は3つで、3つ目の表示文字が「肉チョモランマ企画「800人の歌い手が選ぶ"ガチで歌が上手い歌い手ランキング"」19位」と完全一致（R-024-a、D-042）
+PASS  R24-a1     [sp] miyakan。のカードの主な実績は3つで、3つ目の表示文字が「肉チョモランマ企画「800人の歌い手が選ぶ"ガチで歌が上手い歌い手ランキング"」19位」と完全一致（R-024-a、D-042）
+PASS  R24-a2     [pc] index に「NRC」の表示が 0 件（R-024-a、D-042）
+PASS  R24-a2     [sp] index に「NRC」の表示が 0 件（R-024-a、D-042）
+PASS  R24-a3     [pc] entry に「NRC」の表示が 0 件（R-024-a、D-042）
+PASS  R24-a3     [sp] entry に「NRC」の表示が 0 件（R-024-a、D-042）
+PASS  R24-a4     [pc] faq に「NRC」の表示が 0 件（R-024-a、D-042）
+PASS  R24-a4     [sp] faq に「NRC」の表示が 0 件（R-024-a、D-042）
+PASS  R24-a5     [pc] index・entry・faq のソース（非表示部分・コメント・meta 含む）に「NRC」が 0 件、旧文言「歌コレ2024春 NRC賞 優秀賞」も 0 件（R-024-a、D-042）
+PASS  R24-a6     [pc] miyakan。の主な実績3つが _project/source/judges/_formatted.md の「1. miyakan。」の主な実績と順番・文言とも完全一致し、3つ目が新文言（R-024-a、D-042）
+PASS  R24-a7     [pc] miyakan。の主な実績（長い新文言）がカードからはみ出していない（R-024-a）
+PASS  R24-a7     [sp] miyakan。の主な実績（長い新文言）がカードからはみ出していない（R-024-a）
+PASS  R24-h1     [pc] R-024 変更後も index に横スクロールが出ない（PC 1280／SP 390）
+PASS  R24-h1     [sp] R-024 変更後も index に横スクロールが出ない（PC 1280／SP 390）
+PASS  R24-h2     [pc] R-024 変更後も index に JS エラー・404 が無い
+PASS  R24-h2     [sp] R-024 変更後も index に JS エラー・404 が無い
+PASS  R25-a1     [pc] index ABOUT「不問」枠: 説明文は文言そのままで「…作品を募集しました。」の後に <br> が1つあり、「審査で見るのは、歌そのものです。」が新しい行の行頭（1字目と同じ左端・前の「。」より下）から始まる（R-025-a）
+PASS  R25-a1     [sp] index ABOUT「不問」枠: 説明文は文言そのままで「…作品を募集しました。」の後に <br> が1つあり、「審査で見るのは、歌そのものです。」が新しい行の行頭（1字目と同じ左端・前の「。」より下）から始まる（R-025-a）
+PASS  R25-b1     [pc] index スケジュール「エントリー募集」の締切時刻は「締切時刻：2027.1.1(金) 23:59:59」で、点線バッジ（.tbd）・data-tbd なし（R-025-b、D-043）
+PASS  R25-b1     [sp] index スケジュール「エントリー募集」の締切時刻は「締切時刻：2027.1.1(金) 23:59:59」で、点線バッジ（.tbd）・data-tbd なし（R-025-b、D-043）
+PASS  R25-b2     [pc] entry 期間欄の締切時刻は「締切時刻：2027.1.1(金) 23:59:59」で .tbd・data-tbd なし（R-025-b、D-043）
+PASS  R25-b2     [sp] entry 期間欄の締切時刻は「締切時刻：2027.1.1(金) 23:59:59」で .tbd・data-tbd なし（R-025-b、D-043）
+PASS  R25-b3     [pc] entry 注意事項: 1行目が「締切は 2027.1.1(金) 23:59:59 です。」、data-tbd の行なし、「最新情報・変更のお知らせは…」は残る（R-025-b、D-043）
+PASS  R25-b3     [sp] entry 注意事項: 1行目が「締切は 2027.1.1(金) 23:59:59 です。」、data-tbd の行なし、「最新情報・変更のお知らせは…」は残る（R-025-b、D-043）
+PASS  R25-b4     [pc] faq「エントリー期間はいつですか？」の答えは「2026.12.26(土)〜2027.1.1(金) 23:59:59 です。」で data-tbd なし（R-025-b、D-043）
+PASS  R25-b4     [sp] faq「エントリー期間はいつですか？」の答えは「2026.12.26(土)〜2027.1.1(金) 23:59:59 です。」で data-tbd なし（R-025-b、D-043）
+PASS  R25-b5i    [pc] /: 「2027.1.1(金) 23:59:59」が載っていて（閉じた FAQ の中も含む）、「締切」を含む段落はすべて 23:59:59 を含み、締切・期間の段落に「決まり次第」「ご確認ください」等の未定表現が無く、締切についての data-tbd・.tbd バッジが0件（R-025-b、D-043）
+PASS  R25-b5i    [sp] /: 「2027.1.1(金) 23:59:59」が載っていて（閉じた FAQ の中も含む）、「締切」を含む段落はすべて 23:59:59 を含み、締切・期間の段落に「決まり次第」「ご確認ください」等の未定表現が無く、締切についての data-tbd・.tbd バッジが0件（R-025-b、D-043）
+PASS  R25-b5e    [pc] /entry.html: 「2027.1.1(金) 23:59:59」が載っていて（閉じた FAQ の中も含む）、「締切」を含む段落はすべて 23:59:59 を含み、締切・期間の段落に「決まり次第」「ご確認ください」等の未定表現が無く、締切についての data-tbd・.tbd バッジが0件（R-025-b、D-043）
+PASS  R25-b5e    [sp] /entry.html: 「2027.1.1(金) 23:59:59」が載っていて（閉じた FAQ の中も含む）、「締切」を含む段落はすべて 23:59:59 を含み、締切・期間の段落に「決まり次第」「ご確認ください」等の未定表現が無く、締切についての data-tbd・.tbd バッジが0件（R-025-b、D-043）
+PASS  R25-b5f    [pc] /faq.html: 「2027.1.1(金) 23:59:59」が載っていて（閉じた FAQ の中も含む）、「締切」を含む段落はすべて 23:59:59 を含み、締切・期間の段落に「決まり次第」「ご確認ください」等の未定表現が無く、締切についての data-tbd・.tbd バッジが0件（R-025-b、D-043）
+PASS  R25-b5f    [sp] /faq.html: 「2027.1.1(金) 23:59:59」が載っていて（閉じた FAQ の中も含む）、「締切」を含む段落はすべて 23:59:59 を含み、締切・期間の段落に「決まり次第」「ご確認ください」等の未定表現が無く、締切についての data-tbd・.tbd バッジが0件（R-025-b、D-043）
+PASS  R25-b6     [pc] index SHARE: 公式ハッシュタグは確定表記「公式ハッシュタグ：#歌魂GP #歌魂GP2027」で、data-tbd・「決まり次第」なし（R-026-c、D-044）
+PASS  R25-b6     [sp] index SHARE: 公式ハッシュタグは確定表記「公式ハッシュタグ：#歌魂GP #歌魂GP2027」で、data-tbd・「決まり次第」なし（R-026-c、D-044）
+PASS  R25-b7     [pc] entry: 応募方法に Q-006（応募フォームURL）の未定注記が残っていない（R-025-b、D-043 → R-039-e / D-055 で削除）
+PASS  R25-b7     [sp] entry: 応募方法に Q-006（応募フォームURL）の未定注記が残っていない（R-025-b、D-043 → R-039-e / D-055 で削除）
+PASS  R25-b8     [pc] faq: 「どうやって応募すればいいですか？」に Q-006（応募フォームURL）の未定注記が残っていない（R-025-b、D-043 → R-039-e / D-055 で削除）
+PASS  R25-b8     [sp] faq: 「どうやって応募すればいいですか？」に Q-006（応募フォームURL）の未定注記が残っていない（R-025-b、D-043 → R-039-e / D-055 で削除）
+PASS  R25-c1i    [pc] /: 「いいね・リプライ」が0件（R-025-c、D-043）
+PASS  R25-c1i    [sp] /: 「いいね・リプライ」が0件（R-025-c、D-043）
+PASS  R25-c2i    [pc] /: 「リプライ・リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c2i    [sp] /: 「リプライ・リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c3i    [pc] /: ソース（meta・非表示部分も含む）に「リプライ」「リポストで応援」「リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c3i    [sp] /: ソース（meta・非表示部分も含む）に「リプライ」「リポストで応援」「リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c1e    [pc] /entry.html: 「いいね・リプライ」が0件（R-025-c、D-043）
+PASS  R25-c1e    [sp] /entry.html: 「いいね・リプライ」が0件（R-025-c、D-043）
+PASS  R25-c2e    [pc] /entry.html: 「リプライ・リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c2e    [sp] /entry.html: 「リプライ・リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c3e    [pc] /entry.html: ソース（meta・非表示部分も含む）に「リプライ」「リポストで応援」「リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c3e    [sp] /entry.html: ソース（meta・非表示部分も含む）に「リプライ」「リポストで応援」「リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c1f    [pc] /faq.html: 「いいね・リプライ」が0件（R-025-c、D-043）
+PASS  R25-c1f    [sp] /faq.html: 「いいね・リプライ」が0件（R-025-c、D-043）
+PASS  R25-c2f    [pc] /faq.html: 「リプライ・リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c2f    [sp] /faq.html: 「リプライ・リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c3f    [pc] /faq.html: ソース（meta・非表示部分も含む）に「リプライ」「リポストで応援」「リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c3f    [sp] /faq.html: ソース（meta・非表示部分も含む）に「リプライ」「リポストで応援」「リポスト数」が0件（R-025-c、D-043）
+PASS  R25-c4     [pc] index 審査の流れ: 順位決定の文がいいね数のみの合算文と完全一致（R-025-c、D-043）
+PASS  R25-c4     [sp] index 審査の流れ: 順位決定の文がいいね数のみの合算文と完全一致（R-025-c、D-043）
+PASS  R25-c5     [pc] entry 審査: 合算の段落がいいね数のみの文と完全一致（R-025-c、D-043）
+PASS  R25-c5     [sp] entry 審査: 合算の段落がいいね数のみの文と完全一致（R-025-c、D-043）
+PASS  R25-c6     [pc] faq 順位: 答えがいいね数のみの合算文と完全一致（R-025-c、D-043）
+PASS  R25-c6     [sp] faq 順位: 答えがいいね数のみの合算文と完全一致（R-025-c、D-043）
+PASS  R25-c7     [pc] faq 応援: 答えは「参加者のエントリー（引用リポスト）に、いいねで応援してください。いいね数を得点に換算したオーディエンス得点が、最終順位に加わります。」の1段落だけ（R-025-c、D-043）
+PASS  R25-c7     [sp] faq 応援: 答えは「参加者のエントリー（引用リポスト）に、いいねで応援してください。いいね数を得点に換算したオーディエンス得点が、最終順位に加わります。」の1段落だけ（R-025-c、D-043）
+PASS  R25-d1     [pc] index: 表示テキストに「Kawausoko」が0件（R-025-d、D-043）
+PASS  R25-d1     [sp] index: 表示テキストに「Kawausoko」が0件（R-025-d、D-043）
+PASS  R25-d2     [pc] index: alt・aria-label・title に「Kawausoko」が0件（R-025-d、D-043）
+PASS  R25-d3     [pc] かわうそ子のカード: 見出し・img alt とも「かわうそ子」、リンク（ハンドル・URL）は変わっていない（R-025-d、D-043）
+PASS  R25-d3     [sp] かわうそ子のカード: 見出し・img alt とも「かわうそ子」、リンク（ハンドル・URL）は変わっていない（R-025-d、D-043）
+PASS  R25-d4i    [pc] /: ソースに「Kawausoko」（大文字K）が0件（R-025-d、D-043）
+PASS  R25-d4e    [pc] /entry.html: ソースに「Kawausoko」（大文字K）が0件（R-025-d、D-043）
+PASS  R25-d4f    [pc] /faq.html: ソースに「Kawausoko」（大文字K）が0件（R-025-d、D-043）
+PASS  R25-e1i    [pc] /: 「サンテレビ」が0件（ソース含む）（R-025-e、D-043）
+PASS  R25-e1i    [sp] /: 「サンテレビ」が0件（ソース含む）（R-025-e、D-043）
+PASS  R25-e1e    [pc] /entry.html: 「サンテレビ」が0件（ソース含む）（R-025-e、D-043）
+PASS  R25-e1e    [sp] /entry.html: 「サンテレビ」が0件（ソース含む）（R-025-e、D-043）
+PASS  R25-e1f    [pc] /faq.html: 「サンテレビ」が0件（ソース含む）（R-025-e、D-043）
+PASS  R25-e1f    [sp] /faq.html: 「サンテレビ」が0件（ソース含む）（R-025-e、D-043）
+PASS  R25-e2     [pc] 主催 笹かにかまのカードに実績リスト（ul.judge-card__ach／aria-label=主な実績）が無い（R-025-e、D-043）
+PASS  R25-e2     [sp] 主催 笹かにかまのカードに実績リスト（ul.judge-card__ach／aria-label=主な実績）が無い（R-025-e、D-043）
+PASS  R25-e3     [pc] 主催カード: 肩書き「主催／歌い手（結果発表配信 メインMC）」・名前はそのままで、構成は head → 紹介文 → リンク（実績なし）（R-025-e/f、D-043）
+PASS  R25-e3     [sp] 主催カード: 肩書き「主催／歌い手（結果発表配信 メインMC）」・名前はそのままで、構成は head → 紹介文 → リンク（実績なし）（R-025-e/f、D-043）
+PASS  R25-e4     [pc] _formatted.md の主催セクションにも主な実績・サンテレビが無い（index と一致）（R-025-e、D-043）
+PASS  R25-f1     [pc] 主催 笹かにかまの紹介文が指定の文と完全一致（1段落・改行や子要素なし）（R-025-f、D-043、R-026-a、D-044）
+PASS  R25-f1     [sp] 主催 笹かにかまの紹介文が指定の文と完全一致（1段落・改行や子要素なし）（R-025-f、D-043、R-026-a、D-044）
+PASS  R25-f2     [pc] index: 旧紹介文「歌魂GPを第1回から主催し、…」が0件（R-025-f、D-043）
+PASS  R25-f2     [sp] index: 旧紹介文「歌魂GPを第1回から主催し、…」が0件（R-025-f、D-043）
+PASS  R25-m1     [pc] _formatted.md と index が一字一句一致: 主催の紹介文・名前・肩書き、かわうそ子の名前（見出し・alt）（R-025-d/f、D-043）
+PASS  R25-h1i    [pc] R-025 変更後も / に横スクロールが出ない（PC 1280／SP 390）
+PASS  R25-h1i    [sp] R-025 変更後も / に横スクロールが出ない（PC 1280／SP 390）
+PASS  R25-h2i    [pc] R-025 変更後も / に JS エラー・404 が無い
+PASS  R25-h2i    [sp] R-025 変更後も / に JS エラー・404 が無い
+PASS  R25-h1e    [pc] R-025 変更後も /entry.html に横スクロールが出ない（PC 1280／SP 390）
+PASS  R25-h1e    [sp] R-025 変更後も /entry.html に横スクロールが出ない（PC 1280／SP 390）
+PASS  R25-h2e    [pc] R-025 変更後も /entry.html に JS エラー・404 が無い
+PASS  R25-h2e    [sp] R-025 変更後も /entry.html に JS エラー・404 が無い
+PASS  R25-h1f    [pc] R-025 変更後も /faq.html に横スクロールが出ない（PC 1280／SP 390）
+PASS  R25-h1f    [sp] R-025 変更後も /faq.html に横スクロールが出ない（PC 1280／SP 390）
+PASS  R25-h2f    [pc] R-025 変更後も /faq.html に JS エラー・404 が無い
+PASS  R25-h2f    [sp] R-025 変更後も /faq.html に JS エラー・404 が無い
+PASS  R26-a1     [pc] 主催 笹かにかまの紹介文が「…日々、一生懸命生きている。えらすぎる。」と完全一致（R-026-a、D-044）
+PASS  R26-a1     [sp] 主催 笹かにかまの紹介文が「…日々、一生懸命生きている。えらすぎる。」と完全一致（R-026-a、D-044）
+PASS  R26-a2     [pc] 3ページと _formatted.md のソースに「頑張って生きている」が0件、index と _formatted.md の紹介文が一字一句一致（R-026-a、D-044）
+PASS  R26-b1i    [pc] index AWARD: 審査員賞3つの内容文の innerText・textContent が従来の文言と完全一致（句の span で空白・改行が増えていない）（R-026-b）
+PASS  R26-b1i    [sp] index AWARD: 審査員賞3つの内容文の innerText・textContent が従来の文言と完全一致（句の span で空白・改行が増えていない）（R-026-b）
+PASS  R26-b1e    [pc] entry 賞欄: 審査員賞3つの内容文の innerText・textContent が従来の文言と完全一致（R-026-b）
+PASS  R26-b1e    [sp] entry 賞欄: 審査員賞3つの内容文の innerText・textContent が従来の文言と完全一致（R-026-b）
+PASS  R26-b2i    [pc] index AWARD（PC 1280／SP 390）: 審査員賞の内容文は指定の区切り（寄り添う／プロ…、形にする、／オリジナル…、引き出す／カウンセリング…）でだけ折り返すか1行。カードからはみ出さない（R-026-b）
+PASS  R26-b2i    [sp] index AWARD（PC 1280／SP 390）: 審査員賞の内容文は指定の区切り（寄り添う／プロ…、形にする、／オリジナル…、引き出す／カウンセリング…）でだけ折り返すか1行。カードからはみ出さない（R-026-b）
+PASS  R26-b2e    [pc] entry 賞欄（PC 1280／SP 390）: 審査員賞の内容文は指定の区切りでだけ折り返すか1行。はみ出さない（R-026-b）
+PASS  R26-b2e    [sp] entry 賞欄（PC 1280／SP 390）: 審査員賞の内容文は指定の区切りでだけ折り返すか1行。はみ出さない（R-026-b）
+PASS  R26-b3i    [pc] index AWARD（iframe で 360/480/600/640/700/720/767/768/800/900/1000px）: 各幅で審査員賞の内容文は指定の区切りでだけ折り返すか1行、はみ出し・横スクロールなし（R-026-b）
+PASS  R26-b3e    [pc] entry 賞欄（iframe で 360〜1000px の各幅）: 審査員賞の内容文は指定の区切りでだけ折り返すか1行、はみ出し・横スクロールなし（R-026-b）
+PASS  R26-b4     [pc] index AWARD: GP（優勝）の枠は対象外のまま崩れていない（文言一致・はみ出しなし）（R-026-b）
+PASS  R26-b4     [sp] index AWARD: GP（優勝）の枠は対象外のまま崩れていない（文言一致・はみ出しなし）（R-026-b）
+PASS  R26-c1     [pc] index SHARE: 「公式ハッシュタグ：#歌魂GP #歌魂GP2027」（2つのタグ・data-tbd なし・※や補足なし）（R-026-c、D-044、D-031）
+PASS  R26-c1     [sp] index SHARE: 「公式ハッシュタグ：#歌魂GP #歌魂GP2027」（2つのタグ・data-tbd なし・※や補足なし）（R-026-c、D-044、D-031）
+PASS  R26-c2     [pc] #share-x の intent URL: デコードすると hashtags=歌魂GP,歌魂GP2027（正しくエンコード）、text・url は従来どおり（R-026-c、D-044）
+PASS  R26-c2     [sp] #share-x の intent URL: デコードすると hashtags=歌魂GP,歌魂GP2027（正しくエンコード）、text・url は従来どおり（R-026-c、D-044）
+PASS  R26-c3     [pc] 3ページ（＋main.js）のソースに、ハッシュタグについての「決まり次第」「お知らせ」や data-tbd が0件（R-026-c、D-044）
+PASS  R26-d1     [pc] index ABOUT コンセプト文: 「再生数では測れない<strong>「心からの熱」</strong>」で、ほかの文字・タグ・br は従来どおり（innerHTML 完全一致）（R-026-d、D-044）
+PASS  R26-d1     [sp] index ABOUT コンセプト文: 「再生数では測れない<strong>「心からの熱」</strong>」で、ほかの文字・タグ・br は従来どおり（innerHTML 完全一致）（R-026-d、D-044）
+PASS  R26-d2     [pc] index: コンセプト文「再生数では測れない「心からの熱」を届けられるような」が表示されている（R-026-d、D-044）
+PASS  R26-d2     [sp] index: コンセプト文「再生数では測れない「心からの熱」を届けられるような」が表示されている（R-026-d、D-044）
+PASS  R26-d3     [pc] 3ページのソース（meta・og 含む）に「いいね数では測れない」「やいいね数」が0件（R-026-d、D-044）
+PASS  R26-h1i    [pc] R-026 変更後も / に横スクロールが出ない（PC 1280／SP 390）
+PASS  R26-h1i    [sp] R-026 変更後も / に横スクロールが出ない（PC 1280／SP 390）
+PASS  R26-h2i    [pc] R-026 変更後も / に JS エラー・404 が無い
+PASS  R26-h2i    [sp] R-026 変更後も / に JS エラー・404 が無い
+PASS  R26-h1e    [pc] R-026 変更後も /entry.html に横スクロールが出ない（PC 1280／SP 390）
+PASS  R26-h1e    [sp] R-026 変更後も /entry.html に横スクロールが出ない（PC 1280／SP 390）
+PASS  R26-h2e    [pc] R-026 変更後も /entry.html に JS エラー・404 が無い
+PASS  R26-h2e    [sp] R-026 変更後も /entry.html に JS エラー・404 が無い
+PASS  R26-h1f    [pc] R-026 変更後も /faq.html に横スクロールが出ない（PC 1280／SP 390）
+PASS  R26-h1f    [sp] R-026 変更後も /faq.html に横スクロールが出ない（PC 1280／SP 390）
+PASS  R26-h2f    [pc] R-026 変更後も /faq.html に JS エラー・404 が無い
+PASS  R26-h2f    [sp] R-026 変更後も /faq.html に JS エラー・404 が無い
+PASS  R26-h3     [pc] R-026 変更後、index・entry を 360／700／1000px で開いても横スクロールが出ない（R-026-b）
+PASS  R28-a1     [pc] R-028 発掘ページに noindex がある（公開前の限定公開）
+PASS  R28-a1     [sp] R-028 発掘ページに noindex がある（公開前の限定公開）
+PASS  R28-a2     [pc] R-028 既存ページ（index/entry/faq/main.js）から発掘ページへのリンク・記載が無い
+PASS  R28-a3     [pc] R-028 発掘ページに横スクロールが出ない（PC 1280／SP 390）（?data=: で DATA_URL 設定後も「データなし」状態で確認）
+PASS  R28-a3     [sp] R-028 発掘ページに横スクロールが出ない（PC 1280／SP 390）（?data=: で DATA_URL 設定後も「データなし」状態で確認）
+PASS  R28-a4     [pc] R-028 発掘ページ（データなし）に JS エラー・404 が無い（?data=: で DATA_URL 設定後も「データなし」状態で確認）
+PASS  R28-a4     [sp] R-028 発掘ページ（データなし）に JS エラー・404 が無い（?data=: で DATA_URL 設定後も「データなし」状態で確認）
+PASS  R28-a5     [pc] R-028 データ未設定のときは「ただいま発掘の準備中です」を出し、4つの操作は押せず、プレイヤーも読み込まない（?data=: で DATA_URL 設定後も「データなし」状態で確認）
+PASS  R28-a5     [sp] R-028 データ未設定のときは「ただいま発掘の準備中です」を出し、4つの操作は押せず、プレイヤーも読み込まない（?data=: で DATA_URL 設定後も「データなし」状態で確認）
+PASS  R28-a6     [pc] R-027-a（R-033 で付け替え → R-040-a で4つに戻す）操作部は 再生・シークバー・発掘！・次の曲へ の4つだけ（「これ好き！」#like は発掘後に発掘スペースの中。作品0件のこの画面では DOM に無い）＋発掘後の応援コメントリンク＋チュートリアルのボタン（スキップ・次へ/はじめる）だけ。リンクは発掘スペース内の X と応援コメント、エントリー告知（#entryCard の中の a.ec-link と R-040-b の見出し #ecHead の a、href は告知ポストちょうど・操作部と発掘スペースの外）だけ（時間表示なし、共通ヘッダー・フッターなし）（?data=: で DATA_URL 設定後も「データなし」状態で確認）。R-042（D-059、ユーザー指示の例外）の追加分だけは数えない：ヘッダーの「好きリスト」ボタン（#likesOpen、header.hd の中）・プレイヤーの下の「続きから再生」（#resume、この状態では hidden、.ctrl・#screen の外）・好きリストの dialog#likesPanel の中の閉じるボタンと「ここで聴く」、dialog の中の X（a.li-x、x.com/ハンドル）と動画（a.li-video、YouTube／ニコニコの動画URL）のリンク。この3つのボタンが決まった場所にあることも確かめる
+PASS  R28-a6     [sp] R-027-a（R-033 で付け替え → R-040-a で4つに戻す）操作部は 再生・シークバー・発掘！・次の曲へ の4つだけ（「これ好き！」#like は発掘後に発掘スペースの中。作品0件のこの画面では DOM に無い）＋発掘後の応援コメントリンク＋チュートリアルのボタン（スキップ・次へ/はじめる）だけ。リンクは発掘スペース内の X と応援コメント、エントリー告知（#entryCard の中の a.ec-link と R-040-b の見出し #ecHead の a、href は告知ポストちょうど・操作部と発掘スペースの外）だけ（時間表示なし、共通ヘッダー・フッターなし）（?data=: で DATA_URL 設定後も「データなし」状態で確認）。R-042（D-059、ユーザー指示の例外）の追加分だけは数えない：ヘッダーの「好きリスト」ボタン（#likesOpen、header.hd の中）・プレイヤーの下の「続きから再生」（#resume、この状態では hidden、.ctrl・#screen の外）・好きリストの dialog#likesPanel の中の閉じるボタンと「ここで聴く」、dialog の中の X（a.li-x、x.com/ハンドル）と動画（a.li-video、YouTube／ニコニコの動画URL）のリンク。この3つのボタンが決まった場所にあることも確かめる
+PASS  R28-a7     [pc] D-046 プレイヤー枠は 200×200 以上、祖先に filter/clip-path/transform/opacity が無く、他の要素と重ならない（?data=: で DATA_URL 設定後も「データなし」状態で確認）
+PASS  R28-a7     [sp] D-046 プレイヤー枠は 200×200 以上、祖先に filter/clip-path/transform/opacity が無く、他の要素と重ならない（?data=: で DATA_URL 設定後も「データなし」状態で確認）
+PASS  R28-a8     [pc] R-028-d 発掘ページの HTML/JS/CSS にスプレッドシート・フォームの URL や ID らしき文字列が無く、DATA_URL は空か GAS の /exec だけ。R-039-f の STATS_URL も同じ扱い（空か GAS の /exec だけ）
+PASS  R28-a9     [pc] R-028-c hakkutsu.gs の doGet が返すのは updated/items だけで、items のキーは url/name/x だけ（審査列・よみがな・タイムスタンプが出ない）
+PASS  R28-a10    [pc] R-028-e フォーム用の正規表現が YouTube・ニコニコの形を通し、文章・他サイト・2つ並びを弾く（Google フォームで使える形）。X ID は R-029-c で @ なし・@ の後ろの空白も通す
+PASS  R28-a11    [pc] R-028 ページ側の再検査（動画URL・X の正規表現、ニコニコの origin 確認、noopener）と YouTube の設定が残っていて、innerHTML 等を使っていない
+PASS  R28-a12    [pc] R-028 ?data= に外部の URL を入れても読まない（同じオリジンの相対パスだけ）
+PASS  R29-a1     [pc] R-029-b・d hakkutsu.gs が「重複判定」シートを読み、X をB列（エントリーNo. で照合）から作り、D列「重複のため無効」=TRUE のエントリーを載せない（架空データで doGet を実行）
+PASS  R29-a2     [pc] R-029-c フォームの X ID 欄の正規表現は @ なし・全角＠・前後の空白・@ の後ろの空白を通し、文章・URL・16文字以上・「.」・日本語を弾く（RE2 で使える形）
+PASS  R29-a3     [pc] R-029-b 「重複判定」シートが無いときは、元どおり回答シートの X ID 列から X を作り、D列による除外もしない
+PASS  R29-a4     [pc] R-029-a・b・c README の同意の注意が「サイト掲載もこの同意で可（運営判断済み、D-049）」に直り、重複判定シートの説明があり、手動設定の正規表現・エラーテキストが hakkutsu.gs と一字一句同じ
+PASS  R33-a1     [pc] R-033-a 初回はチュートリアル（role=dialog・aria-modal）が出て①は再生ボタンを指し、フォーカスは「次へ」。データは取得済みでも、表示中はプレイヤーの iframe を作らない（D-046）
+PASS  R33-a1     [sp] R-033-a 初回はチュートリアル（role=dialog・aria-modal）が出て①は再生ボタンを指し、フォーカスは「次へ」。データは取得済みでも、表示中はプレイヤーの iframe を作らない（D-046）
+PASS  R33-a2     [pc] R-033-a〜d ①〜③の文言がユーザー原文と一字一句同じで、再生→次の曲へ→発掘！の順に光り、「次へ」「次へ」「はじめる」で進む。吹き出しは画面内・横スクロールなし・各ステップで iframe なし。閉じると記録され、2回目の来訪（同じオリジンで読み直し）では出ない
+PASS  R33-a2     [sp] R-033-a〜d ①〜③の文言がユーザー原文と一字一句同じで、再生→次の曲へ→発掘！の順に光り、「次へ」「次へ」「はじめる」で進む。吹き出しは画面内・横スクロールなし・各ステップで iframe なし。閉じると記録され、2回目の来訪（同じオリジンで読み直し）では出ない
+PASS  R33-a3     [pc] R-033-a キーボード: Tab/Shift+Tab は吹き出しのボタンの中を回る、表示中はページの Space 操作を奪わない、Esc でスキップ（記録される）、閉じたら操作部へフォーカスが戻る
+PASS  R33-a3     [sp] R-033-a キーボード: Tab/Shift+Tab は吹き出しのボタンの中を回る、表示中はページの Space 操作を奪わない、Esc でスキップ（記録される）、閉じたら操作部へフォーカスが戻る
+PASS  R33-a4     [pc] R-033-a prefers-reduced-motion のときは、チュートリアルの光の点滅・移動アニメーションを止める
+PASS  R33-a4     [sp] R-033-a prefers-reduced-motion のときは、チュートリアルの光の点滅・移動アニメーションを止める
+PASS  R33-a5     [pc] R-033-a 載せる作品が無い（準備中）ときはチュートリアルを出さず、閉じた記録も残さない（公開後の初回に出るように）
+PASS  R33-a5     [sp] R-033-a 載せる作品が無い（準備中）ときはチュートリアルを出さず、閉じた記録も残さない（公開後の初回に出るように）
+PASS  R33-a6     [pc] D-046・R-033 チュートリアルを閉じたあとは、その要素が DOM から消え、プレイヤー枠に何も重ならない（R28-a7 と同じ判定をサンプルデータで）
+PASS  R33-a6     [sp] D-046・R-033 チュートリアルを閉じたあとは、その要素が DOM から消え、プレイヤー枠に何も重ならない（R28-a7 と同じ判定をサンプルデータで）
+PASS  R33-e1     [pc] R-033-e 発掘する前（チュートリアル中・閉じたあと）は、応援コメントのボタンも本文も DOM に無い
+PASS  R33-e1     [sp] R-033-e 発掘する前（チュートリアル中・閉じたあと）は、応援コメントのボタンも本文も DOM に無い
+PASS  R33-e2     [pc] R-033-e 発掘後の「応援コメントを送る」の href が https://x.com/intent/post?text= ＋ encodeURIComponent(「#歌魂GP2027 で素敵な歌を発掘しました！ @ハンドル 動画URL」（R-034-a で文言変更）)（X が空の作品は @ なし）で、rel=noopener・target=_blank、発掘スペースの中にある
+PASS  R33-e2     [sp] R-033-e 発掘後の「応援コメントを送る」の href が https://x.com/intent/post?text= ＋ encodeURIComponent(「#歌魂GP2027 で素敵な歌を発掘しました！ @ハンドル 動画URL」（R-034-a で文言変更）)（X が空の作品は @ なし）で、rel=noopener・target=_blank、発掘スペースの中にある
+PASS  R33-e3     [pc] R-033-e 「次の曲へ」を押すと、応援コメントのボタンも名前・X と一緒に消える
+PASS  R33-e3     [sp] R-033-e 「次の曲へ」を押すと、応援コメントのボタンも名前・X と一緒に消える
+PASS  R33-f1     [pc] R-033-f 「出土品」という言い方を画面にもソース（本番・プレビュー）にも出さない。番号は「発掘No.NN」、読み上げは「〇〇 を発掘しました」、区画の aria-label は「発掘スペース」
+PASS  R33-f1     [sp] R-033-f 「出土品」という言い方を画面にもソース（本番・プレビュー）にも出さない。番号は「発掘No.NN」、読み上げは「〇〇 を発掘しました」、区画の aria-label は「発掘スペース」
+PASS  R33-h1     [pc] R-027-a・R-033・R-040-a サンプルデータでも、チュートリアル中（発掘前）は操作部の4つ（play,dig,next＋シーク）＋チュートリアルのボタンだけで「これ好き！」は DOM に無い。発掘後は発掘スペースの中に「これ好き！」と X・応援コメントリンクが加わる。リンクはそれに R-034-b のエントリー告知（#entryCard の a.ec-link と見出し #ecHead の a、href は告知ポストちょうど）だけ（R28-a6 と同じ判定）。R-042（D-059、ユーザー指示の例外）の追加分だけは数えない：ヘッダーの「好きリスト」ボタン（#likesOpen、header.hd の中）・プレイヤーの下の「続きから再生」（#resume、この状態では hidden、.ctrl・#screen の外）・好きリストの dialog#likesPanel の中の閉じるボタンと「ここで聴く」、dialog の中の X（a.li-x、x.com/ハンドル）と動画（a.li-video、YouTube／ニコニコの動画URL）のリンク。この3つのボタンが決まった場所にあることも確かめる
+PASS  R33-h1     [sp] R-027-a・R-033・R-040-a サンプルデータでも、チュートリアル中（発掘前）は操作部の4つ（play,dig,next＋シーク）＋チュートリアルのボタンだけで「これ好き！」は DOM に無い。発掘後は発掘スペースの中に「これ好き！」と X・応援コメントリンクが加わる。リンクはそれに R-034-b のエントリー告知（#entryCard の a.ec-link と見出し #ecHead の a、href は告知ポストちょうど）だけ（R28-a6 と同じ判定）。R-042（D-059、ユーザー指示の例外）の追加分だけは数えない：ヘッダーの「好きリスト」ボタン（#likesOpen、header.hd の中）・プレイヤーの下の「続きから再生」（#resume、この状態では hidden、.ctrl・#screen の外）・好きリストの dialog#likesPanel の中の閉じるボタンと「ここで聴く」、dialog の中の X（a.li-x、x.com/ハンドル）と動画（a.li-video、YouTube／ニコニコの動画URL）のリンク。この3つのボタンが決まった場所にあることも確かめる
+PASS  R33-g1     [pc] D-051・R-033（R-043-a で付け替え）本番 hakkutsu/ とプレビュー hakkutsu-preview-589b51773b57/ の違いは app.js 7行目の DATA_URL と 8行目の STATS_URL だけ（D-051 でプレビューを丸ごと削除したあとは、3ファイルとも無ければ PASS）
+PASS  R34-a1     [pc] R-034-a 応援コメント本文は「#歌魂GP2027 で素敵な歌を発掘しました！」（本番・プレビューとも）で、「発掘されました」は残っていない。後ろに「 @ハンドル 動画URL」を付ける作りはそのまま
+PASS  R34-b1     [pc] R-034-b → R-039-c → R-040-b エントリー告知：#entryCard の中に X 公式の埋め込み（blockquote.twitter-tweet、data-theme=dark・data-dnt=true・data-lang=ja）と widgets.js（async）。読み込めないこの環境では blockquote の中身がそのまま見え、文言は見出しと重複しない「公式Xのエントリーポストを見る」（古い「エントリーはこちら！」「2027/1/1(金) 23:59まで」は無い）、リンクは1つだけで href はちょうど告知ポスト（追跡クエリなし）・target=_blank・rel=noopener。見出し #ecHead あり。.app の中（チュートリアル中は inert）で、操作部・石板の外
+PASS  R34-b1     [sp] R-034-b → R-039-c → R-040-b エントリー告知：#entryCard の中に X 公式の埋め込み（blockquote.twitter-tweet、data-theme=dark・data-dnt=true・data-lang=ja）と widgets.js（async）。読み込めないこの環境では blockquote の中身がそのまま見え、文言は見出しと重複しない「公式Xのエントリーポストを見る」（古い「エントリーはこちら！」「2027/1/1(金) 23:59まで」は無い）、リンクは1つだけで href はちょうど告知ポスト（追跡クエリなし）・target=_blank・rel=noopener。見出し #ecHead あり。.app の中（チュートリアル中は inert）で、操作部・石板の外
+PASS  R34-b2     [pc] R-034-b → R-039-c → R-040-b 作品0件（準備中）の画面でも、エントリー告知（見出し・X 埋め込みの blockquote と代わりの表示）が同じ文言・リンクで出る（R34-b1 と同じ判定）
+PASS  R34-b2     [sp] R-034-b → R-039-c → R-040-b 作品0件（準備中）の画面でも、エントリー告知（見出し・X 埋め込みの blockquote と代わりの表示）が同じ文言・リンクで出る（R34-b1 と同じ判定）
+PASS  R34-b3     [pc] R-034-b → R-039-c 幅 1024/1199/1200/1280/1440/390/360（作品あり＝発掘後・0件の両方）で横スクロールなし、プレイヤー 200×200 以上、告知はプレイヤー・操作部と重ならない。1200px 以上は告知が石板の右（石板の高さの範囲）で幅 250px 以上、プレイヤー幅 480px 以上。それより狭いと操作部の下。チュートリアル中は告知も inert の .app の中（埋め込みは縦に長いので、1280×800 の縦スクロールは可）
+PASS  R34-b4     [pc] R-034-b・D-046 発掘後（PC 1280／SP 390）もエントリー告知カードはプレイヤーと矩形が重ならず、プレイヤーの祖先の箱（石板）に入らない。プレイヤーは 200×200 以上、横スクロールなし
+PASS  R34-b4     [sp] R-034-b・D-046 発掘後（PC 1280／SP 390）もエントリー告知カードはプレイヤーと矩形が重ならず、プレイヤーの祖先の箱（石板）に入らない。プレイヤーは 200×200 以上、横スクロールなし
+PASS  R34-g1     [pc] R-034-b・R-039-c・D-051（R-043-a で付け替え）本番・プレビューの index.html に告知ポストへのリンク（追跡クエリなし・target=_blank・rel=noopener）と X 公式の埋め込み（blockquote.twitter-tweet＋widgets.js を1か所）があり、app.js の違いは7行目 DATA_URL と8行目 STATS_URL だけ、本番の DATA_URL・STATS_URL は空のまま
+PASS  R36-a1     [pc] R-036-a YouTube の playerVars に cc_load_policy:0・iv_load_policy:3（controls:0/playsinline:1/rel:0 はそのまま）。字幕モジュール（captions・cc）を外す unloadModule は try/catch の中だけで呼び、onReady のあと・曲の読み込みのあと・PLAYING のときに呼ぶ（本番・プレビューとも）
+PASS  R36-a2     [pc] R-036-a 実際の YouTube プレイヤーの iframe に cc_load_policy=0・iv_load_policy=3 が渡っている。unloadModule が例外を出しても（非公式 API の想定）、曲の切り替えで例外が漏れず、プレイヤーと操作はそのまま（字幕が実際に消えるかは実機でしか確かめられない）
+PASS  R35-a1     [pc] R-035-a entry 応募方法②の「エントリー告知ポスト」が第3回の告知ポスト（status/2136658502181679443）へのリンクで、target=_blank・rel に noopener（D-054）
+PASS  R35-a1     [sp] R-035-a entry 応募方法②の「エントリー告知ポスト」が第3回の告知ポスト（status/2136658502181679443）へのリンクで、target=_blank・rel に noopener（D-054）
+PASS  R35-a2     [pc] R-035-a FAQ「どうやって応募すればいいですか？」②の「エントリー告知ポスト」が第3回の告知ポストへのリンクで、target=_blank・rel に noopener（D-054）
+PASS  R35-a2     [sp] R-035-a FAQ「どうやって応募すればいいですか？」②の「エントリー告知ポスト」が第3回の告知ポストへのリンクで、target=_blank・rel に noopener（D-054）
+PASS  R35-a3     [pc] R-035-a index・entry・faq のソースで、status リンクは entry・faq の告知ポスト各1本だけ（index には新規追加なし）、すべて target=_blank・noopener。旧注記「エントリー告知ポストと応募フォームのURL」は 0 件（D-054）
+PASS  R35-a4     [pc] R-035-a → R-039-e entry 応募方法の「※応募フォームのURLは、決まり次第、公式Xでお知らせします。」が無い（D-055）
+PASS  R35-a4     [sp] R-035-a → R-039-e entry 応募方法の「※応募フォームのURLは、決まり次第、公式Xでお知らせします。」が無い（D-055）
+PASS  R35-a5     [pc] R-035-a → R-039-e FAQ 応募方法の注記（応募フォームの URL、data-tbd="Q-006"）が無い（D-055）
+PASS  R35-a5     [sp] R-035-a → R-039-e FAQ 応募方法の注記（応募フォームの URL、data-tbd="Q-006"）が無い（D-055）
+PASS  R35-h1     [pc] R-035-a 変更後も entry に横スクロールが出ない（PC 1280／SP 390）
+PASS  R35-h1     [sp] R-035-a 変更後も entry に横スクロールが出ない（PC 1280／SP 390）
+PASS  R35-h2     [pc] R-035-a 変更後も faq に横スクロールが出ない（PC 1280／SP 390）
+PASS  R35-h2     [sp] R-035-a 変更後も faq に横スクロールが出ない（PC 1280／SP 390）
+PASS  R35-w1     [sp] R-035-a（R-026-b の方針）SP 390 で entry 応募方法②の「エントリー告知ポスト」リンクが語の途中で改行されず1行（getClientRects が1つ）で、画面内に収まり横スクロールなし
+PASS  R35-w2     [sp] R-035-a（R-026-b の方針）SP 390 で FAQ「どうやって応募すればいいですか？」を開いたとき、「エントリー告知ポスト」リンクが1行（getClientRects が1つ）で、画面内に収まり横スクロールなし
+PASS  R39-a1     [pc] R-039-a ブックマーク機能は作らない（本番・プレビューの index.html・app.js・style.css に「ブックマーク」「bookmark」が無い）
+PASS  R39-b1     [pc] R-039-b → R-040-a「これ好き！」（#like）：発掘前は DOM に無く、「発掘！」のあとに発掘スペース（#face）の中に button として出る。押すと aria-pressed=true・disabled・「好き！済み」になり、読み上げ「「これ好き！」を送りました」、localStorage に作品が記録される。もう一度押しても増えない。「次の曲へ」で消え、別の作品を発掘すると押せる状態で出る
+PASS  R39-b1     [sp] R-039-b → R-040-a「これ好き！」（#like）：発掘前は DOM に無く、「発掘！」のあとに発掘スペース（#face）の中に button として出る。押すと aria-pressed=true・disabled・「好き！済み」になり、読み上げ「「これ好き！」を送りました」、localStorage に作品が記録される。もう一度押しても増えない。「次の曲へ」で消え、別の作品を発掘すると押せる状態で出る
+PASS  R39-b2     [pc] R-039-b（R-040-a で発掘後に出す形に）1端末1作品1回：発掘して「これ好き！」を押してからページを読み直し、次の曲へで同じ作品がまた出て発掘しても「好き！済み」で押せない（localStorage の記録も増えない）。ほかの作品は押せる
+PASS  R39-b2     [sp] R-039-b（R-040-a で発掘後に出す形に）1端末1作品1回：発掘して「これ好き！」を押してからページを読み直し、次の曲へで同じ作品がまた出て発掘しても「好き！済み」で押せない（localStorage の記録も増えない）。ほかの作品は押せる
+PASS  R39-f1     [pc] R-039-f 集計の送信（fetch をフックして確認。?stats= で送り先を同じオリジンに、YouTube はまねもの）：再生が始まったとき（PLAYING）に view を1回だけ（一時停止→再生でも増えない）、「これ好き！」で like、次の曲が始まるとまた view。送るのは POST・mode no-cors・Content-Type text/plain で、本文は {t,u,d} だけ（u は今の作品の動画URL、d は localStorage の端末ID。名前・X は入らない）。low の取得は GET 1回
+PASS  R39-f1     [sp] R-039-f 集計の送信（fetch をフックして確認。?stats= で送り先を同じオリジンに、YouTube はまねもの）：再生が始まったとき（PLAYING）に view を1回だけ（一時停止→再生でも増えない）、「これ好き！」で like、次の曲が始まるとまた view。送るのは POST・mode no-cors・Content-Type text/plain で、本文は {t,u,d} だけ（u は今の作品の動画URL、d は localStorage の端末ID。名前・X は入らない）。low の取得は GET 1回
+PASS  R39-f2     [pc] R-039-f（R-043-a で付け替え）STATS_URL が空（本番。プレビューは ?stats=: で空と同じ状態にして）のときは、再生・これ好き！・次の曲へをしても、集計の送信も low の取得もしない（通信はリストの取得だけ）。端末ID も作らない。「これ好き！」の1回制限は端末の記録だけで動く
+PASS  R39-f2     [sp] R-039-f（R-043-a で付け替え）STATS_URL が空（本番。プレビューは ?stats=: で空と同じ状態にして）のときは、再生・これ好き！・次の曲へをしても、集計の送信も low の取得もしない（通信はリストの取得だけ）。端末ID も作らない。「これ好き！」の1回制限は端末の記録だけで動く
+PASS  R39-g1     [pc] R-039-g A：シャッフルバッグの残りを localStorage に保存し、ページを開き直しても続きから出す（サンプル4作品で、開き直しを2回はさんでも最初の4曲が全部ちがう）。同じ曲は続かない。保存は {v,rest,done,last,b} の形
+PASS  R39-g1     [sp] R-039-g A：シャッフルバッグの残りを localStorage に保存し、ページを開き直しても続きから出す（サンプル4作品で、開き直しを2回はさんでも最初の4曲が全部ちがう）。同じ曲は続かない。保存は {v,rest,done,last,b} の形
+PASS  R39-g2     [pc] R-039-g A：リストが変わったとき、保存してある残りから無くなった作品を外し、増えた作品（保存に無い作品）を残りに足す。この周ですでに出た作品は、周が終わるまで出ない。作り直した最初は直前の曲にしない
+PASS  R39-g2     [sp] R-039-g A：リストが変わったとき、保存してある残りから無くなった作品を外し、増えた作品（保存に無い作品）を残りに足す。この周ですでに出た作品は、周が終わるまで出ない。作り直した最初は直前の曲にしない
+PASS  R39-g3     [pc] R-039-g B：集計の doGet が返す「表示回数が少ない作品」を、バッグを作るときに前に寄せる（サンプル：low が1作品なら、新しい端末の最初の曲はいつもそれ）。low が取れない（404）ときは A だけで動く
+PASS  R39-g3     [sp] R-039-g B：集計の doGet が返す「表示回数が少ない作品」を、バッグを作るときに前に寄せる（サンプル：low が1作品なら、新しい端末の最初の曲はいつもそれ）。low が取れない（404）ときは A だけで動く
+PASS  R39-c1     [pc] R-039-c → R-040-b 告知は X 公式の埋め込み（blockquote.twitter-tweet を1つ、widgets.js は async で app.js の後）。blockquote の直前に見出し「エントリーは2027年1月1日(金) 23:59まで！」。blockquote の中身＝代わりの表示は「公式Xのエントリーポストを見る」と告知ポストへのリンク1つ（target=_blank・noopener）（本番・プレビューのソースで確認）
+PASS  R39-c2     [pc] R-039-c 埋め込みが読み込まれた状態（高さ 620px・幅最大 550px の箱で代用）でも、幅 1024/1199/1200/1280/1440/390/360 で横スクロールなし、埋め込みの幅は 250〜550px、プレイヤー・操作部と重ならない。1200px 以上は石板の右でプレイヤー幅 480px 以上、それより狭いと操作部の下。チュートリアル中に埋め込みの高さが変わっても、吹き出しは画面内で、光はボタンの位置に合う
+PASS  R39-d1     [pc] R-039-d 「集計しています」などの注記を書かない（発掘ページの文言・aria-label に「集計」「匿名」「カウント」「件数」「表示回数」「統計」が無く、app.js の画面に出す文字列にも無い）
+PASS  R39-e1     [pc] R-039-e entry・faq・index のソースに「応募フォームのURLは、決まり次第」と data-tbd="Q-006" が無い（応募フォームは決定済み）。SPEC の Q-006 は解決済み
+PASS  R39-h1     [pc] R-039・D-051 本番 hakkutsu/ とプレビューの違いは app.js の DATA_URL（7行目）と STATS_URL（8行目）の行だけ（R-039 の変更は両方に同じものが入っている）
+PASS  R39-i1     [pc] R-039-f 集計 GAS（hakkutsu-stats.gs、架空データで実行）：HK_LIST_URL はリポジトリでは空・ほかのシートを開かない。doPost は常に {"ok":true} だけを返し、like の重複・リストにない URL・余計なキーは数えない。doGet は updated と low（動画URL）だけ（詳しいテストは node _project/gas/test-stats.mjs）
+PASS  R39-j1     [pc] R-039-f 手順書 README-stats.md に、拡張機能 → Apps Script に貼る・HK_LIST_URL に発掘 GAS の /exec を入れる・setupStats を実行・ウェブアプリ（実行は自分、アクセスは全員）でデプロイ・URL を指揮役に送る・件数の見方・件数は参考値、がある
+PASS  R39-k1     [pc] R-039-b → R-040-a 作品0件（準備中）のときは「これ好き！」（#like）が DOM に無い（発掘できないので出ない）。横スクロールなし
+PASS  R39-k1     [sp] R-039-b → R-040-a 作品0件（準備中）のときは「これ好き！」（#like）が DOM に無い（発掘できないので出ない）。横スクロールなし
+PASS  R41-a1     [pc] R-041-a 集計 GAS（hakkutsu-stats.gs）に「再生ログ」（日時・動画URL・端末ID）と「視聴者サマリー」（updateViewerSummary／buildViewerSummary、1時間ごとの時間主導トリガー、日本時間）がある。HK_LIST_URL は空・ID なし・ほかのシートを開かない
+PASS  R41-a2     [pc] R-041-a 集計 GAS を架空データで実行：setupStats を2回実行しても壊れずトリガーは1つ。view は10分以内のくり返しも再生ログに記録し（「集計」の表示回数は10分ルールのまま）、リスト外 URL・形違いは記録しない。視聴者サマリーのユニーク・総再生・平均・中央値・これ好き！端末数、架空データ（3台・2作品・7回 → ユニーク3・平均7/3・中央値2・作品別ユニーク／リピート率・日本時間の日別）が期待どおり。doGet は updated と low だけ（件数・端末ID なし）。詳しいテストは node _project/gas/test-stats.mjs
+PASS  R41-a3     [pc] R-041-a 手順書 README-stats.md に、再生ログ・視聴者サマリーの見方（ユニーク視聴者数・中央値・リピート率・日本時間の日別）、近似値であること（多め：複数ブラウザ・データ削除・シークレット／少なめ：共用端末）、トリガーの確かめ方と手で作る手順、setupStats は何回実行しても大丈夫、がある。ID らしき文字列なし
+PASS  R41-a4     [pc] R-041-a test-stats.mjs に R41 のテスト（再生ログに10分以内も記録・リスト外は記録しない・レート制限・setupStats 2回・サマリーの架空データ計算・doGet が件数を返さない）が 40 件以上ある（実行して全件 PASS かは node _project/gas/test-stats.mjs で確かめる。run.mjs はブラウザのチェックだけのため）
+PASS  R40-a1     [pc] R-040-a 発掘前（チュートリアル中・閉じたあと）は「これ好き！」が DOM に無く、操作部（.ctrl）のボタンは play・dig・next の3つ（＋シークバー）だけ。「発掘！」のあと #face の中に「これ好き！」（#fLike）と「応援コメントを送る」（#fCheer）が名前・X の下に出て、2つは重ならず発掘スペースの枠内。「次の曲へ」で両方消える
+PASS  R40-a1     [sp] R-040-a 発掘前（チュートリアル中・閉じたあと）は「これ好き！」が DOM に無く、操作部（.ctrl）のボタンは play・dig・next の3つ（＋シークバー）だけ。「発掘！」のあと #face の中に「これ好き！」（#fLike）と「応援コメントを送る」（#fCheer）が名前・X の下に出て、2つは重ならず発掘スペースの枠内。「次の曲へ」で両方消える
+PASS  R40-a2     [pc] R-040-a 幅 360/375/390/1280/1440 で、操作部は1行（再生・発掘！・次の曲へ が同じ行）、「発掘！」は折り返さず（文字は1行）、スマホでも幅 120px 以上で3つの中でいちばん広い。発掘後の「これ好き！」「応援コメントを送る」は、スマホ（〜390px）では横に並ぶ
+PASS  R40-b1     [pc] R-040-b X のポスト（blockquote）の上に見出し #ecHead（h2）。文字はユーザー原文「エントリーは2027年1月1日(金) 23:59まで！」と一字も違わず、改行は句の区切り（「エントリーは」「2027年1月1日(金)」「23:59まで！」の中では折り返さない）。見出しは告知ポストちょうどへのリンク（target=_blank・rel=noopener）で、ネオンの光（text-shadow に #ff3b5c）。本番・プレビューのソースにも同じ見出し
+PASS  R40-b1     [sp] R-040-b X のポスト（blockquote）の上に見出し #ecHead（h2）。文字はユーザー原文「エントリーは2027年1月1日(金) 23:59まで！」と一字も違わず、改行は句の区切り（「エントリーは」「2027年1月1日(金)」「23:59まで！」の中では折り返さない）。見出しは告知ポストちょうどへのリンク（target=_blank・rel=noopener）で、ネオンの光（text-shadow に #ff3b5c）。本番・プレビューのソースにも同じ見出し
+PASS  R40-c1     [pc] R-040-c スマホ 390×844・360×740・375×667（発掘前・発掘後）で、告知の見出しは操作部のすぐ下（間 32px 以内）にあり、最初の画面の下端に少なくとも 16px 見えている。読み込み後の埋め込みを高さ 700px・width:550px の iframe で代用しても、幅は画面いっぱい（左右に余白 8〜24px）、祖先（html・body 以外）に overflow・clip-path・contain・高さ固定が無く、ページを縦にスクロールすれば上端も下端も見える（elementFromPoint が iframe）。横スクロールなし
+PASS  R40-c2     [pc] R-040-c PC 1280×800・1440×900 で、見出しが付き埋め込み（高さ 700px の iframe で代用）が縦に長くても、操作部は最初の画面に全部入り、見出しと埋め込みは石板の右で、祖先に切り取られずスクロールで下端まで見える。横スクロールなし
+PASS  R40-h1     [pc] R-040・D-051（R-043-a で付け替え）本番 hakkutsu/ とプレビューの違いは app.js の DATA_URL の行（7行目）と STATS_URL の行（8行目）だけ（index.html・style.css は同一。R-040 の変更は両方に同じものが入っている）
+PASS  R42-a1     [pc] R-042-a 再生中に裏に回って（visibilitychange=hidden。ブラウザが止める）戻ると、止まった所から自動で続きを再生する（プレイヤーが頭に戻っていたら止まった位置へ seekTo してから playVideo）。止まる通知が裏に回る直前に来た場合（1秒以内）も同じ。pagehide → pageshow（bfcache から戻る）でも同じ。PC の別タブのように裏でも流れ続けていた場合は、位置を戻さない。本番・プレビューの両方。YouTube はまねもの
+PASS  R42-a2     [pc] R-042-a 自分で一時停止していたら（再生ボタン・スペースキー、またはページが見えている間にプレイヤーで止めて1秒以上たってから）、裏に回って戻っても自動で再生しない。「続きから再生」ボタンも出ない。最初の1曲（まだ再生していない）も同じ
+PASS  R42-a3     [pc] R-042-a 端末に自動再生を止められた（まねもので playVideo が効かない）ときは、戻ってから 1.5 秒ほどで「続きから再生」ボタン（#resume、button、高さ 56px 以上・幅 200px 以上）が出る。プレイヤー（#screen）の外（#screen の中・.ctrl の中ではない）で、#screen と重ならず、プレイヤーのすぐ下（間 24px 以内）。押すと再生してボタンは消える。次の曲へでも消える。390×844・375×667・1280×800 で横スクロールなし
+PASS  R42-a4     [pc] R-042-a 表示回数（view）は二重に数えない：?stats= で送信をフックし、再生→裏→戻る（自動で続き）→裏→戻る（止められてボタン）→ボタンで再生、としても view は今の読み込み1回につき1回だけ。次の曲へで、次の作品の view が1回
+PASS  R42-a5     [pc] R-042-a チュートリアル中（プレイヤー未作成）と作品0件（準備中）で、裏に回って戻っても（visibilitychange・pagehide・pageshow）エラーにならず、プレイヤーを作らない・再生しない・「続きから再生」も好きリストのボタンも出ない
+PASS  R42-b1     [pc] R-042-b 好きリスト：ヘッダーの「好きリスト（件数）」ボタン（#likesOpen、button、aria-haspopup=dialog）の件数は、この端末で「これ好き！」した作品のうち今のリストにあるものの数（0件のときは「好きリスト（0）」）。開くと <dialog>（showModal・aria-labelledby の見出し「好きリスト」）に新しい順で並ぶ（日時の無い前からの記録は最後）。1件ごとに投稿者名・X へのリンク（あれば x.com/ハンドル、無ければ「X の登録なし」）・元のサイト（YouTube）で開くリンク（動画URL）・「ここで聴く」ボタン。リンクは target=_blank・rel=noopener。localStorage に押した日時（likesAt）が残る
+PASS  R42-b2     [pc] R-042-b（R-043-b で付け替え）リストから外れた作品（除外・取り下げ）は、好きリストにも件数にも出ない（端末の記録は残っていても）。localStorage のどの値にも投稿者名・X（x.com/ハンドル）が入っていない（入っているのは動画の記録と日時だけ）。好きリストを開く・ここで聴く で、集計の送信（POST）は1回も無い（R-043-b：ここで聴くは view を送らない）
+PASS  R42-b3     [pc] R-042-b 好きリストを開くと、再生中の動画は一時停止する（<dialog> はプレイヤーの上に重なるため。D-046）。開いたらフォーカスは閉じるボタン（aria-label あり）、Esc・閉じるボタンで閉じるとフォーカスは好きリストのボタンに戻り、開く前に流れていたら続きから再生する（止まっていたら再生しない）。開いている間はスペース・→ キーで再生・次の曲へが動かない。「ここで聴く」でその作品がこのページで再生され、発掘済み（名前・X が出る）になり、この周のシャッフルの残りから外れる
+PASS  R42-b4     [pc] R-042-b 見た目：幅 360/375/390/1280/1440 で、好きリストのボタンはヘッダーの中で画面内（高さ 36px 以上。381px 以上は 40px）、タイトル・リード・プレイヤーと重ならない。開いた一覧（4件）は画面の幅に収まり（左右 8px 以上の余白）、高さは画面内で、中は縦にスクロールできる。横スクロールなし（閉じても開いても）。続きから再生のボタンを出しても横スクロールなし
+PASS  R43-a1     [pc] R-043-a・D-060 プレビューの app.js 8行目 STATS_URL は集計 GAS の /exec（https://script.google.com/macros/s/…/exec の形）、本番 hakkutsu/app.js の 7行目 DATA_URL・8行目 STATS_URL は空のまま。本番とプレビューの違いは app.js の 7・8行目だけ（D-051 でプレビューを削除したあとは、本番が空なら PASS）
+PASS  R43-b1     [pc] R-043-b・D-060 好きリストの「ここで聴く」で再生が始まっても view は送らない（?stats= の偽の受け口で数える。本番・プレビュー両方）。その作品は発掘済み・シャッフルの残りから外れる（今までどおり）。裏→表の続き再生でも送らない。そのあとの「次の曲へ」では次の作品の view が1回だけ送られる。まだ数えていない今の作品を「ここで聴く」で再生しても送らず、次の曲へで1回。like は送られない。YouTube はまねもの
+
+853/853 PASS  （スクショ: _project/evidence/latest/）
+EXIT=0

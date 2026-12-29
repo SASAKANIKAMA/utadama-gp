@@ -31,12 +31,16 @@ const VIEWPORTS = { pc: { width: 1280, height: 800 }, sp: { width: 390, height: 
 const browser = await chromium.launch();
 const results = [];
 const pageCache = {};
+const leaks = [];   // R-043-a: 本物の集計 GAS へ送ろうとした POST（送らずに止めたもの）
 
 async function open(path, vp, reducedMotion) {
   // reducedMotion: チェックに "reducedMotion": "reduce" を書くと prefers-reduced-motion を再現（R-005-c 追加）
   const key = path + vp + (reducedMotion || '');
   if (pageCache[key]) return pageCache[key];
   const ctx = await browser.newContext({ viewport: VIEWPORTS[vp], ...(reducedMotion ? { reducedMotion } : {}) });
+  // R-043-a 追加: プレビューの STATS_URL に本物の集計 GAS を入れたため、検証から本物のシートへ送らないよう、
+  // script.google.com への POST は送らずに止めて記録し、1件でもあればランナー全体を FAIL にする（チェックは ?stats= の偽の受け口か ?stats=: を使う）。
+  await ctx.route('https://script.google.com/**', r => { if (r.request().method() === 'POST') { leaks.push(path + ' ' + r.request().url().slice(0, 60)); return r.abort(); } return r.continue(); });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
@@ -143,5 +147,6 @@ for (const r of results) {
   if (!r.ok) fail++;
   console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.id.padEnd(10)} [${r.vp}] ${r.desc}${r.ok ? '' : '  ← ' + r.detail}`);
 }
-console.log(`\n${results.length - fail}/${results.length} PASS  （スクショ: _project/evidence/latest/）`);
-process.exit(fail ? 1 : 0);
+if (leaks.length) console.log(`FAIL  本物の集計 GAS（script.google.com）への POST を ${leaks.length} 件止めました（送っていません）: ${leaks.slice(0, 5).join(' | ')}`);
+console.log(`\n${results.length - fail}/${results.length} PASS  （スクショ: _project/evidence/latest/）${leaks.length ? '  ※ 本物の GAS への POST があったので全体は FAIL' : ''}`);
+process.exit(fail || leaks.length ? 1 : 0);
