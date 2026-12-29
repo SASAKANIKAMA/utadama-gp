@@ -1,4 +1,4 @@
-/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-036 / R-039）
+/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-036 / R-039 / R-040）
  *
  * DATA_URL に、Apps Script（_project/gas/hakkutsu.gs）をウェブアプリとして公開した URL を入れる。
  * 空のあいだは「ただいま発掘の準備中です」と表示し、ボタンは押せない。受け取るのは {"items":[{"url","name","x"}]} の3項目だけ（シートには触らない）。
@@ -19,6 +19,7 @@ const YT_ERRORS = [2, 5, 100, 101, 150];
 const CHEER_TEXT = "#歌魂GP2027 で素敵な歌を発掘しました！";     // R-034-a（ユーザー原文「発掘しました！」。R-033-e の文言から変更）
 const TUT_KEY = "utadama-gp.hakkutsu.tutorial";                  // R-033-a: 初回チュートリアルを閉じたら "1"
 const LIKE_KEY = "utadama-gp.hakkutsu.likes";                    // R-039-b: 「これ好き！」を押した作品（"yt:ID" / "nico:ID" の配列）
+const LIKE_PATH = "M12 20.6l-1.3-1.2C5.6 14.8 2.5 12 2.5 8.4 2.5 5.6 4.7 3.4 7.5 3.4c1.6 0 3.2.8 4.5 2 1.3-1.2 2.9-2 4.5-2 2.8 0 5 2.2 5 5 0 3.6-3.1 6.4-8.2 11z";   // R-040-a: 「これ好き！」のハート
 const BAG_KEY = "utadama-gp.hakkutsu.bag";                       // R-039-g A: シャッフルバッグの残り（ページを開き直しても続きから）
 const DEVICE_KEY = "utadama-gp.hakkutsu.device";                 // R-039-f: 端末ID（匿名の乱数。STATS_URL があるときだけ作る）
 // R-033-b〜d：文言はユーザー原文から一字も変えない
@@ -32,7 +33,7 @@ const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const screen = $("screen"), site = $("site"), face = $("face"), seek = $("seek");
-const btnPlay = $("play"), btnDig = $("dig"), btnNext = $("next"), btnLike = $("like");
+const btnPlay = $("play"), btnDig = $("dig"), btnNext = $("next");   // R-040-a: 「これ好き！」（#like）は発掘したときにだけ作る
 const live = $("live"), note = $("note"), debris = $("debris");
 
 /* ---------- 状態 ---------- */
@@ -60,7 +61,6 @@ function showMsg(m1, m2) {
 function setNote(t) { note.textContent = t || ""; }
 function setControls({ play, seekOn, dig, next }) {
   btnPlay.disabled = !play; seek.disabled = !seekOn; btnDig.disabled = !dig; btnNext.disabled = !next;
-  updateLike(!!dig);
 }
 function closed(m2) {
   destroyPlayers();
@@ -228,20 +228,34 @@ function markViewed() {
   sendStat("view", items[st.idx]);
 }
 
-/* ---------- 「これ好き！」（R-039-b）：1端末から1作品1回まで ---------- */
+/* ---------- 「これ好き！」（R-039-b → R-040-a）：1端末から1作品1回まで ----------
+ * ボタンは「発掘！」を押したときにだけ発掘スペースの中に作る（発掘前は DOM に無い。次の曲へで消える）。 */
 function likedSet() {
   try { const a = JSON.parse(localStorage.getItem(LIKE_KEY) || "[]"); return new Set(Array.isArray(a) ? a.filter(k => typeof k === "string") : []); } catch (e) { return new Set(); }
 }
-function updateLike(usable) {
+function makeLike() {
+  const b = document.createElement("button");
+  b.type = "button"; b.id = "like"; b.className = "btn-like";
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
+  svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); path.setAttribute("d", LIKE_PATH);
+  svg.append(path);
+  b.append(svg, mk("span", "like-label"));
+  b.addEventListener("click", like);
+  return b;
+}
+function updateLike() {
+  const b = $("like");
+  if (!b) return;
   const w = st.idx >= 0 ? items[st.idx] : null;
   const done = !!w && likedSet().has(keyOf(w));
-  btnLike.setAttribute("aria-pressed", done ? "true" : "false");
-  btnLike.dataset.state = done ? "done" : "ready";
-  btnLike.querySelector(".like-label").textContent = done ? "好き！済み" : "これ好き！";
-  btnLike.disabled = done || !w || usable === false || (usable == null && btnDig.disabled);
+  b.setAttribute("aria-pressed", done ? "true" : "false");
+  b.dataset.state = done ? "done" : "ready";
+  b.querySelector(".like-label").textContent = done ? "好き！済み" : "これ好き！";
+  b.disabled = done || !w;
 }
 function like() {
-  if (btnLike.disabled || st.idx < 0) return;
+  const b = $("like");
+  if (!b || b.disabled || st.idx < 0 || !(st.dug || st.digging)) return;
   const w = items[st.idx], k = keyOf(w), set = likedSet();
   if (set.has(k)) { updateLike(); return; }
   set.add(k);
@@ -543,7 +557,6 @@ function togglePlay() {
 function select(idx, autoplay) {
   st.idx = idx; st.seq++; st.viewed = false;
   if (st.dug || st.digging) rebury();
-  updateLike();
   setProgress(0, 0);
   const it = items[idx];
   if (it.kind === "yt") {
@@ -624,7 +637,10 @@ function fillFind() {
   } else {
     const sm = document.createElement("small"); sm.textContent = "（X の登録なし）"; fx.append(sm);
   }
-  // 応援コメントのボタンは、発掘したときにだけ DOM に入れる（発掘前は本文も入れない）
+  // 「これ好き！」（R-040-a）と応援コメントのボタンは、発掘したときにだけ DOM に入れる（発掘前は本文も入れない）
+  const fl = $("fLike"); fl.textContent = "";
+  fl.append(makeLike());
+  updateLike();
   const fc = $("fCheer"); fc.textContent = "";
   const ca = document.createElement("a");
   ca.className = "cheer";
@@ -667,7 +683,7 @@ function rebury() {
   site.classList.remove("dug", "digging"); debris.textContent = "";
   void site.offsetWidth;
   site.classList.add("burying");
-  const clear = () => { ["fNo", "fName", "fX", "fCheer"].forEach(id => { $(id).textContent = ""; }); };
+  const clear = () => { ["fNo", "fName", "fX", "fLike", "fCheer"].forEach(id => { $(id).textContent = ""; }); };
   if (reduceMotion.matches) clear();
   setTimeout(() => { if (!st.dug && !st.digging) { site.classList.remove("burying"); clear(); } }, reduceMotion.matches ? 0 : 460);
 }
@@ -675,7 +691,6 @@ function rebury() {
 btnPlay.addEventListener("click", togglePlay);
 btnDig.addEventListener("click", dig);
 btnNext.addEventListener("click", nextSong);
-btnLike.addEventListener("click", like);
 document.addEventListener("keydown", e => {
   if (coach || e.altKey || e.ctrlKey || e.metaKey) return;     // チュートリアル中はページの操作キーを使わない
   const t = e.target;

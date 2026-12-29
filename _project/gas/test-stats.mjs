@@ -1,4 +1,4 @@
-// hakkutsu-stats.gs（発掘ページの集計）のテスト（R-039-f / R-039-g）
+// hakkutsu-stats.gs（発掘ページの集計）のテスト（R-039-f / R-039-g、再生ログ・視聴者サマリーは R-041-a）
 // 使い方: node _project/gas/test-stats.mjs   （どこから実行しても可）
 // SpreadsheetApp・CacheService・LockService・UrlFetchApp・ContentService をまねたものの上で動かす。値はすべて架空。
 import { readFileSync } from 'node:fs';
@@ -33,7 +33,7 @@ function makeEnv({ listItems, listUrl = 'https://script.google.com/macros/s/TEST
   const lockState = { refuse: false };
   function makeSheet(name) {
     const data = [];            // 2次元配列（1行目＝見出し）
-    const meta = { frozen: 0, filter: null, bold: [] };
+    const meta = { frozen: 0, filter: null, bold: [], formats: [], cleared: 0 };
     const sh = {
       name, data, meta,
       getLastRow: () => data.length,
@@ -41,6 +41,7 @@ function makeEnv({ listItems, listUrl = 'https://script.google.com/macros/s/TEST
       setFrozenRows: n => { meta.frozen = n; },
       setColumnWidth: () => sh,
       getFilter: () => meta.filter,
+      clearContents: () => { data.length = 0; meta.cleared++; return sh; },
       getRange: (r, c, nr = 1, nc = 1) => {
         const rng = {
           getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => { const row = data[r - 1 + i]; const v = row ? row[c - 1 + j] : undefined; return v === undefined ? '' : v; })),
@@ -52,6 +53,7 @@ function makeEnv({ listItems, listUrl = 'https://script.google.com/macros/s/TEST
           },
           setValue: v => rng.setValues([[v]]),
           setFontWeight: w => { meta.bold.push([r, c, nr, nc, w]); return rng; },
+          setNumberFormat: f => { meta.formats.push([r, c, nr, nc, f]); return rng; },
           createFilter: () => { meta.filter = { r, c, nr, nc }; return meta.filter; },
         };
         return rng;
@@ -59,10 +61,24 @@ function makeEnv({ listItems, listUrl = 'https://script.google.com/macros/s/TEST
     };
     return sh;
   }
+  const tz = { v: 'America/Los_Angeles' };
   const ss = {
     getSheetByName: n => sheets[n] || null,
     insertSheet: n => (sheets[n] = makeSheet(n)),
+    getSpreadsheetTimeZone: () => tz.v,
+    setSpreadsheetTimeZone: v => { tz.v = v; },
   };
+  // トリガー
+  const triggers = [];
+  const ScriptApp = {
+    getProjectTriggers: () => triggers.map(t => ({ getHandlerFunction: () => t.fn })),
+    newTrigger: fn => {
+      const t = { fn };
+      const b = { timeBased: () => b, everyHours: h => { t.hours = h; return b; }, everyMinutes: m => { t.minutes = m; return b; }, create: () => { triggers.push(t); return t; } };
+      return b;
+    },
+  };
+  const menus = [];
   // キャッシュ（時計に合わせて期限切れ）
   const store = {};
   const cache = {
@@ -74,7 +90,7 @@ function makeEnv({ listItems, listUrl = 'https://script.google.com/macros/s/TEST
   const ctx = {
     Date: FakeDate,
     console: { log: s => logs.push(String(s)), error: s => logs.push('ERR ' + s) },
-    SpreadsheetApp: { getActiveSpreadsheet: () => ss, openById: () => { counts.openOther++; throw new Error('別のシートを開いた'); }, openByUrl: () => { counts.openOther++; throw new Error('別のシートを開いた'); } },
+    SpreadsheetApp: { getUi: () => ({ createMenu: name => { const m = { name, items: [] }; const b = { addItem: (l, f) => { m.items.push([l, f]); return b; }, addToUi: () => { menus.push(m); } }; return b; } }), getActiveSpreadsheet: () => ss, openById: () => { counts.openOther++; throw new Error('別のシートを開いた'); }, openByUrl: () => { counts.openOther++; throw new Error('別のシートを開いた'); } },
     CacheService: { getScriptCache: () => cache },
     LockService: { getScriptLock: () => ({ tryLock: () => { counts.lockTry++; return !lockState.refuse; }, waitLock: () => { counts.lockTry++; }, releaseLock: () => { counts.lockRelease++; } }) },
     UrlFetchApp: { fetch: url => {
@@ -83,6 +99,7 @@ function makeEnv({ listItems, listUrl = 'https://script.google.com/macros/s/TEST
       const body = JSON.stringify({ updated: '2027-01-01T00:00:00.000Z', items: listItems });
       return { getResponseCode: () => 200, getContentText: () => body };
     } },
+    ScriptApp,
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: body => ({ body, setMimeType(m) { this.mime = m; return this; } }) },
   };
   vm.createContext(ctx);
@@ -90,7 +107,7 @@ function makeEnv({ listItems, listUrl = 'https://script.google.com/macros/s/TEST
   vm.runInContext(`HK_LIST_URL = ${JSON.stringify(listUrl)};`, ctx);
   const post = obj => ctx.doPost({ postData: { contents: typeof obj === 'string' ? obj : JSON.stringify(obj) } });
   const row = u => { const sh = sheets['集計']; const r = sh ? sh.data.find(x => x[0] === u) : null; return r ? { name: r[1], views: r[2], likes: r[3], updated: r[4] } : null; };
-  return { ctx, clock, sheets, store, counts, lockState, post, row, logs, cache };
+  return { ctx, clock, sheets, store, counts, lockState, post, row, logs, cache, triggers, tz, menus };
 }
 
 const ITEMS = [
@@ -277,6 +294,187 @@ const ITEMS = [
   E2.ctx.UrlFetchApp.fetch = () => ({ getResponseCode: () => 200, getContentText: () => JSON.stringify({ items: E2more }) });
   o = JSON.parse(E2.ctx.doGet().body);
   ok('doGet: 「集計」にまだ行の無い新しい作品は 0 回として扱い、low に入る', o.low.includes(YT(210)), o.low);
+}
+
+/* ====================== R-041-a 再生ログ・視聴者サマリー ====================== */
+const PLAY = '再生ログ', SUM = '視聴者サマリー';
+const playRows = E => (E.sheets[PLAY] ? E.sheets[PLAY].data.slice(1) : []);
+const noErr = E => !E.logs.some(l => l.startsWith('ERR'));
+
+/* ---------- 再生ログ：10分ルールに関係なく全部 ---------- */
+{
+  const E = makeEnv({ listItems: ITEMS });
+  E.ctx.setupStats();
+  ok('R41 setupStats:「再生ログ」の見出し（日時・動画URL・端末ID）', E.sheets[PLAY] && JSON.stringify(E.sheets[PLAY].data[0]) === JSON.stringify(['日時', '動画URL', '端末ID']), E.sheets[PLAY] && E.sheets[PLAY].data[0]);
+  ok('R41 setupStats:「再生ログ」の見出しを固定・太字', E.sheets[PLAY].meta.frozen === 1 && E.sheets[PLAY].meta.bold.length > 0);
+  ok('R41 setupStats: エラーを出さない（トリガー・タイムゾーン・サマリーとも）', noErr(E), E.logs.filter(l => l.startsWith('ERR')));
+  E.post({ t: 'view', u: YT(1), d: DEV(1) });
+  E.clock.now += 5 * 60 * 1000;
+  E.post({ t: 'view', u: YT(1), d: DEV(1) });
+  E.clock.now += 4 * 60 * 1000;
+  E.post({ t: 'view', u: YT(1), d: DEV(1) });
+  ok('R41 10分以内のくり返し：「集計」の表示回数は 1 のまま（10分ルールはそのまま）', E.row(YT(1)).views === 1, E.row(YT(1)));
+  ok('R41 10分以内のくり返しでも、再生ログには 3 行とも記録される', playRows(E).length === 3, playRows(E).length);
+  ok('R41 再生ログの行は [日時(Date), 動画URL, 端末ID] だけ', playRows(E).length > 0 && playRows(E).every(r => r.length === 3 && r[0] instanceof Date && r[1] === YT(1) && r[2] === DEV(1)), playRows(E));
+  ok('R41 再生ログの日時は受け付けた時刻', !!playRows(E)[2] && playRows(E)[2][0].getTime() === E.clock.now);
+  E.post({ t: 'like', u: YT(2), d: DEV(1) });
+  ok('R41 like は再生ログに書かない（これ好きログだけ）', playRows(E).length === 3 && E.sheets['これ好きログ'].data.length === 2);
+}
+
+/* ---------- 再生ログ：捨てるもの ---------- */
+{
+  const E = makeEnv({ listItems: ITEMS });
+  E.ctx.setupStats();
+  [
+    { t: 'view', u: YT(99), d: DEV(1) },                                    // リストにない
+    { t: 'view', u: 'https://www.youtube.com/watch?v=AAAAAAAAAA1&t=3', d: DEV(1) },
+    { t: 'view', u: YT(1), d: 'short' },
+    { t: 'view', u: YT(1), d: DEV(1), name: 'テスト' },
+    '{"t":"view","u":',
+  ].forEach(b => E.post(b));
+  ok('R41 リストにない URL・形の違う送信は、再生ログに記録しない', playRows(E).length === 0, playRows(E));
+  const E2 = makeEnv({ listItems: ITEMS, listUrl: 'https://script.google.com/macros/s/OTHER/exec' });
+  vm.runInContext(`HK_LIST_URL = 'https://script.google.com/macros/s/TEST/exec';`, E2.ctx);   // リストを読めない
+  E2.post({ t: 'view', u: YT(1), d: DEV(1) });
+  ok('R41 リストを読めないときは、再生ログにも記録しない', playRows(E2).length === 0);
+}
+
+/* ---------- 再生ログ：レート制限・ロック ---------- */
+{
+  const E = makeEnv({ listItems: ITEMS });
+  E.ctx.setupStats();
+  for (let i = 0; i < 35; i++) E.post({ t: 'view', u: YT(1), d: DEV(9) });
+  ok('R41 レート制限：1つの端末から1分に35回 → 再生ログは 30 行だけ', playRows(E).length === 30, playRows(E).length);
+  ok('R41 レート制限：そのとき「集計」の表示回数は 1（10分ルール）', E.row(YT(1)).views === 1);
+  E.post({ t: 'view', u: YT(2), d: DEV(8) });
+  ok('R41 レート制限：ほかの端末は記録される', playRows(E).length === 31);
+  E.clock.now += 61 * 1000;
+  E.post({ t: 'view', u: YT(1), d: DEV(9) });
+  ok('R41 レート制限：次の1分になれば、また記録される', playRows(E).length === 32);
+  const t0 = E.counts.lockTry, r0 = E.counts.lockRelease;
+  E.post({ t: 'view', u: YT(2), d: DEV(7) });
+  ok('R41 再生ログの書き込みもロックの中（1送信につき1回取って返す）', E.counts.lockTry - t0 === 1 && E.counts.lockRelease - r0 === 1 && playRows(E).length === 33);
+  E.lockState.refuse = true;
+  E.post({ t: 'view', u: YT(2), d: DEV(6) });
+  ok('R41 ロックが取れないときは、再生ログにも記録しない', playRows(E).length === 33);
+}
+
+/* ---------- setupStats を2回実行しても壊れない ---------- */
+{
+  const E = makeEnv({ listItems: ITEMS });
+  // 前の版で作ったシート（「集計」「これ好きログ」だけ、データ入り）があるところへ、新しい版の setupStats を実行
+  const old = E.ctx.SpreadsheetApp.getActiveSpreadsheet();
+  const s0 = old.insertSheet('集計'); s0.data.push(['動画URL', '投稿者名', '表示回数', 'これ好き！', '最終更新'], [YT(1), 'テスト歌い手1（架空）', 5, 2, 'x']);
+  const l0 = old.insertSheet('これ好きログ'); l0.data.push(['日時', '動画URL', '端末ID'], [new Date(E.clock.now), YT(1), DEV(1)], [new Date(E.clock.now), YT(1), DEV(2)]);
+  E.ctx.setupStats();
+  ok('R41 前の版のデータ（集計・これ好きログ）を消さない', E.row(YT(1)).views === 5 && E.row(YT(1)).likes === 2 && l0.data.length === 3, E.row(YT(1)));
+  ok('R41 足りない「再生ログ」「視聴者サマリー」だけを足す', !!E.sheets[PLAY] && !!E.sheets[SUM] && E.sheets['集計'] === s0 && E.sheets['これ好きログ'] === l0);
+  E.post({ t: 'view', u: YT(1), d: DEV(3) });
+  E.post({ t: 'view', u: YT(2), d: DEV(3) });
+  const snap = () => JSON.stringify(['集計', 'これ好きログ', PLAY].map(n => E.sheets[n].data));
+  const before = snap();
+  E.ctx.setupStats();
+  E.ctx.setupStats();
+  ok('R41 setupStats を2回実行しても、集計・これ好きログ・再生ログのデータが変わらない', snap() === before);
+  ok('R41 setupStats を2回実行しても、シートが増えない', Object.keys(E.sheets).sort().join(',') === ['これ好きログ', '再生ログ', '視聴者サマリー', '集計'].sort().join(','), Object.keys(E.sheets));
+  ok('R41 setupStats を何回実行しても、トリガーは updateViewerSummary の1つだけ（1時間ごと）', E.triggers.length === 1 && E.triggers[0].fn === 'updateViewerSummary' && E.triggers[0].hours === 1, E.triggers);
+  ok('R41 setupStats でスプレッドシートのタイムゾーンを Asia/Tokyo にする', E.tz.v === 'Asia/Tokyo');
+  ok('R41 setupStats を3回実行してもエラーなし', noErr(E), E.logs.filter(l => l.startsWith('ERR')));
+  const sum = E.sheets[SUM].data;
+  ok('R41 setupStats のあと、視聴者サマリーに最新の数（ユニーク1・再生2）', sum[2][1] === 1 && sum[3][1] === 2, sum.slice(0, 7));
+  ok('R41 視聴者サマリーの「これ好き！」端末数に、前の版のこれ好きログも入る（2）', sum[6][1] === 2, sum[6]);
+}
+
+/* ---------- サマリーの計算（架空データ：端末3台・作品2つ・再生7回） ---------- */
+{
+  const E = makeEnv({ listItems: ITEMS });
+  const A = YT(1), B = YT(2), C = NICO(12345);
+  const at = iso => new Date(iso);
+  // 日本時間 1/1 23:59:59 ＝ UTC 14:59:59、日本時間 1/2 0:00:00 ＝ UTC 15:00:00
+  const plays = [
+    [at('2027-01-01T03:00:00Z'), A, DEV(1)],
+    [at('2027-01-01T03:05:00Z'), A, DEV(1)],      // 10分以内のくり返しも数える
+    [at('2027-01-01T10:00:00Z'), B, DEV(1)],
+    [at('2027-01-01T14:59:59Z'), B, DEV(1)],      // 日本時間ではまだ 1/1
+    [at('2027-01-01T15:00:00Z'), A, DEV(2)],      // 日本時間 1/2 0:00
+    [at('2027-01-02T01:00:00Z'), B, DEV(2)],
+    [at('2027-01-02T02:00:00Z'), A, DEV(3)],
+    ['', '', ''],                                 // 空の行は数えない
+  ];
+  const likes = [[at('2027-01-01T03:00:00Z'), A, DEV(1)], [at('2027-01-01T03:00:00Z'), B, DEV(1)], [at('2027-01-01T04:00:00Z'), A, DEV(4)]];
+  const names = { [A]: '架空A', [B]: '架空B', [C]: '架空C' };
+  const s = E.ctx.buildViewerSummary(plays, likes, names);
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  ok('R41 計算：ユニーク視聴者数 3', s.viewers === 3, s.viewers);
+  ok('R41 計算：総再生数 7', s.plays === 7, s.plays);
+  ok('R41 計算：1視聴者あたりの平均 7/3', near(s.avgPerViewer, 7 / 3), s.avgPerViewer);
+  ok('R41 計算：1視聴者あたりの中央値 2（4・2・1 回）', s.medianPerViewer === 2, s.medianPerViewer);
+  ok('R41 計算：「これ好き！」のユニーク端末数 2', s.likeDevices === 2, s.likeDevices);
+  const w = Object.fromEntries(s.works.map(x => [x.url, x]));
+  ok('R41 計算：作品A 再生4・ユニーク3・リピート率 4/3', w[A].plays === 4 && w[A].viewers === 3 && near(w[A].repeat, 4 / 3), w[A]);
+  ok('R41 計算：作品B 再生3・ユニーク2・リピート率 1.5', w[B].plays === 3 && w[B].viewers === 2 && near(w[B].repeat, 1.5), w[B]);
+  ok('R41 計算：まだ再生されていない作品Cも 0 で入る', w[C] && w[C].plays === 0 && w[C].viewers === 0 && w[C].name === '架空C', w[C]);
+  ok('R41 計算：作品は再生数の多い順', s.works.map(x => x.url).join() === [A, B, C].join());
+  ok('R41 計算：日別は日本時間で区切る（1/1：1人・4回、1/2：2人・3回）', JSON.stringify(s.days) === JSON.stringify([{ day: '2027-01-01', viewers: 1, plays: 4 }, { day: '2027-01-02', viewers: 2, plays: 3 }]), s.days);
+  const s2 = E.ctx.buildViewerSummary([[at('2027-01-01T00:00:00Z'), A, DEV(1)], ...[1, 2].map(() => [at('2027-01-01T00:00:00Z'), A, DEV(2)]), ...[1, 2, 3].map(() => [at('2027-01-01T00:00:00Z'), A, DEV(3)]), ...Array.from({ length: 10 }, () => [at('2027-01-01T00:00:00Z'), B, DEV(4)])], [], {});
+  ok('R41 計算：中央値は偶数のとき真ん中2つの平均（1・2・3・10 回 → 2.5）', s2.medianPerViewer === 2.5 && s2.viewers === 4 && s2.plays === 16, s2);
+  const s0 = E.ctx.buildViewerSummary([], [], {});
+  ok('R41 計算：データが無いときは全部 0（エラーにならない）', s0.viewers === 0 && s0.plays === 0 && s0.avgPerViewer === 0 && s0.medianPerViewer === 0 && s0.works.length === 0 && s0.days.length === 0, s0);
+}
+
+/* ---------- サマリー：送信からシートまで通しで ---------- */
+{
+  const E = makeEnv({ listItems: ITEMS });
+  E.clock.now = Date.UTC(2027, 0, 1, 3, 0, 0);     // 日本時間 1/1 12:00
+  E.ctx.setupStats();
+  const A = YT(1), B = YT(2);
+  const send = (iso, u, d) => { E.clock.now = Date.parse(iso); E.post({ t: 'view', u, d }); };
+  send('2027-01-01T03:00:00Z', A, DEV(1));
+  send('2027-01-01T03:05:00Z', A, DEV(1));
+  send('2027-01-01T10:00:00Z', B, DEV(1));
+  send('2027-01-01T14:59:59Z', B, DEV(1));
+  send('2027-01-01T15:00:00Z', A, DEV(2));
+  send('2027-01-02T01:00:00Z', B, DEV(2));
+  send('2027-01-02T02:00:00Z', A, DEV(3));
+  E.post({ t: 'like', u: A, d: DEV(2) });
+  ok('R41 通し：「集計」の表示回数は10分ルールで A=3・B=3、再生ログは 7 行', E.row(A).views === 3 && E.row(B).views === 3 && playRows(E).length === 7, [E.row(A).views, E.row(B).views, playRows(E).length]);
+  const got = E.ctx.updateViewerSummary();
+  const d = E.sheets[SUM].data;
+  const cell = (r, c) => (d[r - 1] || [])[c - 1];
+  ok('R41 シート：A1:B1 見出し', cell(1, 1) === '項目（すべて近似値）' && cell(1, 2) === '値');
+  ok('R41 シート：最終計算に日時', cell(2, 2) instanceof Date);
+  ok('R41 シート：ユニーク視聴者数 3・総再生数 7', cell(3, 2) === 3 && cell(4, 2) === 7, [cell(3, 2), cell(4, 2)]);
+  ok('R41 シート：平均 7/3・中央値 2', Math.abs(cell(5, 2) - 7 / 3) < 1e-9 && cell(6, 2) === 2, [cell(5, 2), cell(6, 2)]);
+  ok('R41 シート：「これ好き！」端末数 1', cell(7, 2) === 1, cell(7, 2));
+  ok('R41 シート：作品別（D〜H 列）の見出し', JSON.stringify([4, 5, 6, 7, 8].map(c => cell(1, c))) === JSON.stringify(['動画URL', '投稿者名', '再生数', 'ユニーク視聴者数', 'リピート率（再生数÷ユニーク視聴者数）']));
+  ok('R41 シート：作品別 1行目は A（再生4・ユニーク3・名前は「集計」から）', cell(2, 4) === A && cell(2, 5) === 'テスト歌い手1（架空）' && cell(2, 6) === 4 && cell(2, 7) === 3 && Math.abs(cell(2, 8) - 4 / 3) < 1e-9, d[1]);
+  ok('R41 シート：作品別 2行目は B（再生3・ユニーク2・1.5）', cell(3, 4) === B && cell(3, 6) === 3 && cell(3, 7) === 2 && cell(3, 8) === 1.5, d[2]);
+  ok('R41 シート：再生 0 の作品はリピート率を空欄', cell(4, 4) === NICO(12345) && cell(4, 6) === 0 && cell(4, 8) === '', d[3]);
+  ok('R41 シート：日別（J〜L 列、日本時間）', cell(1, 10) === '日付（日本時間）' && cell(2, 10) === '2027-01-01' && cell(2, 11) === 1 && cell(2, 12) === 4 && cell(3, 10) === '2027-01-02' && cell(3, 11) === 2 && cell(3, 12) === 3, [d[0], d[1], d[2]].map(r => r && r.slice(9, 12)));
+  ok('R41 シート：日付の列は文字の書式（日付に化けない）', E.sheets[SUM].meta.formats.some(f => f[1] === 10 && f[4] === '@'));
+  ok('R41 updateViewerSummary は計算結果も返す', got.viewers === 3 && got.plays === 7);
+  // 2回目：データが減っても古い行が残らない（まるごと書き直す）
+  E.sheets[PLAY].data.length = 2;   // 見出し＋1行だけに
+  E.ctx.updateViewerSummary();
+  const d2 = E.sheets[SUM].data;
+  ok('R41 シート：書き直すと古い行が残らない', d2[2][1] === 1 && d2[3][1] === 1 && d2[1][3] === YT(1) && d2[1][5] === 1 && d2[2][5] === 0 && d2[3][5] === 0 && d2[1][9] === '2027-01-01' && !(d2[2] || [])[9], d2.slice(0, 4));
+  // doGet は件数を返さないまま
+  E.cache.remove('st_low_v1');
+  const body = E.ctx.doGet().body;
+  const o = JSON.parse(body);
+  ok('R41 doGet：再生ログ・サマリーがあってもキーは updated と low だけ', Object.keys(o).sort().join(',') === 'low,updated', Object.keys(o));
+  ok('R41 doGet：件数（数字）・端末ID を返さない', o.low.every(u => typeof u === 'string' && /^https:\/\/www\.(youtube\.com|nicovideo\.jp)\//.test(u)) && !/:\s*\d/.test(body.replace(/"updated":"[^"]*"/, '')) && !body.includes('0f0e0d0c'), body);
+  const r = E.post({ t: 'view', u: A, d: DEV(5) });
+  ok('R41 doPost は {"ok":true} だけのまま', r.body === '{"ok":true}');
+}
+
+/* ---------- メニュー・ファイルの中身 ---------- */
+{
+  const E = makeEnv({ listItems: ITEMS });
+  E.ctx.onOpen();
+  ok('R41 onOpen：メニュー「発掘の集計」→「視聴者サマリーを今すぐ更新」', E.menus.length === 1 && E.menus[0].items.some(([l, f]) => l === '視聴者サマリーを今すぐ更新' && f === 'updateViewerSummary'), E.menus);
+  ok('R41 ファイル：再生ログ・視聴者サマリー・updateViewerSummary・時間主導トリガーがある', /var ST_PLAY_SHEET = '再生ログ';/.test(src) && /var ST_SUM_SHEET = '視聴者サマリー';/.test(src) && /function updateViewerSummary\(\)/.test(src) && /timeBased\(\)\.everyHours\(/.test(src));
+  ok('R41 ファイル：日本時間で日付を区切る', /ST_TZ = 'Asia\/Tokyo'/.test(src) && /ST_TZ_OFFSET_MS = 9 \* 3600 \* 1000/.test(src));
 }
 
 console.log(`\n${pass}/${pass + fail} PASS`);
