@@ -1,0 +1,134 @@
+PASS [a hakkutsu] 再生開始 
+PASS [a hakkutsu] view は1回 
+PASS [a hakkutsu] 裏で止まり pending 
+PASS [a hakkutsu] 戻ると自動で再生再開（位置保持） 
+PASS [a hakkutsu] 再開したので続きから再生は出ない 
+PASS [a hakkutsu] 頭に戻っていたら止まった位置へ seekTo してから play 
+PASS [a hakkutsu] PAUSED が先に届いても戻ると再開 
+PASS [a hakkutsu] view は裏→表を3回しても1回のまま 
+PASS [a hakkutsu] 再生ボタンで一時停止 
+PASS [a hakkutsu] 自分で止めたら戻っても再生しない・ボタンも出ない 
+PASS [a hakkutsu] スペースで一時停止 
+PASS [a hakkutsu] スペースで止めたら戻っても再生しない 
+PASS [a hakkutsu] 見えている間にプレイヤーで止めた（1秒以上前）なら再生しない 
+PASS [a hakkutsu] ブロック時 1.5秒前後で「続きから再生」 
+PASS [a hakkutsu] ボタン文言・.ctrl の外 
+PASS [a hakkutsu] 押すと再生しボタンが消える 
+PASS [a hakkutsu] 続きから再生でも view は1回 
+PASS [a hakkutsu] 次の曲へでボタンが消える 
+PASS [a hakkutsu] 次の曲で view が +1（計2） 
+PASS [a hakkutsu] 裏でも流れていた（PC 別タブ）なら何もしない 
+PASS [a hakkutsu] pageerror なし 
+PASS [a hakkutsu-preview-589b51773b57] 再生開始 
+PASS [a hakkutsu-preview-589b51773b57] view は1回 
+PASS [a hakkutsu-preview-589b51773b57] 裏で止まり pending 
+PASS [a hakkutsu-preview-589b51773b57] 戻ると自動で再生再開（位置保持） 
+PASS [a hakkutsu-preview-589b51773b57] 再開したので続きから再生は出ない 
+PASS [a hakkutsu-preview-589b51773b57] 頭に戻っていたら止まった位置へ seekTo してから play 
+PASS [a hakkutsu-preview-589b51773b57] PAUSED が先に届いても戻ると再開 
+PASS [a hakkutsu-preview-589b51773b57] view は裏→表を3回しても1回のまま 
+PASS [a hakkutsu-preview-589b51773b57] 再生ボタンで一時停止 
+PASS [a hakkutsu-preview-589b51773b57] 自分で止めたら戻っても再生しない・ボタンも出ない 
+PASS [a hakkutsu-preview-589b51773b57] スペースで一時停止 
+PASS [a hakkutsu-preview-589b51773b57] スペースで止めたら戻っても再生しない 
+PASS [a hakkutsu-preview-589b51773b57] 見えている間にプレイヤーで止めた（1秒以上前）なら再生しない 
+PASS [a hakkutsu-preview-589b51773b57] ブロック時 1.5秒前後で「続きから再生」 
+PASS [a hakkutsu-preview-589b51773b57] ボタン文言・.ctrl の外 
+PASS [a hakkutsu-preview-589b51773b57] 押すと再生しボタンが消える 
+PASS [a hakkutsu-preview-589b51773b57] 続きから再生でも view は1回 
+PASS [a hakkutsu-preview-589b51773b57] 次の曲へでボタンが消える 
+PASS [a hakkutsu-preview-589b51773b57] 次の曲で view が +1（計2） 
+PASS [a hakkutsu-preview-589b51773b57] 裏でも流れていた（PC 別タブ）なら何もしない 
+PASS [a hakkutsu-preview-589b51773b57] pageerror なし 
+PASS [a 390x844] 続きから再生とプレイヤーの矩形が重ならない・ボタンは下 
+PASS [a 390x844] プレイヤー上の点はすべてプレイヤー（elementFromPoint） 
+PASS [a 390x844] ボタン中心はボタン・他の要素と重ならない 
+PASS [a 390x844] 横スクロールなし・プレイヤー≥200 
+PASS [a 390x844] pageerror なし 
+PASS [a 375x667] 続きから再生とプレイヤーの矩形が重ならない・ボタンは下 
+PASS [a 375x667] プレイヤー上の点はすべてプレイヤー（elementFromPoint） 
+PASS [a 375x667] ボタン中心はボタン・他の要素と重ならない 
+PASS [a 375x667] 横スクロールなし・プレイヤー≥200 
+PASS [a 375x667] pageerror なし 
+PASS [a 1280x800] 続きから再生とプレイヤーの矩形が重ならない・ボタンは下 
+PASS [a 1280x800] プレイヤー上の点はすべてプレイヤー（elementFromPoint） 
+PASS [a 1280x800] ボタン中心はボタン・他の要素と重ならない 
+PASS [a 1280x800] 横スクロールなし・プレイヤー≥200 
+PASS [a 1280x800] pageerror なし 
+PASS [a tutorial] 裏→表で壊れない（チュートリアル継続・ボタン出ない・プレイヤー読み込まない） 
+PASS [b tutorial] チュートリアル中は好きリストを開かない 
+PASS [a tutorial] pageerror なし 
+PASS [a/b 0件] 準備中のまま・好きリストボタン非表示・続きから再生非表示 
+PASS [a/b 0件] pageerror なし（__browserPause の無い hide 失敗は除外） 
+PASS [b hakkutsu] 作品読込後ボタン「好きリスト（0）」 
+PASS [b hakkutsu] 0件で開くと案内 
+PASS [b hakkutsu] 3作品「これ好き！」 
+PASS [b hakkutsu] like 送信は3回 
+PASS [b hakkutsu] ボタン件数（3） 
+PASS [b hakkutsu] 件数3・新しい順 
+PASS [b hakkutsu] 中身（名前・X・元サイト・ここで聴く・日付）が合う 
+PASS [b hakkutsu] 開くと一時停止・modal・閉じるボタンにフォーカス 
+PASS [b hakkutsu] 開いている間は音が流れない（2秒）・続きから再生も出ない 
+PASS [b hakkutsu] 開いている間に裏→表しても再生しない 
+PASS [b hakkutsu] 閉じるボタンで閉じ、再開（位置保持）・フォーカス戻る 
+PASS [b hakkutsu] Esc で閉じ再開・フォーカス戻る 
+PASS [b hakkutsu] 背景で閉じ再開・フォーカス戻る 
+PASS [b hakkutsu] パネル内を押しても閉じない 
+PASS [b hakkutsu] 止めていたら閉じても再生しない 
+PASS [b hakkutsu] 開閉で送信が増えない 
+PASS [b hakkutsu] ここで聴く：その作品が再生・発掘済み・名前表示・好き！済み 
+PASS [b hakkutsu] ここで聴くで view は+1だけ・like は増えない 
+PASS [b hakkutsu] バッグ：残りから外れ「出た」に入る 
+PASS [b hakkutsu] 今の作品の「ここで聴く」で再生再開 
+PASS [b hakkutsu] 同じ作品のここで聴くで送信なし 
+PASS [b hakkutsu] localStorage に名前・X が無い 
+PASS [b hakkutsu] likesAt はキー→数値だけ 
+PASS [b hakkutsu] pageerror なし 
+PASS [b hakkutsu] リストから外れた作品は出ない・件数（2） 
+PASS [b hakkutsu] 名前・X は最新リストから引く 
+PASS [b hakkutsu] 元のリストに戻すと（3） 
+PASS [b hakkutsu] pageerror なし(2) 
+PASS [b hakkutsu-preview-589b51773b57] 作品読込後ボタン「好きリスト（0）」 
+PASS [b hakkutsu-preview-589b51773b57] 0件で開くと案内 
+PASS [b hakkutsu-preview-589b51773b57] 3作品「これ好き！」 
+PASS [b hakkutsu-preview-589b51773b57] like 送信は3回 
+PASS [b hakkutsu-preview-589b51773b57] ボタン件数（3） 
+PASS [b hakkutsu-preview-589b51773b57] 件数3・新しい順 
+PASS [b hakkutsu-preview-589b51773b57] 中身（名前・X・元サイト・ここで聴く・日付）が合う 
+PASS [b hakkutsu-preview-589b51773b57] 開くと一時停止・modal・閉じるボタンにフォーカス 
+PASS [b hakkutsu-preview-589b51773b57] 開いている間は音が流れない（2秒）・続きから再生も出ない 
+PASS [b hakkutsu-preview-589b51773b57] 開いている間に裏→表しても再生しない 
+PASS [b hakkutsu-preview-589b51773b57] 閉じるボタンで閉じ、再開（位置保持）・フォーカス戻る 
+PASS [b hakkutsu-preview-589b51773b57] Esc で閉じ再開・フォーカス戻る 
+PASS [b hakkutsu-preview-589b51773b57] 背景で閉じ再開・フォーカス戻る 
+PASS [b hakkutsu-preview-589b51773b57] パネル内を押しても閉じない 
+PASS [b hakkutsu-preview-589b51773b57] 止めていたら閉じても再生しない 
+PASS [b hakkutsu-preview-589b51773b57] 開閉で送信が増えない 
+PASS [b hakkutsu-preview-589b51773b57] ここで聴く：その作品が再生・発掘済み・名前表示・好き！済み 
+PASS [b hakkutsu-preview-589b51773b57] ここで聴くで view は+1だけ・like は増えない 
+PASS [b hakkutsu-preview-589b51773b57] バッグ：残りから外れ「出た」に入る 
+PASS [b hakkutsu-preview-589b51773b57] 今の作品の「ここで聴く」で再生再開 
+PASS [b hakkutsu-preview-589b51773b57] 同じ作品のここで聴くで送信なし 
+PASS [b hakkutsu-preview-589b51773b57] localStorage に名前・X が無い 
+PASS [b hakkutsu-preview-589b51773b57] likesAt はキー→数値だけ 
+PASS [b hakkutsu-preview-589b51773b57] pageerror なし 
+PASS [b hakkutsu-preview-589b51773b57] リストから外れた作品は出ない・件数（2） 
+PASS [b hakkutsu-preview-589b51773b57] 名前・X は最新リストから引く 
+PASS [b hakkutsu-preview-589b51773b57] 元のリストに戻すと（3） 
+PASS [b hakkutsu-preview-589b51773b57] pageerror なし(2) 
+PASS [b 390x844] 好きリストボタン：横スクロールなし・画面内・タイトル/リードと重ならない・1行・押せる 
+PASS [b 390x844] 最初の画面に告知の見出しが見える（R-040-c） 
+PASS [b 390x844] パネルは画面内・横スクロールなし 
+PASS [b 390x844] pageerror なし 
+PASS [b 375x667] 好きリストボタン：横スクロールなし・画面内・タイトル/リードと重ならない・1行・押せる 
+PASS [b 375x667] 最初の画面に告知の見出しが見える（R-040-c） 
+PASS [b 375x667] パネルは画面内・横スクロールなし 
+PASS [b 375x667] pageerror なし 
+PASS [b 360x740] 好きリストボタン：横スクロールなし・画面内・タイトル/リードと重ならない・1行・押せる 
+PASS [b 360x740] 最初の画面に告知の見出しが見える（R-040-c） 
+PASS [b 360x740] pageerror なし 
+PASS [b 1280x800] 好きリストボタン：横スクロールなし・画面内・タイトル/リードと重ならない・1行・押せる 
+PASS [b 1280x800] パネルは画面内・横スクロールなし 
+PASS [b 1280x800] pageerror なし 
+
+132/132 PASS

@@ -1,4 +1,4 @@
-/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-036 / R-039 / R-040）
+/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-036 / R-039 / R-040 / R-042）
  *
  * DATA_URL に、Apps Script（_project/gas/hakkutsu.gs）をウェブアプリとして公開した URL を入れる。
  * 空のあいだは「ただいま発掘の準備中です」と表示し、ボタンは押せない。受け取るのは {"items":[{"url","name","x"}]} の3項目だけ（シートには触らない）。
@@ -19,6 +19,8 @@ const YT_ERRORS = [2, 5, 100, 101, 150];
 const CHEER_TEXT = "#歌魂GP2027 で素敵な歌を発掘しました！";     // R-034-a（ユーザー原文「発掘しました！」。R-033-e の文言から変更）
 const TUT_KEY = "utadama-gp.hakkutsu.tutorial";                  // R-033-a: 初回チュートリアルを閉じたら "1"
 const LIKE_KEY = "utadama-gp.hakkutsu.likes";                    // R-039-b: 「これ好き！」を押した作品（"yt:ID" / "nico:ID" の配列）
+const LIKE_AT_KEY = "utadama-gp.hakkutsu.likesAt";               // R-042-b: 「これ好き！」を押した日時（{"yt:ID": ミリ秒}。名前・X は保存しない）
+const RESUME_WAIT_MS = 1500;                                     // R-042-a: 戻ってからこの間に再生が始まらなければ「続きから再生」ボタンを出す
 const LIKE_PATH = "M12 20.6l-1.3-1.2C5.6 14.8 2.5 12 2.5 8.4 2.5 5.6 4.7 3.4 7.5 3.4c1.6 0 3.2.8 4.5 2 1.3-1.2 2.9-2 4.5-2 2.8 0 5 2.2 5 5 0 3.6-3.1 6.4-8.2 11z";   // R-040-a: 「これ好き！」のハート
 const BAG_KEY = "utadama-gp.hakkutsu.bag";                       // R-039-g A: シャッフルバッグの残り（ページを開き直しても続きから）
 const DEVICE_KEY = "utadama-gp.hakkutsu.device";                 // R-039-f: 端末ID（匿名の乱数。STATS_URL があるときだけ作る）
@@ -35,11 +37,13 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const screen = $("screen"), site = $("site"), face = $("face"), seek = $("seek");
 const btnPlay = $("play"), btnDig = $("dig"), btnNext = $("next");   // R-040-a: 「これ好き！」（#like）は発掘したときにだけ作る
 const live = $("live"), note = $("note"), debris = $("debris");
+const btnResume = $("resume");                                                          // R-042-a
+const likesOpen = $("likesOpen"), likesN = $("likesN"), likesPanel = $("likesPanel"), likesClose = $("likesClose"), likesList = $("likesList"), likesEmpty = $("likesEmpty");   // R-042-b
 
 /* ---------- 状態 ---------- */
 let items = [];                 // {kind:"yt"|"nico", id, name, x}
 let lastIdx = -1;
-const st = { idx: -1, seq: 0, playing: false, busy: false, dragging: false, dug: false, digging: false, fails: 0, cur: 0, dur: 0, viewed: false };
+const st = { idx: -1, seq: 0, playing: false, busy: false, dragging: false, dug: false, digging: false, fails: 0, cur: 0, dur: 0, viewed: false, intent: false };   // intent: 聴き手が再生中のつもりか（R-042-a）
 let yt = null;                  // { player, ready, want:{id,autoplay} }
 let nico = null;                // { iframe, pid, ok, fallback, ct, at, dur, timer, autoplay }
 let nicoSeq = 0;
@@ -64,6 +68,8 @@ function setControls({ play, seekOn, dig, next }) {
 }
 function closed(m2) {
   destroyPlayers();
+  closeLikes();
+  likesOpen.hidden = true;
   showMsg("ただいま発掘の準備中です", m2 || "公開まで、もうしばらくお待ちください");
   setControls({ play: false, seekOn: false, dig: false, next: false });
 }
@@ -230,8 +236,12 @@ function markViewed() {
 
 /* ---------- 「これ好き！」（R-039-b → R-040-a）：1端末から1作品1回まで ----------
  * ボタンは「発掘！」を押したときにだけ発掘スペースの中に作る（発掘前は DOM に無い。次の曲へで消える）。 */
-function likedSet() {
-  try { const a = JSON.parse(localStorage.getItem(LIKE_KEY) || "[]"); return new Set(Array.isArray(a) ? a.filter(k => typeof k === "string") : []); } catch (e) { return new Set(); }
+function likedArr() {
+  try { const a = JSON.parse(localStorage.getItem(LIKE_KEY) || "[]"); return Array.isArray(a) ? a.filter(k => typeof k === "string") : []; } catch (e) { return []; }
+}
+function likedSet() { return new Set(likedArr()); }
+function likedAt() {
+  try { const o = JSON.parse(localStorage.getItem(LIKE_AT_KEY) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; }
 }
 function makeLike() {
   const b = document.createElement("button");
@@ -259,8 +269,15 @@ function like() {
   const w = items[st.idx], k = keyOf(w), set = likedSet();
   if (set.has(k)) { updateLike(); return; }
   set.add(k);
-  try { localStorage.setItem(LIKE_KEY, JSON.stringify([...set].slice(-5000))); } catch (e) {}
+  const keep = [...set].slice(-5000);
+  try { localStorage.setItem(LIKE_KEY, JSON.stringify(keep)); } catch (e) {}
+  // R-042-b: 押した日時だけを残す（好きリストの並びと表示に使う。前からある記録は日時なし）
+  const at = likedAt(), at2 = {};
+  for (const x of keep) if (Number(at[x]) > 0) at2[x] = Number(at[x]);
+  at2[k] = Date.now();
+  try { localStorage.setItem(LIKE_AT_KEY, JSON.stringify(at2)); } catch (e) {}
   updateLike();
+  updateLikesBtn();
   live.textContent = "「これ好き！」を送りました";
   sendStat("like", w);
 }
@@ -268,6 +285,7 @@ function like() {
 /* ---------- 再生状態の表示 ---------- */
 function setPlaying(v) {
   st.playing = v;
+  if (v) showResume(false);
   btnPlay.dataset.state = v ? "playing" : "paused";
   btnPlay.setAttribute("aria-label", v ? "一時停止" : "再生");
 }
@@ -285,6 +303,7 @@ function destroyPlayers() {
   if (yt) { try { yt.player.destroy(); } catch (e) {} yt = null; }
   if (nico) { clearTimeout(nico.timer); nico.iframe.remove(); nico = null; }
   setPlaying(false); setBusy(false); setProgress(0, 0);
+  showResume(false);
 }
 
 /* ---------- YouTube（IFrame Player API） ---------- */
@@ -344,11 +363,11 @@ async function playYt(id, autoplay) {
       onStateChange: e => {
         if (yt !== me) return;
         const S = YTns.PlayerState;
-        if (e.data === S.PLAYING) { setPlaying(true); setBusy(false); st.fails = 0; hideCaptions(me.player); if (me.loaded === (items[st.idx] || {}).id) markViewed(); }
+        if (e.data === S.PLAYING) { setPlaying(true); setBusy(false); setIntent(true); st.fails = 0; hideCaptions(me.player); if (me.loaded === (items[st.idx] || {}).id) markViewed(); }
         else if (e.data === S.BUFFERING) { setBusy(true); }
-        else if (e.data === S.PAUSED) { setPlaying(false); setBusy(false); }
-        else if (e.data === S.ENDED) { setPlaying(false); setBusy(false); setProgress(st.dur || 1, st.dur || 1); }
-        else if (e.data === S.CUED) { setPlaying(false); setBusy(false); }
+        else if (e.data === S.PAUSED) { setPlaying(false); setBusy(false); pausedOutside(); }
+        else if (e.data === S.ENDED) { setPlaying(false); setBusy(false); setIntent(false, true); setProgress(st.dur || 1, st.dur || 1); }
+        else if (e.data === S.CUED) { setPlaying(false); setBusy(false); pausedOutside(); }
       },
       onError: e => { if (yt === me && YT_ERRORS.includes(Number(e.data))) skipBroken(); },
     },
@@ -441,9 +460,9 @@ window.addEventListener("message", e => {
     case "statusChange": {
       nicoReady();
       const s = Number(data.playerStatus);
-      if (s === 2) { setPlaying(true); setBusy(false); st.fails = 0; markViewed(); }
-      else if (s === 3) { setPlaying(false); setBusy(false); }
-      else if (s === 4) { setPlaying(false); setBusy(false); nico.ct = nico.dur; }
+      if (s === 2) { setPlaying(true); setBusy(false); setIntent(true); st.fails = 0; markViewed(); }
+      else if (s === 3) { setPlaying(false); setBusy(false); pausedOutside(); }
+      else if (s === 4) { setPlaying(false); setBusy(false); setIntent(false, true); nico.ct = nico.dur; }
       break;
     }
   }
@@ -548,14 +567,16 @@ function startTutorial() {
 function togglePlay() {
   if (btnPlay.disabled) return;
   if (yt && yt.ready) {
-    if (st.playing || st.busy) { yt.player.pauseVideo(); setBusy(false); }
-    else yt.player.playVideo();
+    if (st.playing || st.busy) { setIntent(false, true); yt.player.pauseVideo(); setBusy(false); }
+    else { setIntent(true); yt.player.playVideo(); }
   } else if (nico && nico.ok) {
-    if (st.playing) nicoSend("pause"); else { nicoSend("play"); setBusy(true); }
+    if (st.playing) { setIntent(false, true); nicoSend("pause"); } else { setIntent(true); nicoSend("play"); setBusy(true); }
   }
 }
 function select(idx, autoplay) {
   st.idx = idx; st.seq++; st.viewed = false;
+  setIntent(!!autoplay, true);
+  resumeSnap = null; clearTimeout(resumeTimer); showResume(false);
   if (st.dug || st.digging) rebury();
   setProgress(0, 0);
   const it = items[idx];
@@ -692,13 +713,194 @@ btnPlay.addEventListener("click", togglePlay);
 btnDig.addEventListener("click", dig);
 btnNext.addEventListener("click", nextSong);
 document.addEventListener("keydown", e => {
-  if (coach || e.altKey || e.ctrlKey || e.metaKey) return;     // チュートリアル中はページの操作キーを使わない
+  if (coach || likesIsOpen() || e.altKey || e.ctrlKey || e.metaKey) return;     // チュートリアル中・好きリストを開いている間はページの操作キーを使わない
   const t = e.target;
   if (t && t.tagName === "A") return;
   if (e.code === "Space" || e.key === " ") { e.preventDefault(); if (!e.repeat) togglePlay(); }
   else if (e.key === "ArrowRight" && t !== seek) { e.preventDefault(); nextSong(); }
 });
-document.addEventListener("keyup", e => { if (!coach && (e.code === "Space" || e.key === " ") && !(e.target && e.target.tagName === "A")) e.preventDefault(); });
+document.addEventListener("keyup", e => { if (!coach && !likesIsOpen() && (e.code === "Space" || e.key === " ") && !(e.target && e.target.tagName === "A")) e.preventDefault(); });
+
+/* ---------- 外から戻ったら続きから（R-042-a） ----------
+ * スマホでは、X や応援コメントで別のアプリ・タブに移るとページが裏に回り、ブラウザが再生を止める（裏で流し続けることはしない。D-046・D-059）。
+ * 裏に回ったときに「再生中だったか」と位置を覚え、戻ったら止まった所から続きを再生する。自分で一時停止していたときは再生しない。
+ * 端末に自動再生を止められて始まらないときは、プレイヤーのすぐ下（外）に「続きから再生」ボタンを出す。表示回数は増やさない（同じ読み込みのまま）。 */
+let resumeSnap = null, resumeTimer = 0, intentLost = { at: 0, hard: true };
+function setIntent(v, hard) {
+  st.intent = !!v;
+  if (!v) intentLost = { at: performance.now(), hard: !!hard };
+}
+// プレイヤーから「止まった」と来た：ページが見えているときだけ、聴き手が止めたとみなす（裏に回って止まったときは覚えておく）
+function pausedOutside() { if (st.intent && document.visibilityState !== "hidden") setIntent(false, false); }
+function curTime() {
+  if (yt && yt.ready) { try { return Number(yt.player.getCurrentTime()) || 0; } catch (e) { return st.cur || 0; } }
+  if (nico && nico.ok) return nico.ct + (st.playing ? (performance.now() - nico.at) / 1000 : 0);
+  return st.cur || 0;
+}
+function showResume(v) {
+  if (!btnResume || btnResume.hidden === !v) return;
+  btnResume.hidden = !v;
+  if (v) live.textContent = "「続きから再生」を押すと、止まった所から流れます";
+}
+function onHide() {
+  clearTimeout(resumeTimer);
+  if (resumeSnap || coach || st.idx < 0 || !items[st.idx]) return;
+  if (!((yt && yt.ready) || (nico && nico.ok))) return;
+  // ブラウザによっては、裏に回る直前に「止まった」が届く。ボタン以外で止まって1秒以内なら、再生中だったとみなす
+  const justLost = !intentLost.hard && performance.now() - intentLost.at < 1000;
+  if (!(st.intent || st.playing || justLost)) return;
+  resumeSnap = { seq: st.seq, t: curTime() };
+}
+function playFrom(t) {
+  if (yt && yt.ready) {
+    let c = 0; try { c = Number(yt.player.getCurrentTime()) || 0; } catch (e) {}
+    if (t > 0 && c < t - 3) { try { yt.player.seekTo(t, true); } catch (e) {} }   // プレイヤーが頭に戻っていたら、止まった所へ
+    setIntent(true); yt.player.playVideo();
+    return true;
+  }
+  if (nico && nico.ok) {
+    if (t > 0 && curTime() < t - 3) { nicoSend("seek", { time: Math.round(t * 1000) }); nico.ct = t; nico.at = performance.now(); }
+    setIntent(true); nicoSend("play"); setBusy(true);
+    return true;
+  }
+  return false;
+}
+function watchStart(seq) {
+  clearTimeout(resumeTimer);
+  resumeTimer = setTimeout(() => {
+    if (document.visibilityState === "hidden" || st.seq !== seq || st.playing || likesIsOpen()) return;
+    showResume(true);
+  }, RESUME_WAIT_MS);
+}
+function onShow() {
+  if (document.visibilityState === "hidden") return;
+  const r = resumeSnap; resumeSnap = null;
+  if (!r || coach || st.idx < 0 || st.seq !== r.seq || st.playing || likesIsOpen()) return;   // 別の曲になった・すでに流れている（PC の別タブなど）
+  if (!playFrom(r.t)) return;
+  watchStart(r.seq);
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") onHide(); else onShow(); });
+window.addEventListener("pagehide", onHide);
+window.addEventListener("pageshow", onShow);           // bfcache から戻ったときも
+btnResume.addEventListener("click", () => {
+  showResume(false);
+  clearTimeout(resumeTimer);
+  playFrom(0);
+});
+
+/* ---------- 好きリスト（R-042-b）：この端末で「これ好き！」した作品の一覧 ----------
+ * 端末の localStorage（動画の記録と日時）だけから作り、サーバーには何も送らない。名前・X は最新の作品リストから引く。
+ * リストから外れた作品は出さない。<dialog> はプレイヤーの上に重なるので、開いている間は動画を一時停止し、閉じたら続きから再生する（D-046）。 */
+let likesResume = false, likesPlayed = false;
+function likesIsOpen() { return likesPanel.hasAttribute("open"); }
+function likesEntries() {
+  const arr = likedArr(), at = likedAt(), seen = new Set(), out = [];
+  arr.forEach((k, i) => {
+    if (seen.has(k) || !keyIdx.has(k)) return;
+    seen.add(k);
+    const t = Number(at[k]);
+    out.push({ k, i, t: t > 0 ? t : 0, w: items[keyIdx.get(k)] });
+  });
+  return out.sort((a, b) => (b.t - a.t) || (b.i - a.i));     // 新しい順（日時のない前からの記録は、押した順の新しい方から）
+}
+function updateLikesBtn() {
+  const n = items.length ? likesEntries().length : 0;
+  likesN.textContent = "（" + n + "）";
+  likesOpen.dataset.n = String(n);
+}
+function siteLabel(w) { return w.kind === "yt" ? "YouTube" : "ニコニコ動画"; }
+function renderLikes() {
+  const list = likesEntries(), cur = st.idx >= 0 && items[st.idx] ? keyOf(items[st.idx]) : "";
+  likesList.textContent = "";
+  for (const { k, t, w } of list) {
+    const li = mk("li", "likes-item");
+    if (k === cur) li.dataset.current = "1";
+    li.append(mk("p", "li-name", w.name));
+    if (t) {
+      const d = new Date(t);
+      li.append(mk("p", "li-when", (d.getMonth() + 1) + "月" + d.getDate() + "日に「これ好き！」"));
+    }
+    const links = mk("p", "li-links");
+    if (w.x) {
+      const a = mk("a", "li-x", "x.com/" + w.x);
+      a.href = "https://x.com/" + w.x; a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", w.name + " の X（新しいタブで開きます）");
+      links.append(a);
+    } else links.append(mk("small", "", "（X の登録なし）"));
+    const v = mk("a", "li-video", siteLabel(w) + "で開く");
+    v.href = videoUrl(w); v.target = "_blank"; v.rel = "noopener";
+    v.setAttribute("aria-label", w.name + " の動画を" + siteLabel(w) + "で開く（新しいタブで開きます）");
+    links.append(v);
+    li.append(links);
+    const b = mk("button", "li-play");
+    b.type = "button"; b.dataset.key = k;
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); path.setAttribute("d", "M7 4.5v15l13-7.5z");
+    svg.append(path);
+    b.append(svg, document.createTextNode("ここで聴く"));
+    b.setAttribute("aria-label", w.name + " をここで聴く");
+    b.addEventListener("click", () => playHere(k));
+    li.append(b);
+    likesList.append(li);
+  }
+  likesEmpty.hidden = list.length > 0;
+}
+function openLikes() {
+  if (!items.length || coach || likesIsOpen()) return;
+  renderLikes();
+  likesPlayed = false;
+  likesResume = st.playing || st.busy;
+  if (likesResume) {
+    setIntent(false, true);
+    if (yt && yt.ready) yt.player.pauseVideo(); else if (nico && nico.ok) nicoSend("pause");
+    setBusy(false);
+  }
+  showResume(false); clearTimeout(resumeTimer);
+  if (typeof likesPanel.showModal === "function") likesPanel.showModal(); else likesPanel.setAttribute("open", "");
+  likesClose.focus();
+}
+function closeLikes() {
+  if (!likesIsOpen()) return;
+  if (typeof likesPanel.close === "function") likesPanel.close(); else { likesPanel.removeAttribute("open"); onLikesClosed(); }
+}
+function onLikesClosed() {
+  const again = likesResume && !likesPlayed;
+  likesResume = false;
+  if (!likesPlayed) likesOpen.focus({ preventScroll: true });
+  if (again && playFrom(0)) watchStart(st.seq);           // 開く前に流れていたら、続きから
+}
+function playHere(k) {
+  const idx = keyIdx.get(k);
+  if (idx == null) return;
+  likesPlayed = true;
+  closeLikes();
+  if (idx !== st.idx) {
+    // シャッフルバッグ：この周の残りから外し、出たことにする（次の曲へは今までどおり残りから）
+    const j = bag.indexOf(k);
+    if (j >= 0) bag.splice(j, 1);
+    if (!bagDone.includes(k)) bagDone.push(k);
+    bagLast = k; lastIdx = idx;
+    saveBag();
+    setNote("");
+    select(idx, true);
+  } else if (!st.playing && !st.busy) {
+    if (yt && !yt.ready) yt.want.autoplay = true;
+    else if (!playFrom(0) && nico) nico.autoplay = true;
+  }
+  if (!st.dug && !st.digging) dig();                     // もう発掘済みの作品なので、名前と X を出す
+  (btnPlay.disabled ? btnDig : btnPlay).focus({ preventScroll: true });
+}
+likesOpen.addEventListener("click", openLikes);
+likesClose.addEventListener("click", closeLikes);
+likesPanel.addEventListener("close", onLikesClosed);
+likesPanel.addEventListener("click", e => {
+  if (e.target !== likesPanel) return;                  // 外側（背景）を押したら閉じる
+  const r = likesPanel.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeLikes();
+});
+likesPanel.addEventListener("keydown", e => {
+  if (e.key === "Escape" && typeof likesPanel.showModal !== "function") { e.preventDefault(); closeLikes(); }
+});
 
 /* ---------- 開始 ---------- */
 (async () => {
@@ -716,6 +918,7 @@ document.addEventListener("keyup", e => { if (!coach && (e.code === "Space" || e
   items = await loading;
   if (!items.length) { closed(); return; }
   restoreBag();
+  likesOpen.hidden = false; updateLikesBtn();      // R-042-b
   // B の一覧は少しだけ待つ（間に合わなければ A だけで始め、届いたら残りを並べ直す）
   const low = await Promise.race([lowing, new Promise(r => setTimeout(() => r(undefined), 2500))]);
   if (low) applyLow(low); else if (low === undefined) lowing.then(l => { if (l) applyLow(l); });
@@ -730,5 +933,7 @@ window.__hakkutsu = {
   get key() { return st.idx >= 0 && items[st.idx] ? keyOf(items[st.idx]) : ""; },
   get yt() { return yt ? yt.player : null; }, get nico() { return nico ? { ok: nico.ok, fallback: nico.fallback } : null; },
   get tutorial() { return !!coach; },
+  get resume() { return { pending: !!resumeSnap, shown: !btnResume.hidden }; },   // R-042-a
+  get likes() { return likesEntries().map(e => e.k); },                           // R-042-b（並び順のキーだけ）
 };
 })();

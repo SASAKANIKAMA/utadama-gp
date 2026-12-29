@@ -1,4 +1,4 @@
-/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-039 / R-040）。デモ v2（_project/design/hakkutsu-demo/）の見た目を引き継ぐ。
+/* 歌魂GP「発掘」ページ（R-027 / R-028 / R-033 / R-034 / R-039 / R-040 / R-042）。デモ v2（_project/design/hakkutsu-demo/）の見た目を引き継ぐ。
    規約（D-046）: プレイヤー（#player とその祖先）には clip-path / filter / opacity / transform / mask を掛けない。
    プレイヤーの上には何も重ねない。プレイヤーは 200×200px 以上。 */
 :root{
@@ -62,6 +62,17 @@ body{
 .lead{margin:6px 0 0;font-size:clamp(12px,3.3vw,15px);font-weight:700;line-height:1.6;color:#f6d9b0;
   text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9)}
 .lead span{display:inline-block}
+.hd{position:relative}
+/* R-042-b: 好きリストを開くボタン（見出しの右上。タイトル・リードとは重ならない幅にする） */
+.likes-open{position:absolute;right:-6px;top:0;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 10px 0 8px;border-radius:999px;
+  font-weight:700;font-size:12px;line-height:1;white-space:nowrap;color:var(--neon-core);
+  background:rgba(10,4,4,.62);box-shadow:inset 0 0 0 1.5px var(--neon),0 0 12px rgba(255,59,92,.3)}
+.likes-open[hidden]{display:none}
+.likes-open svg{width:15px;height:15px;flex:0 0 auto;fill:#ff3b5c}
+.likes-open:hover{background:rgba(255,59,92,.18)}
+.likes-open[data-n="0"]{box-shadow:inset 0 0 0 1px rgba(248,179,187,.45)}
+.likes-open[data-n="0"] svg{fill:none;stroke:#ff3b5c;stroke-width:2}
+.likes-n{font-family:var(--font-en);font-weight:700}
 
 /* ===== 発掘区画（石板）=====
    石板の質感・欠け・光は ::before（プレイヤーの祖先ではない別の箱）に描く。 */
@@ -89,6 +100,15 @@ body{
 .screen .msg .m1{font-family:var(--font-logo);font-weight:400;font-size:clamp(17px,4.6vw,24px);line-height:1.4;color:var(--neon-core);
   text-shadow:0 0 8px rgba(255,59,92,.8)}
 .screen .msg .m2{font-size:12px;line-height:1.6;color:var(--muted)}
+
+/* ===== 続きから再生（R-042-a）：外から戻っても自動で再生が始まらなかったときだけ、プレイヤーのすぐ下（外）に出す ===== */
+.btn-resume{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,640px);min-height:60px;padding:0 18px;border-radius:14px;
+  font-family:var(--font-logo);font-weight:400;font-size:clamp(18px,5vw,22px);letter-spacing:.06em;color:#1a0505;
+  background:var(--grad-hot);box-shadow:0 4px 0 #7a1a1a,0 0 26px rgba(255,59,92,.7);animation:resume-glow 1.2s ease-in-out infinite alternate}
+.btn-resume[hidden]{display:none}
+.btn-resume svg{width:26px;height:26px;flex:0 0 auto;fill:#1a0505}
+.btn-resume:active{transform:translateY(3px);box-shadow:0 1px 0 #7a1a1a,0 0 18px rgba(255,59,92,.5)}
+@keyframes resume-glow{to{box-shadow:0 4px 0 #7a1a1a,0 0 36px 6px rgba(254,188,92,.75)}}
 
 /* ===== 発掘スペース（プレイヤーの外。土はこの中だけ） ===== */
 /* 発掘した作品の情報（.face）は流れの中に置き、名前が長いときや応援ボタンが入ったときは発掘スペースごと伸ばす（R-033-e） */
@@ -213,6 +233,31 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
 .btn-like:not(:disabled):active{transform:translateY(2px)}
 .btn-like[data-state="done"]{filter:none;cursor:default;color:#1a0505;background:var(--neon);box-shadow:0 0 14px rgba(255,59,92,.55)}
 .btn-like[data-state="done"] svg{fill:#ff3b5c;stroke:#ff3b5c}
+/* ===== 好きリスト（R-042-b）：<dialog> で開く。プレイヤーの上に重なるので、開いている間は動画を一時停止する（app.js。D-046） ===== */
+.likes{width:min(560px,calc(100vw - 24px));max-height:min(78vh,720px);max-height:min(78svh,720px);margin:auto;padding:0;border:1px solid rgba(254,188,92,.55);border-radius:16px;
+  background:#1d0c09;color:var(--text);box-shadow:0 18px 50px rgba(0,0,0,.8),0 0 24px rgba(255,59,92,.35);overflow:auto;overscroll-behavior:contain}
+.likes::backdrop{background:rgba(6,2,3,.8)}
+.likes-hd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 8px 18px;background:#1d0c09;
+  border-bottom:1px solid rgba(254,188,92,.2)}
+.likes-title{margin:0;font-family:var(--font-logo);font-weight:400;font-size:20px;letter-spacing:.06em;color:var(--neon-core);text-shadow:0 0 8px rgba(255,59,92,.8)}
+.likes-close{flex:0 0 auto;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;color:var(--text);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(248,179,187,.4)}
+.likes-close:hover{background:rgba(255,59,92,.18)}
+.likes-lead{margin:10px 18px 4px;font-size:12px;line-height:1.6;color:var(--muted)}
+.likes-empty{margin:14px 18px 20px;font-size:14px;line-height:1.7}
+.likes-empty[hidden],.likes-list:empty{display:none}
+.likes-list{list-style:none;margin:0;padding:6px 12px 14px;display:grid;gap:10px}
+.likes-item{display:grid;gap:6px;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(248,179,187,.22)}
+.likes-item[data-current="1"]{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.li-name{margin:0;font-family:var(--font-logo);font-weight:400;font-size:18px;line-height:1.3;color:var(--neon-core);overflow-wrap:anywhere}
+.li-when{margin:0;font-size:11px;color:var(--muted)}
+.li-links{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-family:var(--font-en);font-weight:600;font-size:13px}
+.li-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(254,188,92,.7);overflow-wrap:anywhere}
+.li-links a:focus-visible,.li-play:focus-visible,.likes-close:focus-visible{outline:3px solid var(--neon-core);outline-offset:2px}
+.li-links small{font-family:var(--font-ja);font-weight:400;font-size:11px;color:var(--muted)}
+.li-play{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:900;font-size:14px;
+  color:#1a0505;background:var(--grad-hot);box-shadow:0 3px 0 #7a1a1a}
+.li-play svg{width:16px;height:16px;fill:#1a0505}
+
 /* ===== 初回チュートリアル（R-033）：操作部のボタンを光らせ、吹き出しで説明する =====
    表示中はプレイヤー（iframe）がまだ無い（app.js が閉じてから読み込む）。 */
 .coach{position:fixed;inset:0;z-index:50}
@@ -280,6 +325,8 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   /* R-040-a: 「発掘！」が細くなって折り返さないよう、横の余白を詰める */
   .btns{gap:8px}
   .btn-dig,.btn-next{padding:0 10px}
+  /* R-042-b: 狭い画面ではリード（2行目）と重ならないよう、好きリストのボタンを少し上に・低く */
+  .likes-open{top:-6px;min-height:38px}
 }
 /* 縦が短いスマホ（R-040-c で 700px → 760px に広げた）：告知の見出しが最初の画面の下に見えるよう、詰める */
 @media (max-width:899px) and (max-height:760px){
@@ -298,7 +345,9 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   .tablet{width:auto;padding:16px 18px}
   .stage{grid-template-columns:auto 280px;align-items:stretch;gap:16px}
   .screen-frame{width:clamp(360px,min(calc((100svh - 410px)*1.7778),calc(100vw - 420px)),680px)}
-  .site{width:280px;min-height:0}
+  .site{width:280px;min-height:0;grid-column:2;grid-row:1}
+  .screen-frame{grid-column:1;grid-row:1}
+  .btn-resume{grid-column:1;grid-row:2;width:100%}
   .find-name{font-size:30px}
   .ctrl{width:min(100%,760px);justify-self:center}
 }
@@ -327,5 +376,6 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   .site .face > *{transition:none !important}
   .coach-spot{animation:none;transition:none}
   .ec-link,.ec-arrow,.btn-like{transition:none}
+  .btn-resume{animation:none}
   @keyframes fade{to{opacity:0}}
 }
