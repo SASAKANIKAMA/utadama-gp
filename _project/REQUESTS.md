@@ -399,3 +399,4 @@
 - 2026-12-29 検証 verify-r042（検証担当・実装非関与、未コミット差分に対して）: R-042-a/b 検証OK。run.mjs 851/851 PASS、自作 Playwright 132/132 PASS。checks.json は削除なし・追加 R42-a1〜a5/b1〜b4・付け替え R28-a6/R33-h1（旧 fn を note に保存、除外は R-042 の3要素に場所・状態条件付き、3ボタンの存在も確認）。diff -r hakkutsu プレビューは DATA_URL の行だけ、本番 DATA_URL・STATS_URL は空。証拠 _project/evidence/verify-r042/
 - 2026-12-29 #57: 「集計用のURLです（/exec URL）好きリストからのリピート再生の場合は、再生数としてカウントしないようにして。それやっちゃうと、一人が気に入って何再生もした音源が他の人に表示されなくなっちゃうため。」
 - 2026-12-29 検証 verify-r043（検証担当・実装非関与、未コミット差分に対して）: R-043-a/b 検証OK。run.mjs 853/853 PASS、自作 Playwright 91/91 PASS、陰性テストで R43-b1・R42-b2・run.mjs の POST 遮断が働くことを確認。本物の GAS へは GET のみ（POST なし）。証拠 _project/evidence/verify-r043/
+- 2026-12-29 #58: 「スプレッドシートですが、視聴者サマリーの集計の仕方どうなっている？」（R-044-a：質問。hakkutsu-stats.gs buildViewerSummary / updateViewerSummary をもとに回答のみ）
