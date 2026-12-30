@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&family=Poppins:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261220a">
+  <link rel="stylesheet" href="assets/style.css?v=20261229a">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
@@ -55,6 +55,7 @@
         <li><a href="#award">AWARD</a></li>
         <li><a href="#live">LIVE</a></li>
         <li><a href="#archive">ARCHIVE</a></li>
+        <li><a class="gnav__dig" href="hakkutsu/"><svg class="gnav__dig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21l8.5-8.5"/><path d="M9.5 4.5c4-2 8.5-1.5 11 1-3.2-.6-6 0-8.2 1.6zM19.5 14.5c2-4 1.5-8.5-1-11 .6 3.2 0 6-1.6 8.2z"/><path d="M11 7l6 6"/></svg>作品発掘</a></li>
         <li><a href="faq.html">FAQ</a></li>
       </ul>
     </nav>
@@ -79,6 +80,7 @@
     <li><a href="#live"><span class="sp-menu__en">LIVE</span><span class="sp-menu__ja">結果発表配信</span></a></li>
     <li><a href="#archive"><span class="sp-menu__en">ARCHIVE</span><span class="sp-menu__ja">過去の大会</span></a></li>
     <li><a href="faq.html"><span class="sp-menu__en">FAQ</span><span class="sp-menu__ja">よくある質問</span></a></li>
+    <li class="sp-menu__dig"><a href="hakkutsu/"><span class="sp-menu__en">DIG</span><span class="sp-menu__ja">作品発掘</span></a></li>
   </ul>
   <a class="btn btn--primary sp-menu__cta" href="entry.html">エントリー要項を見る <span class="btn__arrow" aria-hidden="true">▶</span></a>
   <div class="sp-menu__sns">
@@ -125,6 +127,26 @@
         <a class="btn btn--primary" href="entry.html">エントリー要項 <span class="btn__arrow" aria-hidden="true">▶</span></a>
         <a class="btn btn--ghost" href="#live">配信を見る <span class="btn__arrow" aria-hidden="true">▶</span></a>
       </div>
+      <!-- R-046-b: 作品発掘への CTA（文言「応募作品を発掘する」はユーザー原文。補足は事実だけ） -->
+      <a class="dig-cta" href="hakkutsu/">
+        <span class="dig-cta__icon" aria-hidden="true">
+          <svg class="dig-cta__svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <g class="dig-cta__gem"><path d="M34 31l5-5 5 5-5 9z" fill="#ffe4e8"/><path d="M34 31l5-5 5 5z" fill="#fff"/><path d="M39 26v14l-5-9z" fill="#f8b3bb"/></g>
+              <g class="dig-cta__pick">
+                <path d="M9 40L27 22" stroke="#3b1500" stroke-width="4.4" stroke-linecap="round"/>
+                <path d="M9 40L27 22" stroke="#c98a4a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M15 12c7-5 17-5 23 1-6-1.6-12-.4-16.6 3.4zM36 33c5-7 5-17-1-23 1.6 6 .4 12-3.4 16.6z" fill="#2a0e00"/>
+                <path d="M22.5 16.5l9 9" stroke="#2a0e00" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g class="dig-cta__spark" fill="#fff3c4"><circle cx="31" cy="35" r="1.6"/><circle cx="35.5" cy="39" r="1.1"/><circle cx="28" cy="40" r="1.2"/></g>
+            </svg>
+        </span>
+        <span class="dig-cta__body">
+          <span class="dig-cta__label">応募作品を発掘する</span>
+          <span class="dig-cta__sub">応募作品がランダムに流れる</span>
+        </span>
+        <span class="dig-cta__arrow" aria-hidden="true">▶</span>
+      </a>
     </div>
     <a class="hero__scroll" href="#about" aria-label="下へスクロール">SCROLL</a>
   </section>
@@ -171,6 +193,36 @@
       <div class="btn-row">
         <a class="btn btn--primary" href="entry.html">エントリー要項を見る <span class="btn__arrow" aria-hidden="true">▶</span></a>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== 作品発掘の帯（R-046-b）：作品発掘の紹介。文言は事実だけ（数字・誇張は書かない） ===== -->
+  <section class="dig-band" id="dig" aria-labelledby="dig-title">
+    <div class="container dig-band__inner">
+      <div class="dig-band__text">
+        <p class="dig-band__en" aria-hidden="true">DIG</p>
+        <h2 class="dig-band__title" id="dig-title">作品発掘</h2>
+        <p class="dig-band__copy">応募作品が、ランダムに流れます。<br>「発掘！」を押すと、投稿者名とXリンクが表示されます。</p>
+      </div>
+      <a class="dig-cta dig-cta--band" href="hakkutsu/">
+        <span class="dig-cta__icon" aria-hidden="true">
+          <svg class="dig-cta__svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <g class="dig-cta__gem"><path d="M34 31l5-5 5 5-5 9z" fill="#ffe4e8"/><path d="M34 31l5-5 5 5z" fill="#fff"/><path d="M39 26v14l-5-9z" fill="#f8b3bb"/></g>
+              <g class="dig-cta__pick">
+                <path d="M9 40L27 22" stroke="#3b1500" stroke-width="4.4" stroke-linecap="round"/>
+                <path d="M9 40L27 22" stroke="#c98a4a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M15 12c7-5 17-5 23 1-6-1.6-12-.4-16.6 3.4zM36 33c5-7 5-17-1-23 1.6 6 .4 12-3.4 16.6z" fill="#2a0e00"/>
+                <path d="M22.5 16.5l9 9" stroke="#2a0e00" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g class="dig-cta__spark" fill="#fff3c4"><circle cx="31" cy="35" r="1.6"/><circle cx="35.5" cy="39" r="1.1"/><circle cx="28" cy="40" r="1.2"/></g>
+            </svg>
+        </span>
+        <span class="dig-cta__body">
+          <span class="dig-cta__label">応募作品を発掘する</span>
+          <span class="dig-cta__sub">応募作品がランダムに流れる</span>
+        </span>
+        <span class="dig-cta__arrow" aria-hidden="true">▶</span>
+      </a>
     </div>
   </section>
 
@@ -625,6 +677,7 @@
           <li><a href="index.html">トップ</a></li>
           <li><a href="entry.html">エントリー要項</a></li>
           <li><a href="faq.html">よくある質問</a></li>
+          <li><a href="hakkutsu/">作品発掘</a></li>
           <li><a href="index.html#schedule">スケジュール</a></li>
           <li><a href="index.html#live">結果発表配信</a></li>
           <li><a href="index.html#archive">過去の大会</a></li>

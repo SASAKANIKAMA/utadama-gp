@@ -1,4 +1,6 @@
-// hakkutsu-stats.gs（発掘ページの集計）のテスト（R-039-f / R-039-g、再生ログ・視聴者サマリーは R-041-a）
+// hakkutsu-stats.gs（発掘ページの集計）のテスト（R-039-f / R-039-g、再生ログ・視聴者サマリーは R-041-a、ログから数式で計算する「集計」は R-045-a）
+// R-045-a（D-061）で「集計」はログから数式で計算する形になった。前の版の「送信のたびに集計の数字を足す（view は10分ルール）」を
+// 前提にしたテストは、新しい仕様に合わせて付け替えた（それぞれの所に「R45 付け替え：旧 …」と元の内容を残す）。
 // 使い方: node _project/gas/test-stats.mjs   （どこから実行しても可）
 // SpreadsheetApp・CacheService・LockService・UrlFetchApp・ContentService をまねたものの上で動かす。値はすべて架空。
 import { readFileSync } from 'node:fs';
@@ -33,7 +35,7 @@ function makeEnv({ listItems, listUrl = 'https://script.google.com/macros/s/TEST
   const lockState = { refuse: false };
   function makeSheet(name) {
     const data = [];            // 2次元配列（1行目＝見出し）
-    const meta = { frozen: 0, filter: null, bold: [], formats: [], cleared: 0 };
+    const meta = { frozen: 0, filter: null, bold: [], formats: [], cleared: 0, formulaCalls: [] };
     const sh = {
       name, data, meta,
       getLastRow: () => data.length,
@@ -52,6 +54,14 @@ function makeEnv({ listItems, listUrl = 'https://script.google.com/macros/s/TEST
             return rng;
           },
           setValue: v => rng.setValues([[v]]),
+          // 数式は文字列のまま入れる（node では数式を計算できないので、式の文字列を確かめる）。どこに入れたかを meta.formulaCalls に残す
+          setFormulas: fs => {
+            if (fs.length !== nr || fs.some(v => v.length !== nc)) throw new Error('setFormulas の大きさが合わない');
+            if (fs.some(v => v.some(f => typeof f !== 'string' || !f.startsWith('=')))) throw new Error('数式でないものを setFormulas した');
+            meta.formulaCalls.push([r, c, nr, nc]);
+            return rng.setValues(fs);
+          },
+          setFormula: f => rng.setFormulas([[f]]),
           setFontWeight: w => { meta.bold.push([r, c, nr, nc, w]); return rng; },
           setNumberFormat: f => { meta.formats.push([r, c, nr, nc, f]); return rng; },
           createFilter: () => { meta.filter = { r, c, nr, nc }; return meta.filter; },
@@ -106,8 +116,13 @@ function makeEnv({ listItems, listUrl = 'https://script.google.com/macros/s/TEST
   vm.runInContext(src, ctx, { filename: 'hakkutsu-stats.gs' });
   vm.runInContext(`HK_LIST_URL = ${JSON.stringify(listUrl)};`, ctx);
   const post = obj => ctx.doPost({ postData: { contents: typeof obj === 'string' ? obj : JSON.stringify(obj) } });
-  const row = u => { const sh = sheets['集計']; const r = sh ? sh.data.find(x => x[0] === u) : null; return r ? { name: r[1], views: r[2], likes: r[3], updated: r[4] } : null; };
-  return { ctx, clock, sheets, store, counts, lockState, post, row, logs, cache, triggers, tz, menus };
+  const row = u => { const sh = sheets['集計']; const r = sh ? sh.data.find(x => x[0] === u) : null; return r ? { name: r[1], views: r[2], likes: r[3], updated: r[4], rowNo: sh.data.indexOf(r) + 1 } : null; };
+  // R-045-a：数はログから。表示回数（聴いた人数）＝再生ログのその作品の端末IDの種類の数（GAS の buildListenerCounts）、これ好き！＝これ好きログの行数
+  const logRows = n => (sheets[n] ? sheets[n].data.slice(1) : []);
+  const listeners = u => ctx.buildListenerCounts(logRows('再生ログ'))[u] || 0;
+  const likeCount = u => logRows('これ好きログ').filter(r => r[1] === u).length;
+  const plays = u => logRows('再生ログ').filter(r => u === undefined || r[1] === u).length;
+  return { ctx, clock, sheets, store, counts, lockState, post, row, logs, cache, triggers, tz, menus, listeners, likeCount, plays };
 }
 
 const ITEMS = [
@@ -115,6 +130,15 @@ const ITEMS = [
   { url: YT(2), name: 'テスト歌い手2（架空）', x: '' },
   { url: NICO(12345), name: 'テスト歌い手3（架空）', x: 'https://x.com/test_3' },
 ];
+
+// R-045-a：「集計」の r 行目に入るはずの数式（式の文字列そのもの）
+const F = r => [
+  `=IF($A${r}="","",COUNTUNIQUEIFS('再生ログ'!$C:$C,'再生ログ'!$B:$B,$A${r}))`,
+  `=IF($A${r}="","",COUNTIF('これ好きログ'!$B:$B,$A${r}))`,
+  `=IF($A${r}="","",IF(MAX(MAXIFS('再生ログ'!$A:$A,'再生ログ'!$B:$B,$A${r}),MAXIFS('これ好きログ'!$A:$A,'これ好きログ'!$B:$B,$A${r}))=0,"",MAX(MAXIFS('再生ログ'!$A:$A,'再生ログ'!$B:$B,$A${r}),MAXIFS('これ好きログ'!$A:$A,'これ好きログ'!$B:$B,$A${r}))))`,
+];
+const HEADER45 = ['動画URL', '投稿者名', '表示回数（聴いた人数）', 'これ好き！（件数）', '最終更新（ログの最新）'];
+const hasFormulas = (E, u) => { const r = E.row(u); return !!r && JSON.stringify([r.views, r.likes, r.updated]) === JSON.stringify(F(r.rowNo)); };
 
 /* ---------- ファイルの中身 ---------- */
 {
@@ -129,12 +153,14 @@ const ITEMS = [
   const E = makeEnv({ listItems: ITEMS });
   E.ctx.setupStats();
   const s = E.sheets['集計'], l = E.sheets['これ好きログ'];
-  ok('setupStats:「集計」の見出し', s && JSON.stringify(s.data[0]) === JSON.stringify(['動画URL', '投稿者名', '表示回数', 'これ好き！', '最終更新']), s && s.data[0]);
+  // R45 付け替え：旧「見出しは 動画URL/投稿者名/表示回数/これ好き！/最終更新」
+  ok('setupStats:「集計」の見出し（表示回数（聴いた人数）・これ好き！（件数）・最終更新（ログの最新））', s && JSON.stringify(s.data[0]) === JSON.stringify(HEADER45), s && s.data[0]);
   ok('setupStats:「これ好きログ」の見出し', l && JSON.stringify(l.data[0]) === JSON.stringify(['日時', '動画URL', '端末ID']), l && l.data[0]);
   ok('setupStats: 見出しを固定（両シート）', s.meta.frozen === 1 && l.meta.frozen === 1);
   ok('setupStats: 見出しが太字', s.meta.bold.length > 0 && l.meta.bold.length > 0);
   ok('setupStats: フィルタ（A〜E 列、1000 行以上）', s.meta.filter && s.meta.filter.r === 1 && s.meta.filter.c === 1 && s.meta.filter.nc === 5 && s.meta.filter.nr >= 1000, s.meta.filter);
-  ok('setupStats: リストの作品を 0 件の行として足す', s.data.length === 4 && ITEMS.every(it => { const r = E.row(it.url); return r && r.name === it.name && r.views === 0 && r.likes === 0; }), s.data);
+  // R45 付け替え：旧「リストの作品を 0 件の行として足す（表示回数 0・これ好き！ 0 の数字）」
+  ok('setupStats: リストの作品の行を足す（名前はリストから、C〜E 列は数式）', s.data.length === 4 && ITEMS.every(it => { const r = E.row(it.url); return r && r.name === it.name && hasFormulas(E, it.url); }), s.data);
   E.ctx.setupStats();
   ok('setupStats をもう一度実行しても行が増えない', s.data.length === 4 && l.data.length === 1);
 }
@@ -145,43 +171,49 @@ const ITEMS = [
   E.ctx.setupStats();
   const r1 = E.post({ t: 'like', u: YT(1), d: DEV(1) });
   ok('doPost の返り値は {"ok":true} だけ', r1.body === '{"ok":true}' && r1.mime === 'json', r1.body);
-  ok('like: 1回目は数える', E.row(YT(1)).likes === 1);
+  // R45 付け替え（このブロック）：旧は「集計」の これ好き！ の数字（E.row().likes）で確かめていた。いまはこれ好きログの行数で確かめる
+  ok('like: 1回目はこれ好きログに記録', E.likeCount(YT(1)) === 1);
   E.post({ t: 'like', u: YT(1), d: DEV(1) });
   E.clock.now += 3600 * 1000;
   E.post({ t: 'like', u: YT(1), d: DEV(1) });
-  ok('like: 同じ端末×同じ作品は、2回目以降（1時間後も）数えない', E.row(YT(1)).likes === 1, E.row(YT(1)));
+  ok('like: 同じ端末×同じ作品は、2回目以降（1時間後も）記録しない', E.likeCount(YT(1)) === 1, E.likeCount(YT(1)));
   for (const k of Object.keys(E.store)) delete E.store[k];      // キャッシュが消えても
   E.post({ t: 'like', u: YT(1), d: DEV(1) });
-  ok('like: キャッシュが消えても、これ好きログで重複を見つけて数えない', E.row(YT(1)).likes === 1, E.row(YT(1)));
+  ok('like: キャッシュが消えても、これ好きログで重複を見つけて記録しない', E.likeCount(YT(1)) === 1, E.likeCount(YT(1)));
   E.post({ t: 'like', u: YT(1), d: DEV(2) });
   E.post({ t: 'like', u: YT(2), d: DEV(1) });
-  ok('like: 別の端末、別の作品なら数える', E.row(YT(1)).likes === 2 && E.row(YT(2)).likes === 1);
+  ok('like: 別の端末、別の作品なら記録する', E.likeCount(YT(1)) === 2 && E.likeCount(YT(2)) === 1);
   const log = E.sheets['これ好きログ'].data.slice(1);
   ok('これ好きログ: 3行（日時・動画URL・端末ID）', log.length === 3 && log.every(r => r.length === 3 && r[0] instanceof Date && /^https:/.test(r[1]) && /^[0-9a-f-]+$/.test(r[2])), log);
-  ok('like は表示回数を増やさない', E.row(YT(1)).views === 0);
-  ok('「集計」の最終更新が入る', E.row(YT(1)).updated instanceof Date);
+  ok('like は再生ログに書かない（表示回数（聴いた人数）を増やさない）', E.plays() === 0 && E.listeners(YT(1)) === 0);
+  // R45 付け替え：旧「「集計」の最終更新（E 列）に日時が入る」。いまは E 列は数式のまま（ログの最新日時を数式で出す）
+  ok('「集計」の最終更新は数式のまま（doPost が日時を書き込まない）', hasFormulas(E, YT(1)) && hasFormulas(E, YT(2)), E.row(YT(1)));
 }
 
-/* ---------- view の10分ルール ---------- */
+/* ---------- view：再生ログに全部・人数は端末の種類 ---------- */
+// R45 付け替え（このブロック）：旧「view の10分ルール」＝同じ端末×作品は10分に1回だけ「集計」の表示回数を足す
+//   （5分後・9分59秒後は数えない、別の端末は数える、10分過ぎたらまた数える、ニコニコも数える、行の名前はリストから）。
+//   いまは10分ルールをやめ、再生ログには全部記録し、表示回数＝聴いた人数（1人が何回聴いても1）
 {
   const E = makeEnv({ listItems: ITEMS });
   E.ctx.setupStats();
   E.post({ t: 'view', u: YT(2), d: DEV(1) });
-  ok('view: 1回目は数える', E.row(YT(2)).views === 1);
+  ok('view: 1回目は再生ログに記録・聴いた人数 1', E.plays(YT(2)) === 1 && E.listeners(YT(2)) === 1);
   E.clock.now += 5 * 60 * 1000;
   E.post({ t: 'view', u: YT(2), d: DEV(1) });
-  ok('view: 同じ端末×同じ作品を5分後に送っても数えない', E.row(YT(2)).views === 1);
   E.clock.now += 4 * 60 * 1000 + 59 * 1000;
   E.post({ t: 'view', u: YT(2), d: DEV(1) });
-  ok('view: 9分59秒後も数えない', E.row(YT(2)).views === 1);
+  ok('view: 同じ端末×同じ作品のくり返しも再生ログには全部（3行）、聴いた人数は 1 のまま', E.plays(YT(2)) === 3 && E.listeners(YT(2)) === 1, [E.plays(YT(2)), E.listeners(YT(2))]);
   E.post({ t: 'view', u: YT(2), d: DEV(2) });
-  ok('view: 別の端末なら数える', E.row(YT(2)).views === 2);
+  ok('view: 別の端末なら聴いた人数 2', E.listeners(YT(2)) === 2);
   E.clock.now += 11 * 60 * 1000;
   E.post({ t: 'view', u: YT(2), d: DEV(1) });
-  ok('view: 10分を過ぎたら、また数える', E.row(YT(2)).views === 3);
+  ok('view: 10分を過ぎても同じ端末は 1人のまま（聴いた人数 2・再生ログ 5行）', E.listeners(YT(2)) === 2 && E.plays(YT(2)) === 5, [E.listeners(YT(2)), E.plays(YT(2))]);
   E.post({ t: 'view', u: NICO(12345), d: DEV(1) });
-  ok('view: ニコニコの URL も数える', E.row(NICO(12345)).views === 1);
+  ok('view: ニコニコの URL も記録する', E.listeners(NICO(12345)) === 1);
   ok('「集計」の行の投稿者名はリストから', E.row(NICO(12345)).name === 'テスト歌い手3（架空）');
+  ok('view を何回送っても「集計」の C〜E 列は数式のまま', ITEMS.every(it => hasFormulas(E, it.url)));
+  ok('view は10分ルールのキャッシュを使わない（st_view_ のキーを作らない）', !Object.keys(E.store).some(k => k.startsWith('st_view_')), Object.keys(E.store));
 }
 
 /* ---------- レート制限 ---------- */
@@ -190,8 +222,9 @@ const ITEMS = [
   const E = makeEnv({ listItems: many });
   E.ctx.setupStats();
   for (let i = 0; i < 35; i++) E.post({ t: 'view', u: YT(100 + i), d: DEV(9) });
-  const total = () => E.sheets['集計'].data.slice(1).reduce((a, r) => a + r[2], 0);
-  ok('レート制限: 1つの端末から1分に35回 → 30回だけ数える', total() === 30, total());
+  // R45 付け替え（このブロック）：旧は「集計」の表示回数の合計で数えていた。いまは再生ログの行数で数える
+  const total = () => E.plays();
+  ok('レート制限: 1つの端末から1分に35回 → 30回だけ記録する', total() === 30, total());
   E.post({ t: 'view', u: YT(139), d: DEV(8) });
   ok('レート制限: ほかの端末は影響を受けない', total() === 31);
   E.clock.now += 61 * 1000;
@@ -218,7 +251,7 @@ const ITEMS = [
     'x'.repeat(1000),
   ];
   const outs = bad.map(b => E.post(b).body);
-  ok('リストにない URL・形の違う送信は数えない', JSON.stringify(E.sheets['集計'].data) === before && E.sheets['これ好きログ'].data.length === 1);
+  ok('リストにない URL・形の違う送信は数えない（集計・これ好きログ・再生ログとも変わらない）', JSON.stringify(E.sheets['集計'].data) === before && E.sheets['これ好きログ'].data.length === 1 && E.plays() === 0);
   ok('捨てたときも返り値は {"ok":true} だけ', outs.every(b => b === '{"ok":true}'), outs);
   const r = E.ctx.doPost(undefined);
   ok('e が無くても落ちずに {"ok":true}', r.body === '{"ok":true}');
@@ -234,7 +267,8 @@ const ITEMS = [
   ok('書き込みは LockService で直列にする（送信ごとに取って返す）', E.counts.lockTry - t0 === 2 && E.counts.lockRelease - r0 === 2);
   E.lockState.refuse = true;
   E.post({ t: 'view', u: YT(2), d: DEV(1) });
-  ok('ロックが取れないときは数えない', E.row(YT(2)).views === 0);
+  // R45 付け替え：旧「「集計」の表示回数が 0 のまま」。いまは再生ログに記録しないことで確かめる
+  ok('ロックが取れないときは数えない（再生ログに記録しない）', E.plays(YT(2)) === 0);
 }
 
 /* ---------- リストのキャッシュ（10分） ---------- */
@@ -242,7 +276,9 @@ const ITEMS = [
   const E = makeEnv({ listItems: ITEMS });
   E.post({ t: 'view', u: YT(1), d: DEV(1) });
   E.post({ t: 'view', u: YT(2), d: DEV(1) });
-  ok('setupStats を実行していなくても、最初の送信でシートと行を作る', E.row(YT(1)) && E.row(YT(1)).views === 1);
+  // R45 付け替え：旧「setupStats を実行していなくても、最初の送信で「集計」のシートと行を作る（表示回数 1）」。
+  //   いまは doPost は「集計」に書かないので、再生ログのシートと行を作る（「集計」の行は setupStats／1時間ごとの同期で作る）
+  ok('setupStats を実行していなくても、最初の送信で再生ログのシートと行を作る（「集計」は作らない）', E.plays(YT(1)) === 1 && !E.sheets['集計']);
   const f1 = E.counts.fetch;
   vm.runInContext('stListMemo_ = null;', E.ctx);
   E.post({ t: 'view', u: YT(1), d: DEV(2) });
@@ -261,13 +297,16 @@ const ITEMS = [
   let o = JSON.parse(E.ctx.doGet().body);
   ok('doGet: キーは updated と low だけ', Object.keys(o).sort().join(',') === 'low,updated', Object.keys(o));
   ok('doGet: まだ誰も見ていないときは、全作品（表示回数が最小の作品群）を返す', o.low.length === 20 && new Set(o.low).size === 20);
-  // 表示回数に差をつける：i 番目の作品を i 回
-  E.sheets['集計'].data.slice(1).forEach((r, i) => { r[2] = i; });
+  // R45 付け替え（このブロック）：旧は「集計」の表示回数の数字を書き換えて差をつけていた。いまは low は再生ログの聴いた人数で決まるので、再生ログに行を入れて差をつける
+  const playSh = E.sheets['再生ログ'];
+  const setPlays = per => { playSh.data.length = 1; many.forEach((it, i) => { for (let k = 0; k < per(i); k++) playSh.data.push([new Date(E.clock.now), it.url, DEV(1000 + k)]); }); };
+  // 聴いた人数に差をつける：i 番目の作品を i 人
+  setPlays(i => i);
   E.clock.now += 6 * 60 * 1000;      // 5分のキャッシュを過ぎる
   o = JSON.parse(E.ctx.doGet().body);
-  const views = Object.fromEntries(E.sheets['集計'].data.slice(1).map(r => [r[0], r[2]]));
+  const views = Object.fromEntries(many.map(it => [it.url, E.listeners(it.url)]));
   ok('doGet: 下から3割（20作品 → 6作品）を返す', o.low.length === 6, o.low.length);
-  ok('doGet: 返すのは表示回数が少ない作品だけ（0〜5回）', o.low.every(u => views[u] <= 5), o.low.map(u => views[u]));
+  ok('doGet: 返すのは聴いた人数が少ない作品だけ（0〜5人）', o.low.every(u => views[u] <= 5), o.low.map(u => views[u]));
   ok('doGet: 表示回数が最小の作品を含む', o.low.includes(YT(200)));
   const body = E.ctx.doGet().body;
   ok('doGet: 件数（数字）を返さない（中身は動画URLの文字列と updated だけ）', o.low.every(u => typeof u === 'string' && /^https:\/\/www\.(youtube\.com|nicovideo\.jp)\//.test(u)) && !/"(views|count|n|likes)"/.test(body) && !/:\s*\d/.test(body.replace(/"updated":"[^"]*"/, '')), body);
@@ -277,23 +316,23 @@ const ITEMS = [
   ok('doGet: 並び順はシャッフル（作り直すたびに順番が変わる）', orders.size > 1, orders.size);
   // キャッシュ：5分以内なら同じもの
   E.clock.now += 6 * 60 * 1000;
-  const a = E.ctx.doGet().body; E.sheets['集計'].data[1][2] = 999; E.clock.now += 60 * 1000;
+  const a = E.ctx.doGet().body; for (let k = 0; k < 50; k++) playSh.data.push([new Date(E.clock.now), YT(200), DEV(2000 + k)]); E.clock.now += 60 * 1000;
   ok('doGet: 5分はキャッシュ（同じ内容を返す）', E.ctx.doGet().body === a);
   // 同じ回数が多いときも最小の群は全部入る
-  E.sheets['集計'].data.slice(1).forEach((r, i) => { r[2] = i < 10 ? 1 : 3; });
+  setPlays(i => (i < 10 ? 1 : 3));
   E.clock.now += 6 * 60 * 1000;
   o = JSON.parse(E.ctx.doGet().body);
   ok('doGet: 最小の回数の作品が3割より多いときは、その全部を返す', o.low.length === 10 && o.low.every(u => Number(u.slice(-3)) < 210), o.low.length);
-  // 「集計」に行の無い作品（新しく増えた作品）は 0 回あつかい
+  // 再生ログに無い作品（新しく増えた作品）は 0 人あつかい（R45 付け替え：旧は「集計」に行の無い作品を 0 回あつかい）
   const E2 = makeEnv({ listItems: many.slice(0, 10) });
   E2.ctx.setupStats();
-  E2.sheets['集計'].data.slice(1).forEach(r => { r[2] = 5; });
+  many.slice(0, 10).forEach(it => { for (let k = 0; k < 5; k++) E2.sheets['再生ログ'].data.push([new Date(E2.clock.now), it.url, DEV(3000 + k)]); });
   vm.runInContext(`stListMemo_ = null;`, E2.ctx);
   E2.cache.remove('st_list_v1');
   const E2more = many.slice(0, 11);
   E2.ctx.UrlFetchApp.fetch = () => ({ getResponseCode: () => 200, getContentText: () => JSON.stringify({ items: E2more }) });
   o = JSON.parse(E2.ctx.doGet().body);
-  ok('doGet: 「集計」にまだ行の無い新しい作品は 0 回として扱い、low に入る', o.low.includes(YT(210)), o.low);
+  ok('doGet: 「集計」にまだ行の無い・再生ログに無い新しい作品は 0 人として扱い、low に入る', o.low.includes(YT(210)) && !E2.sheets['集計'].data.some(r => r[0] === YT(210)), o.low);
 }
 
 /* ====================== R-041-a 再生ログ・視聴者サマリー ====================== */
@@ -313,7 +352,8 @@ const noErr = E => !E.logs.some(l => l.startsWith('ERR'));
   E.post({ t: 'view', u: YT(1), d: DEV(1) });
   E.clock.now += 4 * 60 * 1000;
   E.post({ t: 'view', u: YT(1), d: DEV(1) });
-  ok('R41 10分以内のくり返し：「集計」の表示回数は 1 のまま（10分ルールはそのまま）', E.row(YT(1)).views === 1, E.row(YT(1)));
+  // R45 付け替え：旧「10分以内のくり返し：「集計」の表示回数は 1 のまま（10分ルールはそのまま）」。いまは聴いた人数が 1（10分ルールはやめた）
+  ok('R41 10分以内のくり返し：表示回数（聴いた人数）は 1（R45 で10分ルールはやめた）', E.listeners(YT(1)) === 1 && hasFormulas(E, YT(1)), E.row(YT(1)));
   ok('R41 10分以内のくり返しでも、再生ログには 3 行とも記録される', playRows(E).length === 3, playRows(E).length);
   ok('R41 再生ログの行は [日時(Date), 動画URL, 端末ID] だけ', playRows(E).length > 0 && playRows(E).every(r => r.length === 3 && r[0] instanceof Date && r[1] === YT(1) && r[2] === DEV(1)), playRows(E));
   ok('R41 再生ログの日時は受け付けた時刻', !!playRows(E)[2] && playRows(E)[2][0].getTime() === E.clock.now);
@@ -345,7 +385,8 @@ const noErr = E => !E.logs.some(l => l.startsWith('ERR'));
   E.ctx.setupStats();
   for (let i = 0; i < 35; i++) E.post({ t: 'view', u: YT(1), d: DEV(9) });
   ok('R41 レート制限：1つの端末から1分に35回 → 再生ログは 30 行だけ', playRows(E).length === 30, playRows(E).length);
-  ok('R41 レート制限：そのとき「集計」の表示回数は 1（10分ルール）', E.row(YT(1)).views === 1);
+  // R45 付け替え：旧「そのとき「集計」の表示回数は 1（10分ルール）」
+  ok('R41 レート制限：そのとき表示回数（聴いた人数）は 1', E.listeners(YT(1)) === 1);
   E.post({ t: 'view', u: YT(2), d: DEV(8) });
   ok('R41 レート制限：ほかの端末は記録される', playRows(E).length === 31);
   E.clock.now += 61 * 1000;
@@ -367,7 +408,9 @@ const noErr = E => !E.logs.some(l => l.startsWith('ERR'));
   const s0 = old.insertSheet('集計'); s0.data.push(['動画URL', '投稿者名', '表示回数', 'これ好き！', '最終更新'], [YT(1), 'テスト歌い手1（架空）', 5, 2, 'x']);
   const l0 = old.insertSheet('これ好きログ'); l0.data.push(['日時', '動画URL', '端末ID'], [new Date(E.clock.now), YT(1), DEV(1)], [new Date(E.clock.now), YT(1), DEV(2)]);
   E.ctx.setupStats();
-  ok('R41 前の版のデータ（集計・これ好きログ）を消さない', E.row(YT(1)).views === 5 && E.row(YT(1)).likes === 2 && l0.data.length === 3, E.row(YT(1)));
+  // R45 付け替え：旧「前の版のデータ（集計の表示回数 5・これ好き！ 2、これ好きログ）を消さない」。
+  //   いまは「集計」の固定の数字は数式に置き換わる（ログが元のデータ）。動画URL・投稿者名とこれ好きログは消さない
+  ok('R41 前の版のデータ（集計の動画URL・投稿者名、これ好きログ）を消さない', E.row(YT(1)).name === 'テスト歌い手1（架空）' && l0.data.length === 3 && E.likeCount(YT(1)) === 2, E.row(YT(1)));
   ok('R41 足りない「再生ログ」「視聴者サマリー」だけを足す', !!E.sheets[PLAY] && !!E.sheets[SUM] && E.sheets['集計'] === s0 && E.sheets['これ好きログ'] === l0);
   E.post({ t: 'view', u: YT(1), d: DEV(3) });
   E.post({ t: 'view', u: YT(2), d: DEV(3) });
@@ -437,7 +480,8 @@ const noErr = E => !E.logs.some(l => l.startsWith('ERR'));
   send('2027-01-02T01:00:00Z', B, DEV(2));
   send('2027-01-02T02:00:00Z', A, DEV(3));
   E.post({ t: 'like', u: A, d: DEV(2) });
-  ok('R41 通し：「集計」の表示回数は10分ルールで A=3・B=3、再生ログは 7 行', E.row(A).views === 3 && E.row(B).views === 3 && playRows(E).length === 7, [E.row(A).views, E.row(B).views, playRows(E).length]);
+  // R45 付け替え：旧「「集計」の表示回数は10分ルールで A=3・B=3、再生ログは 7 行」。いまは聴いた人数で A=3（DEV1・2・3）・B=2（DEV1・2）
+  ok('R41 通し：表示回数（聴いた人数）は A=3・B=2、再生ログは 7 行', E.listeners(A) === 3 && E.listeners(B) === 2 && playRows(E).length === 7, [E.listeners(A), E.listeners(B), playRows(E).length]);
   const got = E.ctx.updateViewerSummary();
   const d = E.sheets[SUM].data;
   const cell = (r, c) => (d[r - 1] || [])[c - 1];
@@ -475,6 +519,149 @@ const noErr = E => !E.logs.some(l => l.startsWith('ERR'));
   ok('R41 onOpen：メニュー「発掘の集計」→「視聴者サマリーを今すぐ更新」', E.menus.length === 1 && E.menus[0].items.some(([l, f]) => l === '視聴者サマリーを今すぐ更新' && f === 'updateViewerSummary'), E.menus);
   ok('R41 ファイル：再生ログ・視聴者サマリー・updateViewerSummary・時間主導トリガーがある', /var ST_PLAY_SHEET = '再生ログ';/.test(src) && /var ST_SUM_SHEET = '視聴者サマリー';/.test(src) && /function updateViewerSummary\(\)/.test(src) && /timeBased\(\)\.everyHours\(/.test(src));
   ok('R41 ファイル：日本時間で日付を区切る', /ST_TZ = 'Asia\/Tokyo'/.test(src) && /ST_TZ_OFFSET_MS = 9 \* 3600 \* 1000/.test(src));
+}
+
+/* ====================== R-045-a 「集計」はログから数式で計算する（D-061） ====================== */
+/* ---------- doPost は「集計」に数字を書かない ---------- */
+{
+  const E = makeEnv({ listItems: ITEMS });
+  E.ctx.setupStats();
+  const sh = E.sheets['集計'];
+  const before = JSON.stringify(sh.data), fc = sh.meta.formulaCalls.length;
+  for (let i = 0; i < 5; i++) E.post({ t: 'view', u: YT(1), d: DEV(1) });
+  E.post({ t: 'view', u: YT(2), d: DEV(2) });
+  E.post({ t: 'view', u: NICO(12345), d: DEV(3) });
+  E.post({ t: 'like', u: YT(1), d: DEV(1) });
+  E.post({ t: 'like', u: YT(1), d: DEV(1) });
+  E.post({ t: 'like', u: YT(2), d: DEV(2) });
+  ok('R45 doPost は「集計」を書き換えない（view 7回・like 3回のあとも中身がまったく同じ）', JSON.stringify(sh.data) === before && sh.meta.formulaCalls.length === fc, sh.data);
+  ok('R45 doPost は「集計」に数字を書かない（C〜E 列はすべて数式の文字列）', sh.data.slice(1).every(r => [r[2], r[3], r[4]].every(v => typeof v === 'string' && v.startsWith('='))), sh.data);
+  ok('R45 doPost はログに追記するだけ（再生ログ 7行・これ好きログ 2行、like の重複は記録しない）', E.plays() === 7 && E.sheets['これ好きログ'].data.length === 3, [E.plays(), E.sheets['これ好きログ'].data.length]);
+  ok('R45 ログから見た数：聴いた人数 YT1=1・YT2=1・ニコ=1、これ好き！ YT1=1・YT2=1', E.listeners(YT(1)) === 1 && E.listeners(YT(2)) === 1 && E.listeners(NICO(12345)) === 1 && E.likeCount(YT(1)) === 1 && E.likeCount(YT(2)) === 1);
+  // 「集計」のシートが無くても doPost はログだけに書く（「集計」を作らない）
+  const E2 = makeEnv({ listItems: ITEMS });
+  E2.post({ t: 'view', u: YT(1), d: DEV(1) });
+  E2.post({ t: 'like', u: YT(1), d: DEV(1) });
+  ok('R45 setupStats 前でも、doPost は「集計」を作らずログだけに書く', !E2.sheets['集計'] && E2.plays() === 1 && E2.likeCount(YT(1)) === 1, Object.keys(E2.sheets));
+}
+
+/* ---------- setupStats が数式を入れる（式の文字列） ---------- */
+{
+  const E = makeEnv({ listItems: ITEMS });
+  E.ctx.setupStats();
+  const sh = E.sheets['集計'];
+  ok('R45 setupStats: 見出しは「表示回数（聴いた人数）」「これ好き！（件数）」「最終更新（ログの最新）」', JSON.stringify(sh.data[0]) === JSON.stringify(HEADER45), sh.data[0]);
+  ok('R45 setupStats: 各行の C 列＝ =IF($A{r}="","",COUNTUNIQUEIFS(\'再生ログ\'!$C:$C,\'再生ログ\'!$B:$B,$A{r}))', sh.data.slice(1).every((r, i) => r[2] === F(i + 2)[0]), sh.data.map(r => r[2]));
+  ok('R45 setupStats: 各行の D 列＝ =IF($A{r}="","",COUNTIF(\'これ好きログ\'!$B:$B,$A{r}))', sh.data.slice(1).every((r, i) => r[3] === F(i + 2)[1]), sh.data.map(r => r[3]));
+  ok('R45 setupStats: 各行の E 列＝ 再生ログ・これ好きログの MAXIFS の大きい方、0 なら空', sh.data.slice(1).every((r, i) => r[4] === F(i + 2)[2]), sh.data.map(r => r[4]));
+  ok('R45 数式はその行の動画URL（$A＋自分の行番号）だけを見る（並べ替えても行と一緒に動く）', sh.data.slice(1).every((r, i) => [r[2], r[3], r[4]].every(f => (f.match(/\$A(\d+)/g) || []).every(m => m === '$A' + (i + 2)))));
+  ok('R45 数式の関数名は英語（COUNTUNIQUEIFS・COUNTIF・MAXIFS・MAX・IF）で、ロケールに左右されない', sh.data.slice(1).every(r => [r[2], r[3], r[4]].every(f => (f.match(/[A-Z]+(?=\()/g) || []).every(fn => ['IF', 'COUNTUNIQUEIFS', 'COUNTIF', 'MAXIFS', 'MAX'].includes(fn)))));
+  ok('R45 setupStats: 最終更新（E 列）は日時の書式', sh.meta.formats.some(f => f[1] === 5 && f[3] === 1 && /yyyy\/MM\/dd HH:mm/.test(f[4])), sh.meta.formats);
+  ok('R45 setupStats: フィルタはそのまま（A〜E 列）', sh.meta.filter && sh.meta.filter.nc === 5);
+  const snap = JSON.stringify(sh.data);
+  E.post({ t: 'view', u: YT(1), d: DEV(1) });
+  E.post({ t: 'like', u: YT(2), d: DEV(1) });
+  const logSnap = JSON.stringify([E.sheets['再生ログ'].data, E.sheets['これ好きログ'].data]);
+  E.ctx.setupStats();
+  E.ctx.setupStats();
+  ok('R45 setupStats を2回実行しても「集計」は同じ（同じ数式を入れ直すだけ）・行も増えない', JSON.stringify(sh.data) === snap, sh.data);
+  ok('R45 setupStats を2回実行しても、ログのデータは変わらない', JSON.stringify([E.sheets['再生ログ'].data, E.sheets['これ好きログ'].data]) === logSnap);
+  ok('R45 setupStats 2回でエラーなし', noErr(E), E.logs.filter(l => l.startsWith('ERR')));
+}
+
+/* ---------- 前の版の固定の数字が数式に置き換わる ---------- */
+{
+  const E = makeEnv({ listItems: ITEMS });
+  const ss = E.ctx.SpreadsheetApp.getActiveSpreadsheet();
+  const s0 = ss.insertSheet('集計');
+  s0.data.push(['動画URL', '投稿者名', '表示回数', 'これ好き！', '最終更新'],
+    [YT(1), 'テスト歌い手1（架空）', 1, 0, new Date(E.clock.now)],
+    [YT(2), 'テスト歌い手2（架空）', 1, 0, new Date(E.clock.now)],
+    [NICO(12345), 'テスト歌い手3（架空）', 7, 3, new Date(E.clock.now)],
+    [YT(77), '前の版だけにある作品（架空）', 1, 0, new Date(E.clock.now)]);
+  const p0 = ss.insertSheet('再生ログ'); p0.data.push(['日時', '動画URL', '端末ID'], [new Date(E.clock.now), YT(1), DEV(1)]);
+  const l0 = ss.insertSheet('これ好きログ'); l0.data.push(['日時', '動画URL', '端末ID']);
+  const logBefore = JSON.stringify([p0.data, l0.data]);
+  E.ctx.setupStats();
+  const sh = E.sheets['集計'];
+  ok('R45 前の版の「集計」：固定の数字（1・0・7・3 と日時）は、すべて数式に置き換わる', sh === s0 && sh.data.slice(1).every((r, i) => JSON.stringify([r[2], r[3], r[4]]) === JSON.stringify(F(i + 2))), sh.data);
+  ok('R45 前の版の「集計」：動画URL・投稿者名は残り、行は増えない（リストにある3作品＋前の版だけの1行）', sh.data.length === 5 && sh.data[4][0] === YT(77) && sh.data[4][1] === '前の版だけにある作品（架空）' && sh.data[1][1] === 'テスト歌い手1（架空）', sh.data.map(r => r.slice(0, 2)));
+  ok('R45 前の版の「集計」：見出しも新しいものに', JSON.stringify(sh.data[0]) === JSON.stringify(HEADER45), sh.data[0]);
+  ok('R45 前の版のログ（再生ログ・これ好きログ）は変わらない', JSON.stringify([p0.data, l0.data]) === logBefore);
+  ok('R45 置き換えたあとの数はログから：YT1 は聴いた人数 1、これ好きログが空なのでこれ好き！ 0', E.listeners(YT(1)) === 1 && E.likeCount(NICO(12345)) === 0);
+}
+
+/* ---------- 新しい作品の行にも数式が入る ---------- */
+{
+  const items = ITEMS.slice(0, 2);
+  const E = makeEnv({ listItems: items });
+  E.ctx.setupStats();
+  items.push({ url: YT(3), name: '新しい応募（架空）', x: '' });
+  const n = E.ctx.syncStatsList();
+  const r = E.row(YT(3));
+  ok('R45 syncStatsList：新しい作品の行を足し、その行にも数式（自分の行番号）が入る', n === 1 && r && r.rowNo === 4 && r.name === '新しい応募（架空）' && hasFormulas(E, YT(3)), [n, r]);
+  items.push({ url: YT(4), name: 'もう1つの応募（架空）', x: '' });
+  E.ctx.updateViewerSummary();
+  ok('R45 1時間ごとの updateViewerSummary でも新しい作品の行を足す（数式つき）', hasFormulas(E, YT(4)) && E.row(YT(4)).rowNo === 5, E.row(YT(4)));
+  E.ctx.updateViewerSummary();
+  ok('R45 同期を何回しても行は増えない・既存の行の数式はそのまま', E.sheets['集計'].data.length === 5 && [YT(1), YT(2), YT(3), YT(4)].every(u => hasFormulas(E, u)));
+  ok('R45 同期でエラーなし', noErr(E), E.logs.filter(l => l.startsWith('ERR')));
+}
+
+/* ---------- low は「聴いた人数」で決まる ---------- */
+{
+  const X = YT(501), Y = YT(502);
+  const E0 = makeEnv({ listItems: [] });
+  const t = new Date(Date.UTC(2027, 0, 1));
+  const rows = [
+    ...Array.from({ length: 5 }, () => [t, X, DEV(1)]),        // 1人が5回
+    [t, Y, DEV(2)], [t, Y, DEV(3)],                             // 2人が1回ずつ
+    ['', '', ''], [t, '', DEV(4)], [t, Y, ''],                  // 空・壊れた行は数えない
+  ];
+  const c = E0.ctx.buildListenerCounts(rows);
+  ok('R45 buildListenerCounts：1人が5回聴いた作品は 1、2人が1回ずつの作品は 2（空・壊れた行は数えない）', c[X] === 1 && c[Y] === 2 && Object.keys(c).length === 2, c);
+  const lows = new Set();
+  for (let i = 0; i < 30; i++) lows.add(E0.ctx.buildLowList({ [X]: 'x', [Y]: 'y' }, c).join(','));
+  ok('R45 low：1人×5回の作品のほうが「少ない」側（2作品なら low は X だけ、何回作り直しても）', lows.size === 1 && lows.has(X), [...lows]);
+  // 送信から doGet まで通しで
+  const E = makeEnv({ listItems: [{ url: X, name: 'X（架空）', x: '' }, { url: Y, name: 'Y（架空）', x: '' }] });
+  E.ctx.setupStats();
+  for (let i = 0; i < 5; i++) { E.post({ t: 'view', u: X, d: DEV(1) }); E.clock.now += 60 * 1000; }
+  E.post({ t: 'view', u: Y, d: DEV(2) });
+  E.post({ t: 'view', u: Y, d: DEV(3) });
+  E.cache.remove('st_low_v1');
+  let o = JSON.parse(E.ctx.doGet().body);
+  ok('R45 doGet：再生ログが X=5回（1人）・Y=2回（2人）なら low は [X]（再生回数ではなく人数）', JSON.stringify(o.low) === JSON.stringify([X]), o.low);
+  // ログの行を消すと low も変わる（5分のキャッシュのあと）
+  E.sheets['再生ログ'].data.splice(1);
+  E.post({ t: 'view', u: X, d: DEV(1) });
+  E.post({ t: 'view', u: X, d: DEV(5) });
+  E.clock.now += 6 * 60 * 1000;
+  o = JSON.parse(E.ctx.doGet().body);
+  ok('R45 再生ログの行を消すと、low もログに合わせて変わる（X=2人・Y=0人 → low は [Y]）', JSON.stringify(o.low) === JSON.stringify([Y]), o.low);
+  ok('R45 doGet は「集計」の数式の値を読まない（集計の C 列を数字に書き換えても low は再生ログのまま）', (() => { E.sheets['集計'].data.slice(1).forEach(r => { r[2] = r[0] === Y ? 999 : 0; }); E.clock.now += 6 * 60 * 1000; return JSON.parse(E.ctx.doGet().body).low.join() === Y; })());
+}
+
+/* ---------- doGet は件数を返さない ---------- */
+{
+  const many = Array.from({ length: 12 }, (_, i) => ({ url: YT(600 + i), name: 'テスト' + i, x: '' }));
+  const E = makeEnv({ listItems: many });
+  E.ctx.setupStats();
+  many.forEach((it, i) => { for (let k = 0; k <= i; k++) E.post({ t: 'view', u: it.url, d: DEV(700 + k) }); E.clock.now += 61 * 1000; });
+  E.post({ t: 'like', u: many[0].url, d: DEV(700) });
+  E.clock.now += 6 * 60 * 1000;
+  const body = E.ctx.doGet().body;
+  const o = JSON.parse(body);
+  ok('R45 doGet：キーは updated と low だけ', Object.keys(o).sort().join(',') === 'low,updated', Object.keys(o));
+  ok('R45 doGet：low は動画URLの文字列だけ（件数・人数・端末ID を返さない）', Array.isArray(o.low) && o.low.length > 0 && o.low.every(u => typeof u === 'string' && many.some(it => it.url === u)) && !/:\s*\d/.test(body.replace(/"updated":"[^"]*"/, '')) && !body.includes('0f0e0d0c') && !/"(views|count|listeners|likes|n)"/.test(body), body);
+  ok('R45 doGet：聴いた人数の少ない作品（12作品が1〜12人 → 下から3割＝4作品：1〜4人）', o.low.length === 4 && o.low.every(u => Number(u.slice(-3)) <= 603), o.low);
+}
+
+/* ---------- ファイルの中身 ---------- */
+{
+  ok('R45 ファイル：10分ルール（ST_VIEW_WINDOW_SECONDS・st_view_）がない', !/ST_VIEW_WINDOW_SECONDS|st_view_/.test(src));
+  ok('R45 ファイル：数式を setFormulas で入れる・COUNTUNIQUEIFS・COUNTIF・MAXIFS を使う', /\.setFormulas\(/.test(src) && /COUNTUNIQUEIFS\(/.test(src) && /COUNTIF\(/.test(src) && /MAXIFS\(/.test(src));
+  ok('R45 ファイル：stRecord_ は「集計」（ST_SHEET）に触らない', (() => { const m = src.match(/function stRecord_\([\s\S]*?\n}\n/); return !!m && !/ST_SHEET\b|stRows_/.test(m[0]); })());
 }
 
 console.log(`\n${pass}/${pass + fail} PASS`);

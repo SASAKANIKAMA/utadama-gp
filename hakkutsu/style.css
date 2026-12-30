@@ -12,6 +12,89 @@
   --pulse:0;      /* 0〜1：再生中に灯る光（JS が更新） */
   --p:0%;         /* シークバーの進み */
 }
+/* ===== R-046-d サイト共通のヘッダー・スマホメニュー（assets/style.css §4 を写したもの。見た目をサイトに合わせる） =====
+   サイトと違う点：固定せずページと一緒に流れる（縦にスクロールしてもプレイヤーの上に重ならない。D-046）。
+   メニューを開いている間だけ上に固定し、メニュー（全画面）はプレイヤーを覆うので、そのあいだ動画は一時停止する（app.js） */
+:root{
+  --line:rgba(248,179,187,.16); --line-strong:rgba(248,179,187,.32); --r-s:8px;
+  --grad-curtain:linear-gradient(135deg,#c0283d 0%,#8a1424 55%,#530117 100%);
+  --header-h:56px; --gutter:16px;
+}
+.site-header{position:relative;z-index:20;height:var(--header-h);
+  background:rgba(11,5,7,.82);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);
+  box-shadow:0 1px 0 var(--line),0 6px 24px rgba(0,0,0,.45)}
+body.is-menu-open{overflow:hidden}
+body.is-menu-open .site-header{position:fixed;inset:0 0 auto 0;z-index:100}
+.site-header__inner{display:flex;align-items:center;gap:12px;height:100%;max-width:1280px;margin-inline:auto;padding-inline:var(--gutter)}
+.site-header a{color:inherit}
+.site-header ul,.sp-menu ul{margin:0;padding:0}
+.site-header p,.sp-menu p{margin:0}
+.logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.logo__img{display:block;width:auto;height:34px}
+.gnav{display:none;margin-left:auto}
+.gnav__list{display:flex;align-items:center;gap:4px;list-style:none}
+.gnav__list a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-family:var(--font-en);font-weight:600;font-size:13px;letter-spacing:.12em;
+  text-decoration:none;color:var(--text);border-radius:var(--r-s);transition:color .2s ease-out,text-shadow .2s ease-out}
+.gnav__list a:hover{color:var(--neon-core);text-shadow:0 0 8px var(--neon-glow)}
+.gnav__list a.gnav__dig{gap:5px;padding:0 10px;font-family:var(--font-ja);font-weight:900;letter-spacing:.06em;color:#ffe2a8;text-shadow:0 0 8px rgba(254,160,60,.45)}
+.gnav__list a.gnav__dig:hover,.gnav__list a.gnav__dig[aria-current="page"]{color:#fff3d6;text-shadow:0 0 10px rgba(254,160,60,.8)}
+.gnav__list a.gnav__dig[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
+.gnav__dig-icon{width:14px;height:14px;flex:none}
+.gnav__dig-icon path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.gnav__dig-icon path:nth-child(2){fill:currentColor;stroke:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:2px solid transparent;
+  font-weight:900;font-size:15px;letter-spacing:.06em;text-decoration:none;line-height:1.3;cursor:pointer;
+  transition:transform .2s ease-out,box-shadow .2s ease-out,background-color .2s ease-out}
+.btn--primary{background:linear-gradient(135deg,#e01d44 0%,#c5133a 55%,#9e0c2b 100%);color:#fff;box-shadow:0 6px 18px rgba(255,59,92,.38),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,59,92,.55),0 0 18px rgba(255,59,92,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn__arrow{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.2);font-size:10px;line-height:1}
+.header-cta{margin-left:auto;min-height:44px;padding:0 16px;font-size:13px;letter-spacing:.04em;white-space:nowrap}
+.site-header a:focus-visible,.sp-menu a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.menu-btn{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:1px solid var(--line-strong);border-radius:50%;
+  background:rgba(11,5,7,.55);cursor:pointer}
+.menu-btn__bar,.menu-btn__bar::before,.menu-btn__bar::after{display:block;width:18px;height:2px;border-radius:2px;background:var(--neon-core);
+  box-shadow:0 0 6px rgba(255,59,92,.9);transition:transform .25s ease,background-color .25s ease}
+.menu-btn__bar{position:relative}
+.menu-btn__bar::before,.menu-btn__bar::after{content:"";position:absolute;left:0}
+.menu-btn__bar::before{top:-6px}
+.menu-btn__bar::after{top:6px}
+.menu-btn[aria-expanded="true"] .menu-btn__bar{background:transparent;box-shadow:none}
+.menu-btn[aria-expanded="true"] .menu-btn__bar::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .menu-btn__bar::after{transform:translateY(-6px) rotate(-45deg)}
+.sp-menu{position:fixed;inset:var(--header-h) 0 0 0;z-index:99;overflow-y:auto;overscroll-behavior:contain;padding:24px var(--gutter) 48px;
+  background:radial-gradient(90% 50% at 50% 0%,rgba(172,37,52,.35),transparent 70%),var(--bg);
+  visibility:hidden;opacity:0;transition:opacity .25s ease,visibility .25s ease}
+.sp-menu.is-open{visibility:visible;opacity:1;transition:opacity .25s ease,visibility 0s}
+.sp-menu__title{margin-bottom:12px;font-family:var(--font-en);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.sp-menu__grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none}
+.sp-menu__grid a{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 36px 10px 14px;border-radius:var(--r-s);
+  background:var(--grad-curtain);box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);text-decoration:none;color:#fff;overflow:hidden}
+.sp-menu__grid a::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,transparent 3px 14px);pointer-events:none}
+.sp-menu__grid a::after{content:"▶";position:absolute;right:10px;top:50%;display:grid;place-items:center;width:20px;height:20px;margin-top:-10px;border-radius:50%;
+  background:rgba(255,255,255,.92);color:#a3142d;font-size:8px;padding-left:1px}
+.sp-menu__en{position:relative;font-family:var(--font-en);font-weight:700;font-size:15px;letter-spacing:.08em;line-height:1.2}
+.sp-menu__ja{position:relative;font-size:11px;font-weight:700;opacity:.85;line-height:1.4}
+.sp-menu__grid .sp-menu__dig{grid-column:1/-1}
+.sp-menu__dig a{background:radial-gradient(120% 140% at 0% 0%,rgba(254,188,92,.35),transparent 60%),linear-gradient(135deg,#5a1a10 0%,#3a0c0a 60%,#24080a 100%);
+  box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(254,188,92,.75),0 0 16px rgba(254,160,60,.3)}
+.sp-menu__dig a::before{background:none}
+.sp-menu__dig .sp-menu__en{color:#ffe2a8}
+.sp-menu__dig a[aria-current="page"]::after{content:"●";font-size:7px}
+.sp-menu__cta{display:flex;width:100%;margin-top:20px}
+.sp-menu__sns{display:flex;justify-content:center;gap:12px;margin-top:24px}
+.sp-menu__sns a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);
+  text-decoration:none;font-size:13px;font-weight:700;color:var(--text)}
+.sp-menu .icon{width:18px;height:18px;flex:none;fill:currentColor}
+@media (min-width:900px){ :root{--header-h:72px} }
+@media (min-width:1100px){
+  .gnav{display:block}
+  .menu-btn,.sp-menu{display:none}
+  .header-cta{margin-left:8px;min-height:44px;padding:0 22px;font-size:14px}
+}
+@media (max-width:359px){
+  .header-cta{padding:0 12px;font-size:12px}
+  .logo__img{height:30px}
+}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text)}
 body{
@@ -41,6 +124,8 @@ body{
 @keyframes flicker{0%{opacity:1}12%{opacity:.86}20%{opacity:.97}37%{opacity:.82}48%{opacity:1}63%{opacity:.9}78%{opacity:.98}90%{opacity:.85}}
 .torch{position:absolute;top:calc(13% - 6px);width:18px;height:80px}
 .torch.l{left:max(10px,3%)} .torch.r{right:max(10px,3%)}
+/* R-046-d: スマホは見出しの行（左寄せ）と重ならないよう、たいまつを石板の横（後ろ）へ下げる */
+@media (max-width:899px){.torch{top:calc(var(--header-h) + 150px)}}
 .torch .pole{position:absolute;left:7px;top:26px;width:4px;height:70px;border-radius:2px;background:linear-gradient(#6b3a1c,#2a1308)}
 .torch .cup{position:absolute;left:3px;top:22px;width:12px;height:9px;border-radius:2px 2px 6px 6px;background:#3b2010}
 .torch .fire{position:absolute;left:-3px;top:-6px;width:24px;height:34px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;
@@ -51,20 +136,20 @@ body{
 @keyframes fire{0%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(.92,1.12) rotate(2deg)}100%{transform:scale(1.05,.95) rotate(-1deg)}}
 
 /* ===== レイアウト ===== */
-.app{position:relative;z-index:1;min-height:100vh;min-height:100svh;
+.app{position:relative;z-index:1;min-height:calc(100vh - var(--header-h));min-height:calc(100svh - var(--header-h));
   display:grid;grid-template-rows:auto 1fr auto auto auto;
-  padding:max(12px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom));
+  padding:10px 16px max(10px,env(safe-area-inset-bottom));
   max-width:760px;margin:0 auto;gap:10px}
-.hd{text-align:center;padding:2px 34px 0}
-.title{margin:0;font-family:var(--font-logo);font-weight:400;font-size:clamp(32px,8vw,50px);line-height:1.1;letter-spacing:.12em;
+/* R-046-d: ページの見出し。サイトのヘッダーが上に付いたので、スマホでは「発掘」と好きリストのボタンを1行に並べ、リードはその下に1行で（縦を詰める。R-040-c） */
+.hd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;text-align:left;padding:0 2px}
+.title{grid-column:1;grid-row:1;margin:0;font-family:var(--font-logo);font-weight:400;font-size:clamp(26px,7.6vw,34px);line-height:1.1;letter-spacing:.12em;
   color:var(--neon-core);
   text-shadow:0 0 1px #fff,0 0 6px rgba(255,59,92,.95),0 0 16px var(--neon-glow),0 0 34px rgba(255,59,92,.7)}
-.lead{margin:6px 0 0;font-size:clamp(12px,3.3vw,15px);font-weight:700;line-height:1.6;color:#f6d9b0;
+.lead{grid-column:1/-1;grid-row:2;margin:4px 0 0;font-size:clamp(11px,3.2vw,14px);font-weight:700;line-height:1.5;color:#f6d9b0;
   text-shadow:0 1px 6px #000,0 0 12px rgba(0,0,0,.9)}
 .lead span{display:inline-block}
-.hd{position:relative}
-/* R-042-b: 好きリストを開くボタン（見出しの右上。タイトル・リードとは重ならない幅にする） */
-.likes-open{position:absolute;right:-6px;top:0;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 10px 0 8px;border-radius:999px;
+/* R-042-b: 好きリストを開くボタン（スマホは見出しの行の右端、PC は見出しの右上。タイトル・リードとは重ならない） */
+.likes-open{grid-column:2;grid-row:1;justify-self:end;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 10px 0 8px;border-radius:999px;
   font-weight:700;font-size:12px;line-height:1;white-space:nowrap;color:var(--neon-core);
   background:rgba(10,4,4,.62);box-shadow:inset 0 0 0 1.5px var(--neon),0 0 12px rgba(255,59,92,.3)}
 .likes-open[hidden]{display:none}
@@ -325,26 +410,35 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   /* R-040-a: 「発掘！」が細くなって折り返さないよう、横の余白を詰める */
   .btns{gap:8px}
   .btn-dig,.btn-next{padding:0 10px}
-  /* R-042-b: 狭い画面ではリード（2行目）と重ならないよう、好きリストのボタンを少し上に・低く */
-  .likes-open{top:-6px;min-height:38px}
+  /* R-042-b: 狭い画面では好きリストのボタンを少し低く（R-046-d で見出しの行に並べた） */
+  .likes-open{min-height:38px}
 }
 /* 縦が短いスマホ（R-040-c で 700px → 760px に広げた）：告知の見出しが最初の画面の下に見えるよう、詰める */
 @media (max-width:899px) and (max-height:760px){
-  .app{gap:8px;padding-top:max(8px,env(safe-area-inset-top))}
-  .pit{padding:2px 0}
-  .ctrl{padding:8px 12px 10px;gap:6px}
+  /* R-046-d: サイトのヘッダー（52px）が加わった分も、ここで詰める（ヘッダー・見出し・再生ボタン・すき間） */
+  :root{--header-h:52px}
+  .logo__img{height:30px}
+  .app{gap:6px;padding-top:6px}
+  .pit{padding:0}
+  .ctrl{padding:6px 12px 8px;gap:4px}
+  .btn-play{width:56px;height:56px}
   .ec-head{margin-bottom:8px}
-  .title{font-size:28px}
-  .lead{margin-top:2px;line-height:1.45}
+  .title{font-size:24px}
+  .lead{margin-top:1px;line-height:1.4}
   .site{min-height:150px}
   .face{gap:4px;padding:8px 10px}
 }
 /* PC：プレイヤーの横に発掘スペース */
 @media (min-width:900px){
+  /* R-046-d: PC の見出しは今までどおり中央、好きリストのボタンは右上 */
+  .hd{display:block;text-align:center;padding:2px 150px 0}
+  .title{font-size:clamp(34px,4vw,44px)}
+  .lead{margin-top:6px;font-size:15px}
+  .likes-open{position:absolute;right:-6px;top:4px}
   .app{max-width:1060px}
   .tablet{width:auto;padding:16px 18px}
   .stage{grid-template-columns:auto 280px;align-items:stretch;gap:16px}
-  .screen-frame{width:clamp(360px,min(calc((100svh - 410px)*1.7778),calc(100vw - 420px)),680px)}
+  .screen-frame{width:clamp(360px,min(calc((100svh - 330px - var(--header-h))*1.7778),calc(100vw - 420px)),680px)}
   .site{width:280px;min-height:0;grid-column:2;grid-row:1}
   .screen-frame{grid-column:1;grid-row:1}
   .btn-resume{grid-column:1;grid-row:2;width:100%}
@@ -356,17 +450,18 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
    （縦スクロールバーが出ても横にはみ出さないよう、16px ほど余らせる）。埋め込みは縦に長いので、縦スクロールは出てよい。 */
 @media (min-width:1200px){
   /* R-040-b/c: 告知に見出しが付いて縦に長くなっても、操作部が下に押し出されにくいよう、余白の行（.）を上下に置いて左の列を中央に寄せる
-     （告知の方が高いときは、はみ出し分を上下の余白の行が半分ずつ受け持つ。以前は 1fr の .pit が全部受け持っていた） */
+     （告知の方が高いときは、はみ出し分を上下の余白の行が半分ずつ受け持つ。以前は 1fr の .pit が全部受け持っていた）
+     R-046-d: サイトのヘッダーの分だけ縦が減ったので、告知は見出しの行からも縦に使う（見出しは左の列だけ。以前は "hd hd"） */
   .app{max-width:1440px;grid-template-columns:minmax(0,1fr) 300px;column-gap:20px;
-    grid-template-areas:"hd hd" ". card" "pit card" "ctrl card" "note card" ". card";grid-template-rows:auto minmax(0,1fr) auto auto auto minmax(0,1fr)}
+    grid-template-areas:"hd card" ". card" "pit card" "ctrl card" "note card" ". card";grid-template-rows:auto minmax(0,1fr) auto auto auto minmax(0,1fr)}
   .hd{grid-area:hd} .pit{grid-area:pit} .ctrl{grid-area:ctrl} .note{grid-area:note}
-  .screen-frame{width:clamp(360px,min(calc((100svh - 410px)*1.7778),calc(100vw - 714px)),680px)}
+  .screen-frame{width:clamp(360px,min(calc((100svh - 330px - var(--header-h))*1.7778),calc(100vw - 714px)),680px)}
   .entry-card{grid-area:card;align-self:center;width:100%}
   .ec-head{font-size:21px}
 }
 @media (min-width:1400px){
   .app{grid-template-columns:minmax(0,1fr) 340px}
-  .screen-frame{width:clamp(360px,min(calc((100svh - 410px)*1.7778),calc(100vw - 754px)),680px)}
+  .screen-frame{width:clamp(360px,min(calc((100svh - 330px - var(--header-h))*1.7778),calc(100vw - 754px)),680px)}
 }
 @media (prefers-reduced-motion:reduce){
   .scene .light,.torch .fire,.btn-play[aria-busy="true"]{animation:none}
@@ -377,5 +472,6 @@ button:disabled{cursor:default;filter:grayscale(.7) brightness(.55)}
   .coach-spot{animation:none;transition:none}
   .ec-link,.ec-arrow,.btn-like{transition:none}
   .btn-resume{animation:none}
+  .sp-menu,.menu-btn__bar,.menu-btn__bar::before,.menu-btn__bar::after,.btn,.gnav__list a{transition:none}
   @keyframes fade{to{opacity:0}}
 }
