@@ -138,6 +138,10 @@ async function loadData() {
  *    STATS_URL が空・取得に失敗したときは A だけ。 */
 const keyOf = w => w.kind + ":" + w.id;
 let bag = [], bagDone = [], bagLast = "", bagB = false, lowKeys = null, keyIdx = new Map();
+/* R-058-a・D-063：bagResume＝シャッフルから出して、まだ聴き終えていない作品（次に開いたとき、この作品から始める）。
+ * draw で入れ、聴き終えた（YouTube ENDED・ニコニコ終了）・再生できずに飛ばしたときに消す。好きリストの「ここで聴く」では変えない
+ * （シャッフルの直前の作品のまま）。保存データ {v,rest,done,last,b} に resume を足すだけ（resume キーが無い古いデータは、R-059-a で一度だけ last から始める） */
+let bagResume = "";
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
@@ -150,7 +154,7 @@ function lowFirst(keys) {
 }
 function notLastFirst(a) { if (a.length > 1 && a[0] === bagLast) [a[0], a[1]] = [a[1], a[0]]; return a; }
 function saveBag() {
-  try { localStorage.setItem(BAG_KEY, JSON.stringify({ v: 1, rest: bag, done: bagDone, last: bagLast, b: bagB })); } catch (e) {}
+  try { localStorage.setItem(BAG_KEY, JSON.stringify({ v: 1, rest: bag, done: bagDone, last: bagLast, b: bagB, resume: bagResume })); } catch (e) {}
 }
 function restoreBag() {
   keyIdx = new Map(items.map((w, i) => [keyOf(w), i]));
@@ -162,6 +166,11 @@ function restoreBag() {
   bagDone = o && o.v === 1 ? pick(o.done, used) : [];
   bagLast = o && typeof o.last === "string" && keyIdx.has(o.last) ? o.last : "";
   bagB = !!(o && o.b);
+  bagResume = o && o.v === 1 && typeof o.resume === "string" && keyIdx.has(o.resume) ? o.resume : "";   // R-058-a：リストから消えていたら使わない
+  // R-059-a：resume キーが無い旧形式（R-058 より前から使っている端末）は一度だけ、last（この周で出した作品）を再開する作品とみなす。
+  // 聴き終えたか・飛ばしたかは分からないが、そのまま出す（再生できなければ skipBroken で次へ）。下の saveBag で新形式に保存し直すので二度目は無い
+  if (o && o.v === 1 && !("resume" in o) && bagLast && bagDone.includes(bagLast)) bagResume = bagLast;
+  if (bagResume) { const j = bag.indexOf(bagResume); if (j >= 0) { bag.splice(j, 1); bagDone.push(bagResume); } }   // 念のため：残りに入っていたら「出た」へ移す（二重に出さない）
   if (bag.length) {
     // リストに増えた作品（この周でまだ出ていない）を、残りのランダムな位置に足す
     for (const k of keyIdx.keys()) if (!used.has(k)) bag.splice(Math.floor(Math.random() * (bag.length + 1)), 0, k);
@@ -188,9 +197,22 @@ function applyLow(list) {
 function draw() {
   if (!bag.length) refill();
   const k = bag.shift();
-  bagDone.push(k); bagLast = k;
+  bagDone.push(k); bagLast = k; bagResume = k;
   saveBag();
   return (lastIdx = keyIdx.get(k));
+}
+// R-058-a：開いたときの最初の作品。前回の続き（bagResume）があればそれを（bagDone には入れ直さない）、無ければ今までどおり draw
+function firstDraw() {
+  const k = bagResume;
+  if (!k || !keyIdx.has(k)) return draw();
+  bagLast = k;                                           // いま画面に出ている作品＝直前の作品（作り直したとき先頭にしない）
+  saveBag();
+  return (lastIdx = keyIdx.get(k));
+}
+// R-058-a：今の作品を聴き終えた・飛ばしたら、次に開いたときは次の作品から（好きリストから出した別の作品のときは変えない）
+function clearResume() {
+  const w = st.idx >= 0 ? items[st.idx] : null;
+  if (w && bagResume === keyOf(w)) { bagResume = ""; saveBag(); }
 }
 
 /* ---------- 集計（R-039-f）：送るのは {t, u, d} だけ。失敗しても何もしない ---------- */
@@ -368,7 +390,7 @@ async function playYt(id, autoplay) {
         if (e.data === S.PLAYING) { setPlaying(true); setBusy(false); setIntent(true); st.fails = 0; hideCaptions(me.player); if (me.loaded === (items[st.idx] || {}).id) markViewed(); }
         else if (e.data === S.BUFFERING) { setBusy(true); }
         else if (e.data === S.PAUSED) { setPlaying(false); setBusy(false); pausedOutside(); }
-        else if (e.data === S.ENDED) { setPlaying(false); setBusy(false); setIntent(false, true); setProgress(st.dur || 1, st.dur || 1); }
+        else if (e.data === S.ENDED) { clearResume(); setPlaying(false); setBusy(false); setIntent(false, true); setProgress(st.dur || 1, st.dur || 1); }
         else if (e.data === S.CUED) { setPlaying(false); setBusy(false); pausedOutside(); }
       },
       onError: e => { if (yt === me && YT_ERRORS.includes(Number(e.data))) skipBroken(); },
@@ -464,7 +486,7 @@ window.addEventListener("message", e => {
       const s = Number(data.playerStatus);
       if (s === 2) { setPlaying(true); setBusy(false); setIntent(true); st.fails = 0; markViewed(); }
       else if (s === 3) { setPlaying(false); setBusy(false); pausedOutside(); }
-      else if (s === 4) { setPlaying(false); setBusy(false); setIntent(false, true); nico.ct = nico.dur; }
+      else if (s === 4) { clearResume(); setPlaying(false); setBusy(false); setIntent(false, true); nico.ct = nico.dur; }
       break;
     }
   }
@@ -598,6 +620,7 @@ function nextSong() {
 }
 function skipBroken() {
   // 埋め込み禁止・削除などで再生できない動画は、自動で次へ
+  clearResume();                                         // R-058-a：飛ばした作品からは始めない
   st.fails++;
   if (st.fails >= items.length) {
     closed("いま再生できる作品がありません");
@@ -984,14 +1007,14 @@ if (menuBtn && spMenu) {
   // B の一覧は少しだけ待つ（間に合わなければ A だけで始め、届いたら残りを並べ直す）
   const low = await Promise.race([lowing, new Promise(r => setTimeout(() => r(undefined), 2500))]);
   if (low) applyLow(low); else if (low === undefined) lowing.then(l => { if (l) applyLow(l); });
-  select(draw(), false);      // 最初の1曲は、再生ボタンを押してから（自動再生しない）
+  select(firstDraw(), false); // 最初の1曲は、再生ボタンを押してから（自動再生しない）。R-058-a：前回の続きの作品があればそこから
   if (withTutorial) (btnPlay.disabled ? btnDig : btnPlay).focus({ preventScroll: true });   // チュートリアルを閉じたあとのフォーカス先
 })();
 
 // 確認用（中身の名前は出さない）
 window.__hakkutsu = {
   get count() { return items.length; }, get kind() { return st.idx >= 0 && items[st.idx] ? items[st.idx].kind : ""; },
-  get st() { return { ...st }; }, get bag() { return bag.slice(); }, get lastIdx() { return lastIdx; },
+  get st() { return { ...st }; }, get bag() { return bag.slice(); }, get lastIdx() { return lastIdx; }, get resumeKey() { return bagResume; },
   get key() { return st.idx >= 0 && items[st.idx] ? keyOf(items[st.idx]) : ""; },
   get yt() { return yt ? yt.player : null; }, get nico() { return nico ? { ok: nico.ok, fallback: nico.fallback } : null; },
   get tutorial() { return !!coach; },
